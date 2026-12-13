@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { readStoredClaim, takeCheckoutReturn } from "@/lib/claim-client"
-import { minilyticsSettled } from "@/lib/minilytics"
+import { umamiSettled } from "@/lib/umami"
 import { majorAmount, trackPurchaseCompleted } from "@/lib/purchase-tracking"
 
 type TestWindow = {
@@ -91,7 +91,7 @@ describe("takeCheckoutReturn", () => {
       "?checkout=done&payment_id=pay_9&status=succeeded"
     )
 
-    minilyticsSettled()
+    umamiSettled()
     await vi.waitFor(() => expect(window.location.search).toBe(""))
   })
 

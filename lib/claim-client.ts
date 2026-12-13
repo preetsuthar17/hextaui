@@ -1,4 +1,4 @@
-import { whenMinilyticsSettled } from "@/lib/minilytics"
+import { whenUmamiSettled } from "@/lib/umami"
 import type { ProPlanId } from "@/lib/pro/pricing"
 
 type StoredClaim = {
@@ -80,7 +80,7 @@ function takeCheckoutReturn(): CheckoutReturn {
   }
   if (returnParams.some((name) => params.has(name))) {
     const path = url.pathname
-    whenMinilyticsSettled().then(() => {
+    whenUmamiSettled().then(() => {
       const current = new URL(window.location.href)
       if (current.pathname !== path) return
       returnParams.forEach((name) => current.searchParams.delete(name))

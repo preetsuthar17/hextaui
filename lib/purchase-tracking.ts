@@ -58,11 +58,12 @@ function trackPurchaseCompleted(purchase: CompletedPurchase) {
   markTracked(purchase.paymentId)
 
   const value = majorAmount(purchase.amount, purchase.currency)
-  track("Purchase completed", {
-    plan: purchase.plan,
-    value: String(value),
-    currency: purchase.currency,
-  })
+  // revenue + currency make Umami record this in its Revenue report
+  track(
+    "Purchase completed",
+    { plan: purchase.plan, value: String(value), currency: purchase.currency },
+    { revenue: value }
+  )
 
   try {
     loadedGtag()?.("event", "purchase", {
