@@ -24,13 +24,11 @@ export default function nextConfig(phase: string): NextConfig {
       },
       {
         source: "/stats/script.js",
-        destination:
-          "https://preet-datafast.preetsutharxd.workers.dev/js/script.js",
+        destination: "https://analytics.preetsuthar.me/script.js",
       },
       {
-        source: "/stats/event",
-        destination:
-          "https://preet-datafast.preetsutharxd.workers.dev/api/event",
+        source: "/stats/api/send",
+        destination: "https://analytics.preetsuthar.me/api/send",
       },
     ],
   }

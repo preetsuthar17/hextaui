@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { createAuthClient } from "better-auth/react"
 
-import { minilytics } from "@/lib/minilytics"
+import { withUmami } from "@/lib/umami"
 import { readSignedIn, writeSignedIn } from "@/lib/signed-in"
 import type { SalePlanId } from "@/lib/pro/pricing"
 import { track } from "@/lib/track"
@@ -52,11 +52,9 @@ const signupKey = "hextaui-signup-tracked"
 const signupWindow = 1000 * 60 * 15
 
 function identify(user: Session["user"]) {
-  minilytics("identify", {
-    user_id: user.id,
-    email: user.email,
-    name: user.name,
-  })
+  withUmami((umami) =>
+    umami.identify(user.id, { email: user.email, name: user.name })
+  )
 
   const created = new Date(user.createdAt).getTime()
   if (!(Date.now() - created < signupWindow)) return

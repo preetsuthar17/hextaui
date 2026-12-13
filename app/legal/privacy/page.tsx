@@ -26,7 +26,7 @@ export default function Page() {
       href="/legal/privacy"
       title="Privacy Policy"
       description={String(metadata.description)}
-      updated="2026-10-26"
+      updated="2026-12-13"
     >
       <DocsParagraph>
         HextaUI (hextaui.com) is run by Preet Suthar, an individual based in
@@ -74,29 +74,14 @@ export default function Page() {
             <strong className="font-medium text-foreground">
               First-party analytics.
             </strong>{" "}
-            Minilytics, a small analytics tool I run myself on Cloudflare,
-            records the pages you view, the page you came from, how long the
-            page stays open, your screen width, and which buttons you click on
-            this site. It sets two cookies to tell visits apart. If you buy
-            something, those two IDs are attached to the payment so I can see
-            which page or post led to it. If you sign in, your visits are linked
-            to your account’s ID, name and email. Visit any page with{" "}
-            <DocsCode>?ml_ignore=true</DocsCode> to opt out in that browser.
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">
-              Bots and AI agents.
-            </strong>{" "}
-            When a crawler, AI assistant, coding agent or other automated tool
-            requests a page, or anyone requests a file meant for them (Markdown
-            pages, <DocsCode>llms.txt</DocsCode>,{" "}
-            <DocsCode>robots.txt</DocsCode> or the component registry), the
-            server sends a record of that request to Minilytics: the URL, the
-            response status, the user agent, the <DocsCode>Accept</DocsCode> and{" "}
-            <DocsCode>Signature-Agent</DocsCode> headers, the referring page,
-            the IP address and the country. It’s used to see which assistants
-            read and cite which pages. Ordinary page views in a browser aren’t
-            recorded this way, and no cookies are involved.
+            Umami, an open-source analytics tool I host myself, records the
+            pages you view, the page you came from, your screen size, browser,
+            operating system, language and approximate location (country,
+            region and city, looked up from your IP address, which isn’t
+            stored), the links you follow to other sites and which buttons you
+            click on this site. It sets no cookies. If you buy something, the
+            plan, amount and currency are recorded with your visit. If you sign
+            in, your visits are linked to your account’s ID, name and email.
           </li>
           <li>
             <strong className="font-medium text-foreground">
@@ -222,10 +207,6 @@ export default function Page() {
           <li>To answer you when you email me.</li>
           <li>To understand, in aggregate, which pages are useful.</li>
           <li>
-            To see which AI assistants and agents read the docs and which pages
-            they cite.
-          </li>
-          <li>
             To see which pages, posts and links lead to sign-ups and purchases.
           </li>
         </DocsList>
@@ -233,12 +214,9 @@ export default function Page() {
 
       <LegalSection title="Cookies and browser storage">
         <DocsParagraph>
-          Without your consent, the only cookies are the two first-party
-          analytics cookies and the ones that make sign-in work. Minilytics sets{" "}
-          <DocsCode>ml_vid</DocsCode>, a random visitor ID that lasts a year,
-          and <DocsCode>ml_sid</DocsCode>, a random session ID that expires
-          after 30 minutes without activity. The authentication system sets
-          these (their names start with <DocsCode>better-auth</DocsCode>):
+          Without your consent, the only cookies are the ones that make
+          sign-in work. Analytics sets no cookies. The authentication system
+          sets these (their names start with <DocsCode>better-auth</DocsCode>):
         </DocsParagraph>
         <DocsList>
           <li>A session cookie that keeps you signed in for up to 30 days.</li>
@@ -291,11 +269,8 @@ export default function Page() {
             provides analytics, hosted in Finland.
           </li>
           <li>
-            <strong className="font-medium text-foreground">Minilytics</strong>{" "}
-            is my own analytics service. It runs on my Cloudflare account,
-            receives records of requests from bots and AI agents, and receives
-            payment details from Dodo Payments so purchases can be matched to
-            visits.
+            <strong className="font-medium text-foreground">Umami</strong>{" "}
+            is the analytics tool I host myself, on a server I run.
           </li>
           <li>
             <strong className="font-medium text-foreground">Google</strong>{" "}

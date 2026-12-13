@@ -1,14 +1,11 @@
-import { minilyticsOrigin } from "@/lib/minilytics"
+import { umamiOrigin } from "@/lib/umami"
 
-type Context = {
-  request: Request & {
-    cf?: { country?: string; region?: string; city?: string }
-  }
-}
+type Context = { request: Request }
 
+// First-party proxy for Umami: /stats/script.js and the /stats/api/send endpoint it posts to.
 const upstream: Record<string, string> = {
-  "/stats/script.js": "/js/script.js",
-  "/stats/event": "/api/event",
+  "/stats/script.js": "/script.js",
+  "/stats/api/send": "/api/send",
 }
 
 export async function onRequest({ request }: Context) {
@@ -16,20 +13,20 @@ export async function onRequest({ request }: Context) {
   if (!path) return new Response(null, { status: 404 })
 
   const headers = new Headers()
-  for (const name of ["content-type", "user-agent", "accept-language"]) {
+  for (const name of [
+    "content-type",
+    "user-agent",
+    "accept-language",
+    "x-umami-cache",
+  ]) {
     const value = request.headers.get(name)
     if (value) headers.set(name, value)
   }
-  const { country, region, city } = request.cf ?? {}
-  if (country) {
-    headers.set("x-vercel-ip-country", country)
-    if (region) {
-      headers.set("x-vercel-ip-country-region", encodeURIComponent(region))
-    }
-    if (city) headers.set("x-vercel-ip-city", encodeURIComponent(city))
-  }
+  // Umami looks up the visitor's location from this IP (CLIENT_IP_HEADER on the server).
+  const ip = request.headers.get("cf-connecting-ip")
+  if (ip) headers.set("x-visitor-ip", ip)
 
-  const response = await fetch(new URL(path, minilyticsOrigin), {
+  const response = await fetch(new URL(path, umamiOrigin), {
     method: request.method,
     headers,
     body: request.method === "POST" ? request.body : undefined,
@@ -37,7 +34,7 @@ export async function onRequest({ request }: Context) {
 
   const out = new Headers(response.headers)
   out.delete("set-cookie")
-  if (path === "/js/script.js") {
+  if (path === "/script.js") {
     out.set("cache-control", "public, max-age=3600")
   }
   return new Response(response.body, { status: response.status, headers: out })

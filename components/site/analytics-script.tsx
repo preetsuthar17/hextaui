@@ -3,14 +3,25 @@
 import * as React from "react"
 import Script from "next/script"
 
-import {
-  minilyticsApi,
-  minilyticsSettled,
-  minilyticsSrc,
-  minilyticsWebsiteId,
-} from "@/lib/minilytics"
+import { umamiSettled, umamiSrc, umamiWebsiteId, withUmami } from "@/lib/umami"
 
 const noop = () => () => {}
+
+// Umami doesn't track outbound links on its own; Minilytics did, so keep that.
+function trackOutbound(event: MouseEvent) {
+  const link = (event.target as Element | null)?.closest?.("a[href]")
+  if (!(link instanceof HTMLAnchorElement)) return
+  let url: URL
+  try {
+    url = new URL(link.href)
+  } catch {
+    return
+  }
+  if (!/^https?:$/.test(url.protocol) || url.host === window.location.host) {
+    return
+  }
+  withUmami((umami) => umami.track("outbound", { url: url.href }))
+}
 
 function AnalyticsScript() {
   const topLevel = React.useSyncExternalStore(
@@ -19,16 +30,22 @@ function AnalyticsScript() {
     () => false
   )
 
+  React.useEffect(() => {
+    if (!topLevel) return
+    document.addEventListener("click", trackOutbound, true)
+    return () => document.removeEventListener("click", trackOutbound, true)
+  }, [topLevel])
+
   return topLevel ? (
     <>
       <Script
         defer
-        data-website-id={minilyticsWebsiteId}
-        data-api={minilyticsApi}
-        src={minilyticsSrc}
+        data-website-id={umamiWebsiteId}
+        data-domains="hextaui.com"
+        src={umamiSrc}
         strategy="afterInteractive"
-        onLoad={minilyticsSettled}
-        onError={minilyticsSettled}
+        onLoad={umamiSettled}
+        onError={umamiSettled}
       />
       <Script
         src="https://assets.onedollarstats.com/stonks.js"
