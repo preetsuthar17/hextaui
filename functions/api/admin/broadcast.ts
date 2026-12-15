@@ -1,10 +1,22 @@
-import { and, asc, eq, isNull, ne, notInArray, or } from "drizzle-orm"
+import {
+  and,
+  asc,
+  eq,
+  isNull,
+  ne,
+  notExists,
+  notInArray,
+  or,
+  sql,
+} from "drizzle-orm"
+import type { AnySQLiteColumn } from "drizzle-orm/sqlite-core"
 
 import { changelog } from "@/lib/changelog"
 import { getDb, schema } from "@/lib/db"
 import { emailAdminError, isEmailAdmin } from "@/lib/email/admin"
-import { releaseEmail } from "@/lib/email/release"
-import { sendEmail, type EmailEnv } from "@/lib/email/send"
+import { offerCampaign, offerEmail } from "@/lib/email/offer"
+import { releaseEmail, type ReleaseLinks } from "@/lib/email/release"
+import { sendEmail, type Email, type EmailEnv } from "@/lib/email/send"
 import { unsubscribeLinks } from "@/lib/email/unsubscribe"
 import { apiError } from "@/lib/api-error"
 
@@ -40,11 +52,14 @@ export async function onRequestPost({ request, env }: Context) {
     return emailAdminError()
   }
   const body = (await request.json().catch(() => ({}))) as BroadcastBody
-  const { entry, error } = findEntry(body.date)
-  if (!entry) return error
+  const isOffer = body.date === offerCampaign
+  const { entry, error } = isOffer ? {} : findEntry(body.date)
+  if (error) return error
 
   const db = getDb(env.DB)
-  const campaign = `release-${entry.date}`
+  const campaign = entry ? `release-${entry.date}` : offerCampaign
+  const accountEmail = (to: string, links: ReleaseLinks): Email =>
+    entry ? releaseEmail(entry, to, links) : offerEmail(to, links)
 
   if (typeof body.to === "string") {
     const [owner] = await db
@@ -55,12 +70,35 @@ export async function onRequestPost({ request, env }: Context) {
       env.BETTER_AUTH_SECRET,
       owner?.id ?? "preview"
     )
-    const result = await sendEmail(env, releaseEmail(entry, body.to, links))
+    const result = await sendEmail(env, accountEmail(body.to, links))
     return Response.json(
       { test: true, to: body.to, ...result },
       { headers: noStore }
     )
   }
+
+  const sameEmail = (column: AnySQLiteColumn) =>
+    sql`lower(${column}) = lower(${schema.user.email})`
+  const neverBought = and(
+    notExists(
+      db
+        .select({ id: schema.purchase.id })
+        .from(schema.purchase)
+        .where(eq(schema.purchase.userId, schema.user.id))
+    ),
+    notExists(
+      db
+        .select({ id: schema.teamMember.id })
+        .from(schema.teamMember)
+        .where(sameEmail(schema.teamMember.email))
+    ),
+    notExists(
+      db
+        .select({ id: schema.guestPurchase.id })
+        .from(schema.guestPurchase)
+        .where(sameEmail(schema.guestPurchase.email))
+    )
+  )
 
   const pending = db
     .select({ id: schema.user.id, email: schema.user.email })
@@ -72,7 +110,13 @@ export async function onRequestPost({ request, env }: Context) {
         eq(schema.emailSend.campaign, campaign)
       )
     )
-    .where(and(isNull(schema.user.unsubscribedAt), isNull(schema.emailSend.id)))
+    .where(
+      and(
+        isNull(schema.user.unsubscribedAt),
+        isNull(schema.emailSend.id),
+        isOffer ? neverBought : undefined
+      )
+    )
     .orderBy(asc(schema.user.createdAt))
 
   const notSent = or(
@@ -100,7 +144,7 @@ export async function onRequestPost({ request, env }: Context) {
 
   if (body.dryRun === true) {
     const recipients = await pending
-    const subscribers = await pendingSubscribers
+    const subscribers = entry ? await pendingSubscribers : []
     return Response.json(
       { campaign, remaining: recipients.length + subscribers.length },
       { headers: noStore }
@@ -126,10 +170,7 @@ export async function onRequestPost({ request, env }: Context) {
     if (claimed.length === 0) continue
 
     const links = await unsubscribeLinks(env.BETTER_AUTH_SECRET, recipient.id)
-    const result = await sendEmail(
-      env,
-      releaseEmail(entry, recipient.email, links)
-    )
+    const result = await sendEmail(env, accountEmail(recipient.email, links))
     if (result.ok) {
       sent += 1
       continue
@@ -142,9 +183,10 @@ export async function onRequestPost({ request, env }: Context) {
     }
   }
 
-  const subscribers = stopped
-    ? []
-    : await pendingSubscribers.limit(Math.max(limit - recipients.length, 0))
+  const subscribers =
+    stopped || !entry
+      ? []
+      : await pendingSubscribers.limit(Math.max(limit - recipients.length, 0))
 
   for (const recipient of subscribers) {
     const claimed = await db
@@ -157,7 +199,7 @@ export async function onRequestPost({ request, env }: Context) {
     const links = await unsubscribeLinks(env.BETTER_AUTH_SECRET, recipient.id)
     const result = await sendEmail(
       env,
-      releaseEmail(entry, recipient.email, links, "subscriber")
+      releaseEmail(entry!, recipient.email, links, "subscriber")
     )
     if (result.ok) {
       sent += 1
@@ -174,7 +216,8 @@ export async function onRequestPost({ request, env }: Context) {
     }
   }
 
-  const remaining = (await pending).length + (await pendingSubscribers).length
+  const remaining =
+    (await pending).length + (entry ? (await pendingSubscribers).length : 0)
   return Response.json(
     { campaign, sent, failed, remaining, stopped },
     { headers: noStore }

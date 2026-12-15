@@ -22,6 +22,8 @@ const usage = `Usage: pnpm email <preview|count|test|send> [changelog-date|templ
   count   2026-10-08              how many subscribed users haven't got it yet
   test    2026-10-08 you@mail.com send it only to one address
   send    2026-10-08              send it to every subscribed user, in batches
+  send    solo-49                 send the $49 email to users who never bought
+                                  (count and test take solo-49 too)
 
 Needs EMAIL_ADMIN_TOKEN. HEXTAUI_URL defaults to https://hextaui.com.`
 
