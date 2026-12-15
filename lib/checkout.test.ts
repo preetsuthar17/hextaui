@@ -164,6 +164,17 @@ describe("POST /api/checkout", () => {
     expect(mocks.create).not.toHaveBeenCalled()
   })
 
+  it.each([
+    ["solo", "pdt_solo_early"],
+    ["team", "pdt_team"],
+  ])("sells %s with the product at its current price", async (plan, id) => {
+    mocks.getSession.mockResolvedValue(null)
+    await onRequestPost({ request: post({ plan }), env: makeEnv() })
+    expect(mocks.create.mock.calls[0][0]).toMatchObject({
+      product_cart: [{ product_id: id, quantity: 1 }],
+    })
+  })
+
   it("rejects unknown plans", async () => {
     mocks.getSession.mockResolvedValue(null)
     const response = await onRequestPost({

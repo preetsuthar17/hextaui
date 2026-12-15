@@ -2,7 +2,7 @@ const proPlans = {
   solo: {
     id: "solo",
     name: "Solo",
-    price: 79,
+    price: 49,
     seats: 1,
     summary: "One developer, unlimited projects including client work.",
   },
@@ -41,6 +41,8 @@ const planRank: Record<ProPlanId, number> = { solo: 0, team: 1, unlimited: 2 }
 const refundDays = 30
 
 const earlySoloPrice = 49
+
+const regularSoloPrice = 79
 
 const sale = {
   name: "Black Friday",
@@ -84,6 +86,7 @@ export {
   planRank,
   proPlans,
   refundDays,
+  regularSoloPrice,
   sale,
   salePlanIds,
   teamPlanIds,

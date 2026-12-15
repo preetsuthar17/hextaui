@@ -14,7 +14,7 @@ import {
 import {
   earlySoloPrice,
   planRank,
-  proPlans,
+  regularSoloPrice,
   teamPlanIds,
   type ProPlanId,
   type SalePlanId,
@@ -99,7 +99,8 @@ function productPlans(env: PaymentsEnv) {
 }
 
 function checkoutProduct(env: PaymentsEnv, plan: SalePlanId) {
-  return planProducts(env)[plan].regular || null
+  const { early, regular } = planProducts(env)[plan]
+  return (plan === "solo" ? early : regular) || null
 }
 
 function upgradeOffer(env: PaymentsEnv, access: ProAccess | null) {
@@ -109,7 +110,7 @@ function upgradeOffer(env: PaymentsEnv, access: ProAccess | null) {
     ? env.DODO_UPGRADE_DISCOUNT_CODE
     : env.DODO_UPGRADE_REGULAR_DISCOUNT_CODE
   if (!code) return null
-  return { code, credit: early ? earlySoloPrice : proPlans.solo.price }
+  return { code, credit: early ? earlySoloPrice : regularSoloPrice }
 }
 
 function paymentProduct(env: PaymentsEnv, payment: Payment) {
