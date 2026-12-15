@@ -15,6 +15,29 @@ const changelogGroups = [
 
 const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-15",
+    title: "A calmer Cart and Address Form",
+    body: [
+      "Two Pro blocks got a full polish pass, with fixes for checkout, undo and address search. The Storefront and Checkout blocks share these parts, so they get the same changes.",
+    ],
+    added: [
+      "Cart: a truck rides the free shipping bar, then turns into a check when you reach the threshold.",
+      "Cart: a Remove button beside the sold-out warning clears every sold-out item at once, each with Undo.",
+      "Address Form: fields filled by a suggestion or a postal code light up for a moment, so people can see what changed.",
+    ],
+    changed: [
+      "Cart: Checkout waits for pending changes and stops with the reason when one is refused.",
+      "Cart: the Undo row leaves on time after a mouse or touch removal, and waits while the tab is hidden.",
+      "Cart: suggestions are compact cards that fade at the edges, long names wrap to two lines, and the full page no longer scrolls sideways on phones.",
+      "Address Form: each error shows once, under its field, and focus moves to the first one.",
+      "Address Form: anything typed while a suggestion loads is kept, and a reset cancels a pending search.",
+    ],
+    removed: [
+      "Cart: Continue shopping in the drawer footer. It stays in the empty bag and on the full cart page.",
+      "Address Form: the error summary above the fields. The errorSummary label is still accepted but no longer shown.",
+    ],
+  },
+  {
     date: "2026-11-14",
     title: "Seven more UI SDK components",
     body: [
