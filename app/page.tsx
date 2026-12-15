@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { CustomerLogos } from "@/components/site/customer-logos"
 import { HeroActions } from "@/components/site/hero-actions"
 import { InlineScript } from "@/components/site/inline-script"
 import { HomeSections } from "@/components/site/home-sections"
@@ -69,6 +70,9 @@ export default function Page() {
                 payment={t("One-time payment")}
                 refund={t("{days}-day refund", { days: refundDays })}
               />
+            </div>
+            <div className="hero-reveal [--reveal-delay:0.8s]">
+              <CustomerLogos label={t("Used by developers at")} />
             </div>
           </div>
           <div className="relative mt-8 w-full max-w-252 pb-20 sm:mt-14 sm:pb-28">

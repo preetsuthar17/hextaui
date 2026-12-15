@@ -30,6 +30,7 @@
   "Motion runs on one set of easing curves and durations, respects the reduced motion setting, and can be interrupted and reversed mid-way. Focus rings follow the shape of whatever they outline, and every interactive part works with the keyboard alone.": "モーションは1組のイージングカーブとデュレーションで動き、視差効果の軽減の設定を尊重し、途中で中断や反転ができます。フォーカスリングは囲む対象の形に沿い、すべてのインタラクティブな部分がキーボードだけで操作できます。",
   "One payment covers all {count} blocks and every block added later, with a {days}-day refund. Open any of them live before you buy.": "一回の支払いで{count}個すべてのブロックと今後追加されるブロックが使え、{days}日以内なら返金できます。購入前にどれでもライブで試せます。",
   "One-time payment": "一括払い",
+  "Used by developers at": "これらの企業の開発者が利用中",
   "Open source": "オープンソース",
   "Pro blocks": "Pro ブロック",
   "Pro is a growing set of complete blocks built from the same components: a chat thread, streaming text, tool calls, agent todos, a code block with diffs, voice mode and more. They are the screens an AI product needs on day one, with the states and motion already worked out, and the account, settings and dashboard screens around them come next.": "Pro は、同じコンポーネントから作られた完成済みのブロックを集めた、成長中のセットです。チャットスレッド、ストリーミングテキスト、ツール呼び出し、エージェントの todo、diff 付きのコードブロック、音声モードなどがあります。AI プロダクトが最初の日から必要とする画面で、状態とモーションはすでに作り込まれており、その周りのアカウント、設定、ダッシュボードの画面が次に続きます。",

@@ -1150,7 +1150,7 @@
     position: absolute;
     inset-inline: 0;
     top: 0;
-    height: 56rem;
+    height: 68rem;
     background: radial-gradient(
       in oklab 201.67% 105.6% at 50% -6.34%,
       var(--brand-ink) 0%,
