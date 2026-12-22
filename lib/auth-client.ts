@@ -7,6 +7,7 @@ import { withUmami } from "@/lib/umami"
 import { readSignedIn, writeSignedIn } from "@/lib/signed-in"
 import type { SalePlanId } from "@/lib/pro/pricing"
 import { track } from "@/lib/track"
+import { readWhatsNewOff, writeWhatsNewOff } from "@/lib/whats-new"
 
 const authClient = createAuthClient()
 
@@ -80,8 +81,12 @@ function loadPro() {
         return false
       }
       if (!response.ok) return readCachedPro()
-      const { pro } = (await response.json()) as { pro: boolean }
+      const { pro, whatsNew } = (await response.json()) as {
+        pro: boolean
+        whatsNew?: boolean
+      }
       writeCachedPro(pro)
+      writeWhatsNewOff(whatsNew === false)
       return pro
     },
     () => readCachedPro()
@@ -108,6 +113,28 @@ function usePro() {
   }, [])
 
   return pro
+}
+
+function useWhatsNewAllowed(due: boolean) {
+  const [allowed, setAllowed] = useState(false)
+
+  useEffect(() => {
+    if (!due) return
+    let active = true
+    const ready = readSignedIn() ? loadPro() : Promise.resolve()
+    ready.then(
+      () => {
+        if (active) setAllowed(!readWhatsNewOff())
+      },
+      () => {}
+    )
+    return () => {
+      active = false
+      setAllowed(false)
+    }
+  }, [due])
+
+  return allowed
 }
 
 function loadSession() {
@@ -200,6 +227,7 @@ export {
   startCheckout,
   usePro,
   useSession,
+  useWhatsNewAllowed,
   writeCachedPro,
   type CachedUser,
   type Session,

@@ -16,6 +16,7 @@ export const user = sqliteTable("user", {
     .notNull(),
   image: text("image"),
   unsubscribedAt: integer("unsubscribed_at", { mode: "timestamp_ms" }),
+  whatsNewOffAt: integer("whats_new_off_at", { mode: "timestamp_ms" }),
   createdAt: integer("created_at", { mode: "timestamp_ms" })
     .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
     .notNull(),

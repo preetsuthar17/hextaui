@@ -30,6 +30,7 @@ import {
   Field,
   FieldContent,
   FieldDescription,
+  FieldError,
   FieldLabel,
 } from "@/components/ui/field"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -56,6 +57,7 @@ import { PayByCard } from "@/components/site/pricing-checkout"
 import { usePlanOffer, usePlanPrice, useSaleActive } from "@/lib/pro/use-sale"
 import { trackPurchaseCompleted } from "@/lib/purchase-tracking"
 import { siteContactEmail } from "@/lib/site"
+import { writeWhatsNewOff } from "@/lib/whats-new"
 import {
   claimHref,
   postClaim,
@@ -77,6 +79,7 @@ type Plan = {
   upgradeCredit: number | null
   providers: string[]
   emailUpdates: boolean
+  whatsNew: boolean
 }
 
 const providerNames: Record<string, string> = {
@@ -123,6 +126,7 @@ async function fetchPlan(paymentId: string | null) {
   if (!response.ok) throw new Error("Could not load your plan")
   const plan = (await response.json()) as Plan
   writeCachedPro(plan.pro)
+  writeWhatsNewOff(plan.whatsNew === false)
   return plan
 }
 
@@ -349,30 +353,78 @@ function TeamUpgrade({ credit }: { credit: number }) {
   )
 }
 
-function EmailSettings({ subscribed }: { subscribed: boolean }) {
-  const save = (emailUpdates: boolean) =>
-    request("/api/account", {
-      method: "PATCH",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ emailUpdates }),
-    })
+function UpdateSwitch({
+  id,
+  label,
+  description,
+  defaultChecked,
+  onSave,
+}: {
+  id: string
+  label: string
+  description: string
+  defaultChecked: boolean
+  onSave: (on: boolean) => Promise<unknown>
+}) {
+  const [failed, setFailed] = useState(false)
+
+  const save = async (on: boolean) => {
+    setFailed(false)
+    try {
+      await onSave(on)
+    } catch (error) {
+      setFailed(true)
+      throw error
+    }
+  }
 
   return (
+    <Field orientation="horizontal">
+      <FieldContent>
+        <FieldLabel htmlFor={id}>{label}</FieldLabel>
+        <FieldDescription>{description}</FieldDescription>
+        {failed ? (
+          <FieldError match role="alert">
+            Couldn’t save this. Try again.
+          </FieldError>
+        ) : null}
+      </FieldContent>
+      <Switch id={id} defaultChecked={defaultChecked} onCheckedChange={save} />
+    </Field>
+  )
+}
+
+function saveUpdates(
+  change: { emailUpdates: boolean } | { whatsNew: boolean }
+) {
+  return request("/api/account", {
+    method: "PATCH",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(change),
+  })
+}
+
+function UpdateSettings({ plan }: { plan: Plan }) {
+  return (
     <section className="flex flex-col gap-5">
-      <h2 className="font-medium">Emails</h2>
-      <Field orientation="horizontal">
-        <FieldContent>
-          <FieldLabel htmlFor="email-updates">Release emails</FieldLabel>
-          <FieldDescription>
-            A short email when new components and blocks ship.
-          </FieldDescription>
-        </FieldContent>
-        <Switch
-          id="email-updates"
-          defaultChecked={subscribed}
-          onCheckedChange={save}
-        />
-      </Field>
+      <h2 className="font-medium">Updates</h2>
+      <UpdateSwitch
+        id="email-updates"
+        label="Release emails"
+        description="A short email when new components and blocks ship."
+        defaultChecked={plan.emailUpdates}
+        onSave={(emailUpdates) => saveUpdates({ emailUpdates })}
+      />
+      <UpdateSwitch
+        id="whats-new"
+        label="What’s new dialog"
+        description="A one-time note on the site after a big release."
+        defaultChecked={plan.whatsNew}
+        onSave={async (whatsNew) => {
+          await saveUpdates({ whatsNew })
+          writeWhatsNewOff(!whatsNew)
+        }}
+      />
     </section>
   )
 }
@@ -643,7 +695,7 @@ function AccountContent() {
       {owned === "solo" && plan?.upgradeCredit ? (
         <TeamUpgrade credit={plan.upgradeCredit} />
       ) : null}
-      {plan ? <EmailSettings subscribed={plan.emailUpdates} /> : null}
+      {plan ? <UpdateSettings plan={plan} /> : null}
       <div>
         <Button variant="outline" size="sm" onClick={() => signOut()}>
           Sign out

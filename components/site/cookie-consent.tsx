@@ -164,4 +164,4 @@ function CookieSettingsButton({ className }: { className?: string }) {
   )
 }
 
-export { CookieConsent, CookieSettingsButton }
+export { CookieConsent, CookieSettingsButton, useConsent }

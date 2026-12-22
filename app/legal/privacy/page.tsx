@@ -246,8 +246,11 @@ export default function Page() {
         <DocsParagraph>
           The site also saves a few preferences in your browser’s storage: your
           analytics choice, your theme, your package manager, recent searches,
-          the layout of resizable examples, whether you’ve signed in before, and
-          a cached GitHub star count. These never leave your device.
+          the layout of resizable examples, whether you’ve signed in before, the
+          last What’s new announcement you closed, and a cached GitHub star
+          count. These never leave your device. If you turn off the What’s new
+          dialog on your account page, that choice is saved to your account and
+          copied to your browser.
         </DocsParagraph>
       </LegalSection>
 

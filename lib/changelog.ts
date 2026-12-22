@@ -2,6 +2,7 @@ type ChangelogEntry = {
   date: string
   title: string
   body: string[]
+  highlights?: string[]
   added?: string[]
   changed?: string[]
   removed?: string[]

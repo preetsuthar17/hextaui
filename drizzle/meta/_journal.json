@@ -57,6 +57,13 @@
       "when": 1792731787836,
       "tag": "0007_guest_purchase",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1797948416015,
+      "tag": "0008_whats_new",
+      "breakpoints": true
     }
   ]
 }

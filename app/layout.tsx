@@ -15,6 +15,7 @@ import { SiteChrome, SiteFrame } from "@/components/site/site-chrome"
 import { SaleBanner } from "@/components/site/sale-banner"
 import { SiteHeader } from "@/components/site/site-header"
 import { WebMcp } from "@/components/site/web-mcp"
+import { WhatsNew } from "@/components/site/whats-new"
 import { ThemeProvider } from "@/components/theme-provider"
 import {
   siteAuthor,
@@ -27,10 +28,12 @@ import {
   siteUrl,
 } from "@/lib/site"
 import { catalogViewScript } from "@/lib/catalog-view"
+import { changelog } from "@/lib/changelog"
 import { docsComponents, docsHooks, docsUtilities } from "@/lib/docs"
 import { getGithubStars } from "@/lib/github"
 import { siteJsonLd } from "@/lib/structured-data"
 import { cn } from "@/lib/utils"
+import { pickWhatsNew } from "@/lib/whats-new"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -80,6 +83,7 @@ export const viewport: Viewport = {
 }
 
 const componentSlugs = docsComponents.map((entry) => entry.slug)
+const whatsNew = pickWhatsNew(changelog)
 const hooksHref = `/docs/${docsHooks[0]?.slug ?? docsUtilities[0]?.slug}`
 
 export default async function RootLayout({
@@ -129,6 +133,7 @@ export default async function RootLayout({
           </SiteChrome>
           <SiteChrome>
             <InAppBrowserPrompt />
+            {whatsNew ? <WhatsNew item={whatsNew} /> : null}
           </SiteChrome>
         </ThemeProvider>
         <AnalyticsScript />

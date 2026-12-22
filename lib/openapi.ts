@@ -441,9 +441,9 @@ function getOpenApiDocument() {
         patch: {
           operationId: "updateAccount",
           tags: ["Account"],
-          summary: "Turn release emails on or off",
+          summary: "Turn release emails or the What’s new dialog on or off",
           description:
-            "Sets whether the signed-in user gets an email when new HextaUI components and blocks ship. Every account starts subscribed. Only accepted from pages on hextaui.com.",
+            "Sets whether the signed-in user gets release emails and sees the What’s new dialog on hextaui.com. Send either field or both; a field you leave out keeps its value. Both start on. Only accepted from pages on hextaui.com.",
           security: signedIn,
           requestBody: {
             required: true,
@@ -451,11 +451,16 @@ function getOpenApiDocument() {
               [json]: {
                 schema: {
                   type: "object",
-                  required: ["emailUpdates"],
+                  minProperties: 1,
                   properties: {
                     emailUpdates: {
                       type: "boolean",
                       description: "`false` stops release emails.",
+                      example: false,
+                    },
+                    whatsNew: {
+                      type: "boolean",
+                      description: "`false` stops the What’s new dialog.",
                       example: false,
                     },
                   },
@@ -465,13 +470,15 @@ function getOpenApiDocument() {
           },
           responses: {
             "200": {
-              description: "The saved choice.",
+              description: "The fields that were saved.",
               content: {
                 [json]: {
                   schema: {
                     type: "object",
-                    required: ["emailUpdates"],
-                    properties: { emailUpdates: { type: "boolean" } },
+                    properties: {
+                      emailUpdates: { type: "boolean" },
+                      whatsNew: { type: "boolean" },
+                    },
                   },
                 },
               },
@@ -1130,6 +1137,7 @@ function getOpenApiDocument() {
             "purchasedAt",
             "providers",
             "emailUpdates",
+            "whatsNew",
           ],
           properties: {
             pro: { type: "boolean" },
@@ -1155,6 +1163,10 @@ function getOpenApiDocument() {
             emailUpdates: {
               type: "boolean",
               description: "Whether the account gets release emails.",
+            },
+            whatsNew: {
+              type: "boolean",
+              description: "Whether the account sees the What’s new dialog.",
             },
           },
         },

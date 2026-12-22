@@ -17,6 +17,14 @@ type Context = {
   env: PaymentsEnv
 }
 
+function isOptionalBoolean(value: unknown): value is boolean | undefined {
+  return value === undefined || typeof value === "boolean"
+}
+
+function offSince(on: boolean | undefined) {
+  return on === undefined ? undefined : on ? null : new Date()
+}
+
 export async function onRequestGet({ request, env }: Context) {
   const session = await getAuth(env).api.getSession({
     headers: request.headers,
@@ -42,7 +50,10 @@ export async function onRequestGet({ request, env }: Context) {
       .from(schema.account)
       .where(eq(schema.account.userId, userId)),
     db
-      .select({ unsubscribedAt: schema.user.unsubscribedAt })
+      .select({
+        unsubscribedAt: schema.user.unsubscribedAt,
+        whatsNewOffAt: schema.user.whatsNewOffAt,
+      })
       .from(schema.user)
       .where(eq(schema.user.id, userId)),
   ])
@@ -57,6 +68,7 @@ export async function onRequestGet({ request, env }: Context) {
       upgradeCredit: upgradeOffer(env, access)?.credit ?? null,
       providers: [...new Set(accounts.map((account) => account.providerId))],
       emailUpdates: !profile?.unsubscribedAt,
+      whatsNew: !profile?.whatsNewOffAt,
     },
     { headers: { "cache-control": "no-store" } }
   )
@@ -73,24 +85,35 @@ export async function onRequestPatch({ request, env }: Context) {
     return signInError()
   }
 
-  const body = (await request.json().catch(() => ({}))) as {
+  const body = (await request.json().catch(() => null)) as {
     emailUpdates?: unknown
-  }
-  if (typeof body.emailUpdates !== "boolean") {
+    whatsNew?: unknown
+  } | null
+  const emailUpdates = body?.emailUpdates
+  const whatsNew = body?.whatsNew
+  if (
+    (emailUpdates === undefined && whatsNew === undefined) ||
+    !isOptionalBoolean(emailUpdates) ||
+    !isOptionalBoolean(whatsNew)
+  ) {
     return apiError("bad_request", {
-      error: "Choose whether to get emails",
-      detail: "The emailUpdates field is missing or isn't true or false.",
-      resolution: 'Send { "emailUpdates": false } to stop release emails.',
+      error: "Choose which updates to get",
+      detail: "Send emailUpdates, whatsNew or both, each set to true or false.",
+      resolution:
+        'Send { "emailUpdates": false } to stop release emails, or { "whatsNew": false } to stop the What’s new dialog.',
     })
   }
 
   await getDb(env.DB)
     .update(schema.user)
-    .set({ unsubscribedAt: body.emailUpdates ? null : new Date() })
+    .set({
+      unsubscribedAt: offSince(emailUpdates),
+      whatsNewOffAt: offSince(whatsNew),
+    })
     .where(eq(schema.user.id, session.user.id))
 
   return Response.json(
-    { emailUpdates: body.emailUpdates },
+    { emailUpdates, whatsNew },
     { headers: { "cache-control": "no-store" } }
   )
 }
