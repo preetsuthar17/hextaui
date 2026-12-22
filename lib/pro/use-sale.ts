@@ -3,6 +3,10 @@
 import * as React from "react"
 
 import {
+  formatIndiaPrice,
+  formatPrice,
+  indiaOffer,
+  isIndiaOfferActive,
   isSaleActive,
   proPlans,
   sale,
@@ -11,27 +15,68 @@ import {
 
 const builtAt = Date.parse(process.env.NEXT_PUBLIC_BUILT_AT ?? "")
 
-function subscribe(onChange: () => void) {
-  const left = Date.parse(sale.endsAt) - Date.now()
-  if (left <= 0 || left > 2 ** 31 - 1) return () => {}
-  const timer = setTimeout(onChange, left + 1000)
-  return () => clearTimeout(timer)
+const indiaTimeZones = ["Asia/Kolkata", "Asia/Calcutta"]
+
+function subscribeUntil(endsAt: string) {
+  return (onChange: () => void) => {
+    const left = Date.parse(endsAt) - Date.now()
+    if (left <= 0 || left > 2 ** 31 - 1) return () => {}
+    const timer = setTimeout(onChange, left + 1000)
+    return () => clearTimeout(timer)
+  }
 }
 
-function getSnapshot() {
-  return isSaleActive()
-}
+const subscribeSale = subscribeUntil(sale.endsAt)
+const subscribeIndiaOffer = subscribeUntil(indiaOffer.endsAt)
 
-function getServerSnapshot() {
-  return Number.isNaN(builtAt) ? isSaleActive() : isSaleActive(builtAt)
+function atBuild(isActive: (now?: number) => boolean) {
+  return Number.isNaN(builtAt) ? isActive() : isActive(builtAt)
 }
 
 function useSaleActive() {
-  return React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+  return React.useSyncExternalStore(
+    subscribeSale,
+    () => isSaleActive(),
+    () => atBuild(isSaleActive)
+  )
+}
+
+function useIndiaOfferActive() {
+  return React.useSyncExternalStore(
+    subscribeIndiaOffer,
+    () => isIndiaOfferActive(),
+    () => atBuild(isIndiaOfferActive)
+  )
+}
+
+function isIndiaVisitor() {
+  return indiaTimeZones.includes(
+    Intl.DateTimeFormat().resolvedOptions().timeZone
+  )
+}
+
+function useIndiaVisitorOffer() {
+  return React.useSyncExternalStore(
+    subscribeIndiaOffer,
+    () => isIndiaOfferActive() && isIndiaVisitor(),
+    () => false
+  )
 }
 
 function usePlanPrice(plan: SalePlanId) {
   return useSaleActive() ? sale.prices[plan] : proPlans[plan].price
 }
 
-export { usePlanPrice, useSaleActive }
+function usePlanOffer(plan: SalePlanId) {
+  const upi = useIndiaVisitorOffer()
+  const price = formatPrice(usePlanPrice(plan))
+  return { price: upi ? formatIndiaPrice(plan) : price, upi }
+}
+
+export {
+  useIndiaOfferActive,
+  useIndiaVisitorOffer,
+  usePlanOffer,
+  usePlanPrice,
+  useSaleActive,
+}

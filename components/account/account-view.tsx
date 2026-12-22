@@ -52,7 +52,8 @@ import {
   type ProPlanId,
   type SalePlanId,
 } from "@/lib/pro/pricing"
-import { usePlanPrice, useSaleActive } from "@/lib/pro/use-sale"
+import { PayByCard } from "@/components/site/pricing-checkout"
+import { usePlanOffer, usePlanPrice, useSaleActive } from "@/lib/pro/use-sale"
 import { trackPurchaseCompleted } from "@/lib/purchase-tracking"
 import { siteContactEmail } from "@/lib/site"
 import {
@@ -233,6 +234,7 @@ function usePlan(
 function PlanCard({ plan }: { plan: ProPlan }) {
   const { guard, dialog } = useInAppBrowserGate()
   const price = usePlanPrice(plan.id)
+  const offer = usePlanOffer(plan.id)
 
   return (
     <div className="flex flex-col gap-4 rounded-xl border p-5">
@@ -244,24 +246,29 @@ function PlanCard({ plan }: { plan: ProPlan }) {
       </div>
       <p className="mt-auto flex items-baseline gap-2 tabular-nums">
         <span className="text-2xl font-semibold tracking-tight">
-          {formatPrice(price)}
+          {offer.price}
         </span>
-        {price < plan.price ? (
+        {!offer.upi && price < plan.price ? (
           <s className="text-sm text-muted-foreground">
             <span className="sr-only">Was </span>${plan.price}
           </s>
         ) : null}
-        <span className="text-sm text-muted-foreground">once</span>
+        <span className="text-sm text-muted-foreground">
+          {offer.upi ? "once by UPI, GST included" : "once"}
+        </span>
       </p>
       <Button
         variant={plan.id === "solo" ? "default" : "outline"}
         feedback
         successLabel="Redirecting…"
         errorLabel="Try again"
-        onClick={() => guard("checkout", () => startCheckout(plan.id))}
+        onClick={() =>
+          guard("checkout", () => startCheckout(plan.id, offer.upi))
+        }
       >
         Get {plan.name}
       </Button>
+      <PayByCard plan={plan.id} />
       {dialog}
     </div>
   )

@@ -17,7 +17,11 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { BlockCard } from "@/components/site/block-card"
-import { PricingActions } from "@/components/site/pricing-checkout"
+import {
+  IndiaPriceNote,
+  PricingActions,
+  UpiActions,
+} from "@/components/site/pricing-checkout"
 import { PricingRuler, type PricingPlan } from "@/components/site/pricing-ruler"
 import { JsonLd } from "@/components/site/json-ld"
 import {
@@ -33,18 +37,14 @@ import {
   getPricingBlockSections,
   getPricingBlocks,
   getProProductJsonLd,
+  indiaPrice,
   pricingCurrency,
   pricingQuestions,
   pricingSteps,
   proSummary,
   refundTerms,
 } from "@/lib/pricing-info"
-import {
-  formatPrice,
-  planPrice,
-  proPlans,
-  refundDays,
-} from "@/lib/pro/pricing"
+import { formatPrice, planPrice, proPlans, refundDays } from "@/lib/pro/pricing"
 import { faqPageJsonLd, pageJsonLd } from "@/lib/structured-data"
 
 export const metadata: Metadata = pageMetadata({
@@ -199,8 +199,9 @@ export default function Page() {
             <PricingRuler plans={plans} />
           </div>
           <p className="mt-10 text-sm text-pretty text-muted-foreground">
-            Prices in {pricingCurrency}, before any sales tax. Payments are
-            handled by Dodo Payments. Pro is covered by the{" "}
+            Prices in {pricingCurrency}, before any sales tax.{" "}
+            <IndiaPriceNote>{indiaPrice}</IndiaPriceNote>
+            Payments are handled by Dodo Payments. Pro is covered by the{" "}
             <Link href="/legal/license" className={linkClassName}>
               Pro License
             </Link>{" "}
@@ -210,6 +211,7 @@ export default function Page() {
             </Link>
             .
           </p>
+          <UpiActions className="mt-4" />
         </PageColumn>
       </section>
 
@@ -221,8 +223,8 @@ export default function Page() {
           className="mb-12 sm:mb-16"
         >
           {blocks.length} blocks across {categoryNames}, plus every category
-          released later. Every block has a live preview you can open before
-          you buy.
+          released later. Every block has a live preview you can open before you
+          buy.
         </SectionHead>
         {featuredBlocks.length > 0 ? (
           <ul className="mb-14 grid grid-cols-1 gap-3 sm:grid-cols-2">

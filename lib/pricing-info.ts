@@ -2,7 +2,10 @@ import { docsComponents, docsHooks, docsUtilities } from "@/lib/docs"
 import { frontmatter } from "@/lib/frontmatter"
 import { blockSections, proBlocks } from "@/lib/pro/catalog"
 import {
+  formatIndiaPrice,
   formatPrice,
+  indiaOffer,
+  isIndiaOfferActive,
   planPrice,
   proPlans,
   refundDays,
@@ -12,8 +15,9 @@ import {
 } from "@/lib/pro/pricing"
 import { absoluteUrl, siteContactEmail, siteName } from "@/lib/site"
 
-const pricingUpdated = "2026-10-29"
+const pricingUpdated = "2026-12-30"
 const pricingCurrency = "USD"
+const indiaPrice = `In India, Solo is ${formatIndiaPrice("solo")} and Team is ${formatIndiaPrice("team")}, including GST, when you pay by UPI, until ${indiaOffer.lastDay}.`
 
 const freeBlockTitles = proBlocks
   .filter((block) => block.free)
@@ -172,7 +176,7 @@ function getPricingMarkdown() {
     }),
     `# ${siteName} pricing`,
     `> ${description}`,
-    `Prices are in ${pricingCurrency}. Payments are handled by Dodo Payments.`,
+    `Prices are in ${pricingCurrency}. ${isIndiaOfferActive() ? `${indiaPrice} ` : ""}Payments are handled by Dodo Payments.`,
     `## ${freePlan.name}: free`,
     freePlan.summary,
     bullets(freePlan.includes),
@@ -264,6 +268,7 @@ export {
   getPricingBlockSections,
   getProProductJsonLd,
   getPricingMarkdown,
+  indiaPrice,
   priceLabel,
   pricingCurrency,
   pricingQuestions,

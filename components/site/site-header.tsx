@@ -42,8 +42,7 @@ import { comparisons } from "@/lib/compare"
 import { formatStars } from "@/lib/github"
 import { useChrome } from "@/lib/i18n/chrome"
 import { useSitePathname } from "@/lib/i18n/client"
-import { formatPrice } from "@/lib/pro/pricing"
-import { usePlanPrice } from "@/lib/pro/use-sale"
+import { usePlanOffer } from "@/lib/pro/use-sale"
 import { siteName, siteRepository } from "@/lib/site"
 
 const resourcePaths = [
@@ -57,146 +56,146 @@ const resourcePaths = [
 
 function buildMenus(hooksHref: string): Menu[] {
   return [
-  {
-    section: "blocks",
-    label: "Blocks",
-    primary: {
-      title: "Categories",
-      links: [
-        {
-          label: "AI",
-          href: "/blocks/chat-thread",
-          description: "Chat, streaming, tool calls and voice",
-          icon: IconSparkles,
-        },
-        {
-          label: "E-commerce",
-          href: "/blocks/storefront",
-          description: "Storefront, cart, checkout and admin",
-          icon: IconShoppingBag,
-        },
-        {
-          label: "Settings",
-          href: "/blocks/settings",
-          description: "Profile, billing, security and team",
-          icon: IconSettings,
-        },
-      ],
+    {
+      section: "blocks",
+      label: "Blocks",
+      primary: {
+        title: "Categories",
+        links: [
+          {
+            label: "AI",
+            href: "/blocks/chat-thread",
+            description: "Chat, streaming, tool calls and voice",
+            icon: IconSparkles,
+          },
+          {
+            label: "E-commerce",
+            href: "/blocks/storefront",
+            description: "Storefront, cart, checkout and admin",
+            icon: IconShoppingBag,
+          },
+          {
+            label: "Settings",
+            href: "/blocks/settings",
+            description: "Profile, billing, security and team",
+            icon: IconSettings,
+          },
+        ],
+      },
+      secondary: {
+        title: "Start here",
+        links: [
+          {
+            label: "Prompt Input",
+            href: "/blocks/prompt-input",
+            description: "Free to install, no account needed",
+            icon: IconTerminal2,
+          },
+          {
+            label: "All blocks",
+            href: "/blocks",
+            description: "Every block with a live preview",
+            icon: IconLayoutGrid,
+          },
+        ],
+      },
     },
-    secondary: {
-      title: "Start here",
-      links: [
-        {
-          label: "Prompt Input",
-          href: "/blocks/prompt-input",
-          description: "Free to install, no account needed",
-          icon: IconTerminal2,
-        },
-        {
-          label: "All blocks",
-          href: "/blocks",
-          description: "Every block with a live preview",
-          icon: IconLayoutGrid,
-        },
-      ],
+    {
+      section: "docs",
+      label: "Docs",
+      primary: {
+        title: "Documentation",
+        links: [
+          {
+            label: "Introduction",
+            href: "/docs",
+            description: "What HextaUI is and how it fits together",
+            icon: IconBook,
+          },
+          {
+            label: "Installation",
+            href: "/docs/installation",
+            description: "Set up shadcn/ui and add your first component",
+            icon: IconDownload,
+          },
+          {
+            label: "Components",
+            href: "/components",
+            description: "Every component with live examples",
+            icon: IconComponents,
+          },
+          {
+            label: "Hooks",
+            href: hooksHref,
+            description: "Hooks and utilities for motion, focus and state",
+            icon: IconCode,
+          },
+        ],
+      },
+      secondary: {
+        title: "For agents",
+        links: [
+          {
+            label: "MCP server",
+            href: "/docs/mcp",
+            description: "Let your assistant read the docs",
+            icon: IconPlugConnected,
+          },
+          {
+            label: "llms.txt",
+            href: "/llms.txt",
+            description: "The whole library as one plain-text map",
+            icon: IconFileText,
+          },
+        ],
+      },
     },
-  },
-  {
-    section: "docs",
-    label: "Docs",
-    primary: {
-      title: "Documentation",
-      links: [
-        {
-          label: "Introduction",
-          href: "/docs",
-          description: "What HextaUI is and how it fits together",
-          icon: IconBook,
-        },
-        {
-          label: "Installation",
-          href: "/docs/installation",
-          description: "Set up shadcn/ui and add your first component",
-          icon: IconDownload,
-        },
-        {
-          label: "Components",
-          href: "/components",
-          description: "Every component with live examples",
-          icon: IconComponents,
-        },
-        {
-          label: "Hooks",
-          href: hooksHref,
-          description: "Hooks and utilities for motion, focus and state",
-          icon: IconCode,
-        },
-      ],
+    {
+      section: "resources",
+      label: "Resources",
+      primary: {
+        title: "Resources",
+        links: [
+          {
+            label: "Blog",
+            href: "/blog",
+            description: "Guides for building AI and commerce UI",
+            icon: IconNews,
+          },
+          {
+            label: "Tools",
+            href: "/tools",
+            description: "Free theme editor and more for shadcn/ui",
+            icon: IconTool,
+          },
+          {
+            label: "Changelog",
+            href: "/changelog",
+            description: "What shipped and when",
+            icon: IconHistory,
+          },
+          {
+            label: "Sponsor",
+            href: "/sponsor",
+            description: "Reach developers building with React",
+            icon: IconHeart,
+          },
+          {
+            label: "About",
+            href: "/about",
+            description: "Who builds HextaUI and why",
+            icon: IconInfoCircle,
+          },
+        ],
+      },
+      secondary: {
+        title: "Compare",
+        links: comparisons.map((page) => ({
+          label: page.title,
+          href: page.href,
+        })),
+      },
     },
-    secondary: {
-      title: "For agents",
-      links: [
-        {
-          label: "MCP server",
-          href: "/docs/mcp",
-          description: "Let your assistant read the docs",
-          icon: IconPlugConnected,
-        },
-        {
-          label: "llms.txt",
-          href: "/llms.txt",
-          description: "The whole library as one plain-text map",
-          icon: IconFileText,
-        },
-      ],
-    },
-  },
-  {
-    section: "resources",
-    label: "Resources",
-    primary: {
-      title: "Resources",
-      links: [
-        {
-          label: "Blog",
-          href: "/blog",
-          description: "Guides for building AI and commerce UI",
-          icon: IconNews,
-        },
-        {
-          label: "Tools",
-          href: "/tools",
-          description: "Free theme editor and more for shadcn/ui",
-          icon: IconTool,
-        },
-        {
-          label: "Changelog",
-          href: "/changelog",
-          description: "What shipped and when",
-          icon: IconHistory,
-        },
-        {
-          label: "Sponsor",
-          href: "/sponsor",
-          description: "Reach developers building with React",
-          icon: IconHeart,
-        },
-        {
-          label: "About",
-          href: "/about",
-          description: "Who builds HextaUI and why",
-          icon: IconInfoCircle,
-        },
-      ],
-    },
-    secondary: {
-      title: "Compare",
-      links: comparisons.map((page) => ({
-        label: page.title,
-        href: page.href,
-      })),
-    },
-  },
   ]
 }
 
@@ -467,7 +466,7 @@ function SiteHeader({
   const home = active === "home"
   const headerRef = React.useRef<HTMLElement>(null)
   const stars = useGithubStars(initialStars)
-  const soloPrice = formatPrice(usePlanPrice("solo"))
+  const { price: soloPrice } = usePlanOffer("solo")
   const siteNav = useSiteNav()
 
   React.useEffect(() => {

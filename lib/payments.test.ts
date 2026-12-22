@@ -42,6 +42,8 @@ const env = {
   DODO_SOLO_PRODUCT_ID: "pdt_solo",
   DODO_TEAM_EARLY_PRODUCT_ID: "pdt_team_early",
   DODO_TEAM_PRODUCT_ID: "pdt_team",
+  DODO_SOLO_INDIA_PRODUCT_ID: "pdt_solo_india",
+  DODO_TEAM_INDIA_PRODUCT_ID: "pdt_team_india",
   DODO_UPGRADE_DISCOUNT_CODE: "UPGRADE_EARLY",
   DODO_UPGRADE_REGULAR_DISCOUNT_CODE: "UPGRADE_REGULAR",
 } as unknown as PaymentsEnv
@@ -54,6 +56,8 @@ function payment(overrides: {
   product?: string
   status?: string
   metadata?: Record<string, string>
+  method?: string
+  cardCountry?: string
 }): Payment {
   return {
     payment_id: overrides.id ?? "pay_1",
@@ -70,6 +74,8 @@ function payment(overrides: {
     total_amount: 4900,
     currency: "USD",
     refund_status: null,
+    payment_method: overrides.method ?? null,
+    card_issuing_country: overrides.cardCountry ?? null,
   } as unknown as Payment
 }
 
@@ -214,6 +220,88 @@ describe("findProAccess", () => {
     await addUser("u1", "buyer@example.com")
 
     expect(await findProAccess(db, "u1")).toBeNull()
+  })
+})
+
+describe("India price", () => {
+  it.each([
+    ["UPI", { method: "upi" }],
+    ["an Indian card", { method: "card", cardCountry: "IN" }],
+  ])("grants the plan for %s", async (_, paid) => {
+    await addUser("u1", "u1@example.com")
+    for (const plan of ["solo", "team"]) {
+      await recordPayment(
+        db,
+        payment({
+          id: `pay_${plan}`,
+          product: `pdt_${plan}_india`,
+          metadata: { user_id: "u1" },
+          ...paid,
+        }),
+        env
+      )
+    }
+    expect((await purchases()).map((row) => row.plan).sort()).toEqual([
+      "solo",
+      "team",
+    ])
+  })
+
+  it.each([
+    ["a foreign card", { method: "card", cardCountry: "GB" }],
+    ["an unknown method", {}],
+  ])("grants nothing for %s", async (_, paid) => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {})
+    await addUser("u1", "u1@example.com")
+    const result = await recordPayment(
+      db,
+      payment({
+        product: "pdt_solo_india",
+        metadata: { user_id: "u1" },
+        ...paid,
+      }),
+      env
+    )
+    expect(result).toBe("ignored")
+    expect(await purchases()).toEqual([])
+    expect(await guests()).toEqual([])
+    expect(error).toHaveBeenCalledOnce()
+    error.mockRestore()
+  })
+
+  it("still grants Pro when a payment lands after the price ends", async () => {
+    vi.useFakeTimers({
+      toFake: ["Date"],
+      now: new Date("2027-01-29T06:00:00Z"),
+    })
+    await addUser("u1", "u1@example.com")
+    await recordPayment(
+      db,
+      payment({
+        product: "pdt_solo_india",
+        method: "upi",
+        metadata: { user_id: "u1" },
+      }),
+      env
+    )
+    vi.useRealTimers()
+    expect((await findProAccess(db, "u1"))?.plan).toBe("solo")
+  })
+
+  it("gives no Team upgrade credit", async () => {
+    await addUser("u1", "u1@example.com")
+    await recordPayment(
+      db,
+      payment({
+        product: "pdt_solo_india",
+        method: "upi",
+        metadata: { user_id: "u1" },
+      }),
+      env
+    )
+    const access = await findProAccess(db, "u1")
+    expect(access?.plan).toBe("solo")
+    expect(upgradeOffer(env, access)).toBeNull()
   })
 })
 
