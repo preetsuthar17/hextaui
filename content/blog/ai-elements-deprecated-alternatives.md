@@ -1,10 +1,12 @@
-If you built an AI chat with Vercel's AI Elements this year, the repository now carries a notice: the library will be deprecated at the end of November 2026, replaced by AI Elements from shadcn/ui.
+If you built an AI chat with Vercel's AI Elements this year, the repository carries a notice: the library was due to be deprecated at the end of November 2026, replaced by AI Elements from shadcn/ui.
+
+**Update, 22 December 2026:** the date has passed. The repository isn't archived and the old docs are still online, but both point new projects to the shadcn/ui version.
 
 This post covers what that means for your code, what the replacement is, and the other options if you are starting an AI chat UI with shadcn/ui in late 2026. I maintain one of those options, [HextaUI](https://hextaui.com), so I will say where it fits and where it does not.
 
 ## First: your code keeps working
 
-AI Elements was a shadcn-style registry. The components were copied into your project. There is no package to stop receiving updates, so nothing breaks on 1 December. The deprecation means no new components and no fixes from Vercel, and the docs will eventually point elsewhere.
+AI Elements was a shadcn-style registry. The components were copied into your project. There is no package to stop receiving updates, so nothing in your project breaks. Don't plan on new components from Vercel, whose docs already point to the shadcn/ui version.
 
 You have time. Do not rush a migration this week.
 
@@ -73,7 +75,7 @@ I keep a more detailed comparison with the full piece-by-piece mapping at [hexta
 
 ## FAQ
 
-**When exactly is Vercel's AI Elements deprecated?** The repository says the end of November 2026.
+**When exactly is Vercel's AI Elements deprecated?** Vercel's notice gives the end of November 2026.
 
 **Will my existing AI Elements components break?** No. They live in your repository. They stop receiving updates.
 

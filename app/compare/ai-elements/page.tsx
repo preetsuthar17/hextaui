@@ -25,7 +25,7 @@ const questions = [
   {
     question: "Is Vercel’s AI Elements being deprecated?",
     answer:
-      "Yes. The AI Elements repository says it will be deprecated at the end of November 2026 and replaced by AI Elements from shadcn/ui. Code you already copied into your project keeps working, because it lives in your repository.",
+      "Yes. Vercel set the deprecation for the end of November 2026 and points new projects to AI Elements from shadcn/ui. Code you already copied into your project keeps working, because it lives in your repository.",
   },
   {
     question: "Does HextaUI need the AI SDK?",
@@ -62,14 +62,14 @@ export default function Page() {
         { name: "HextaUI vs AI Elements", path: "/compare/ai-elements" },
       ]}
       title="HextaUI and AI Elements"
-      lead="AI Elements gives you the pieces of an AI chat, such as a message, a prompt input and a tool call. HextaUI gives you the finished screens those pieces become, with the hard states already handled. This page compares them as of October 2026."
+      lead="AI Elements gives you the pieces of an AI chat, such as a message, a prompt input and a tool call. HextaUI gives you the finished screens those pieces become, with the hard states already handled. This page compares them as of December 2026."
     >
       <InfoSection title="Two things called AI Elements">
         <DocsParagraph>
           <LegalLink href="https://elements.ai-sdk.dev">AI Elements</LegalLink>{" "}
-          started at Vercel as a component library for the AI SDK. Its
-          repository now says it will be deprecated at the end of November 2026
-          and replaced by{" "}
+          started at Vercel as a component library for the AI SDK. Vercel set
+          its deprecation for the end of November 2026 and points new projects
+          to{" "}
           <LegalLink href="https://ui.shadcn.com/docs/ai-elements">
             AI Elements from shadcn/ui
           </LegalLink>
@@ -154,7 +154,7 @@ export default function Page() {
               values: [
                 "Active",
                 "New in October 2026",
-                "Deprecated at the end of November 2026",
+                "Deprecated, replaced by the shadcn/ui version",
               ],
             },
           ]}
@@ -313,7 +313,7 @@ export default function Page() {
             },
             {
               label: "Canvas, Node, Edge",
-              values: ["No counterpart. HextaUI has no workflow canvas."],
+              values: [<LegalLink href="/blocks/workflow">Workflow</LegalLink>],
             },
           ]}
         />
@@ -338,10 +338,6 @@ export default function Page() {
             they fail, yourself.
           </li>
           <li>
-            You need a workflow canvas with nodes and edges. Vercel’s version
-            has one, and HextaUI doesn’t.
-          </li>
-          <li>
             You want Radix primitives. HextaUI is built on Base UI only, while
             the shadcn/ui version offers both.
           </li>
@@ -354,9 +350,9 @@ export default function Page() {
 
       <InfoSection title="Moving off Vercel’s AI Elements">
         <DocsParagraph>
-          Nothing breaks at the end of November. The components are already
-          source in your repository, and shadcn/ui says existing users don’t
-          need to migrate. When you do touch those screens again, you have three
+          Nothing in your project breaks. The components are already source in
+          your repository, and shadcn/ui says existing users don’t need to
+          migrate. When you do touch those screens again, you have three
           options: keep the code and maintain it yourself, move to the shadcn/ui
           patterns, or replace a screen with a HextaUI block.
         </DocsParagraph>

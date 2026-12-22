@@ -139,7 +139,7 @@ const blogPosts: BlogPost[] = [
       "Vercel's AI Elements is being deprecated. Here are the alternatives for shadcn/ui AI chat UI",
     seoTitle: "AI Elements is deprecated: shadcn/ui alternatives",
     description:
-      "Vercel's AI Elements is deprecated at the end of November 2026. What replaces it, what to do with code you copied, and five shadcn/ui AI chat options compared.",
+      "Vercel's AI Elements is deprecated. What replaces it, what to do with code you copied, and five shadcn/ui AI chat options compared.",
     tags: ["AI", "shadcn/ui", "React", "Next.js"],
     published: "2026-10-16",
   },

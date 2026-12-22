@@ -29,10 +29,12 @@ function BlockFrame({
   name,
   title,
   free,
+  lazy,
 }: {
   name: string
   title: string
   free?: boolean
+  lazy?: boolean
 }) {
   const [viewport, setViewport] = React.useState<Viewport>("desktop")
   const src = `/preview/blocks/${name}`
@@ -89,6 +91,7 @@ function BlockFrame({
           <iframe
             src={src}
             title={`${title} preview`}
+            loading={lazy ? "lazy" : undefined}
             className="block size-full"
           />
         </div>

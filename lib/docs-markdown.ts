@@ -24,6 +24,7 @@ import {
   type DocsProp,
 } from "@/components/docs/docs-props-table"
 import { DocsRelated } from "@/components/docs/docs-related"
+import { BlockFrame } from "@/components/blocks/block-frame"
 import { UnlessPro } from "@/components/blocks/unless-pro"
 import {
   ContactEmail,
@@ -212,6 +213,7 @@ const markdownElementTypes = new Set<unknown>([
   CompareLinks,
   CompareLinkGrid,
   MoreComparisons,
+  BlockFrame,
   JsonLd,
   Link,
   TrackedLink,
@@ -371,6 +373,12 @@ async function element(
 
   if (node.type === CompareLinks || node.type === CompareLinkGrid) {
     return [linkList(props.items as CompareLinkItem[])]
+  }
+
+  if (node.type === BlockFrame) {
+    return [
+      `[Open the live ${String(props.title)} preview](${absoluteUrl(`/preview/blocks/${String(props.name)}`)})`,
+    ]
   }
 
   if (node.type === MoreComparisons) {

@@ -1,8 +1,11 @@
 import { readdirSync } from "node:fs"
 import path from "node:path"
 
+import * as React from "react"
 import { describe, expect, it } from "vitest"
 
+import { BlockFrame } from "@/components/blocks/block-frame"
+import { renderMarkdownBlocks } from "@/lib/docs-markdown"
 import { finishMarkdownPage, markdownMeta } from "@/lib/md/format"
 import {
   htmlPathFor,
@@ -98,5 +101,17 @@ describe("Markdown page format", () => {
       path: "/",
     })
     expect(page).toMatch(/^---\ntitle: "T"\n---\n# T\n\n> S\n\nCanonical: /)
+  })
+
+  it("links block previews that only render as iframes", async () => {
+    const frame = React.createElement(BlockFrame, {
+      name: "hexta-ai",
+      title: "HextaAI",
+    })
+    expect(
+      await renderMarkdownBlocks(frame, { source: false, slug: "" })
+    ).toEqual([
+      "[Open the live HextaAI preview](https://hextaui.com/preview/blocks/hexta-ai)",
+    ])
   })
 })
