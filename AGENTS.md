@@ -10,6 +10,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 After making changes, run `pnpm lint` and fix all errors.
 
+To check a change, follow VERIFY.md.
+
 ## Page metadata
 
 Every page sets its head tags with `pageMetadata()` from `lib/metadata.ts`. Don't write a `Metadata` object by hand.
