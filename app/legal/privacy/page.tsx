@@ -26,7 +26,7 @@ export default function Page() {
       href="/legal/privacy"
       title="Privacy Policy"
       description={String(metadata.description)}
-      updated="2026-12-13"
+      updated="2026-12-22"
     >
       <DocsParagraph>
         HextaUI (hextaui.com) is run by Preet Suthar, an individual based in
@@ -76,12 +76,14 @@ export default function Page() {
             </strong>{" "}
             Umami, an open-source analytics tool I host myself, records the
             pages you view, the page you came from, your screen size, browser,
-            operating system, language and approximate location (country,
-            region and city, looked up from your IP address, which isn’t
-            stored), the links you follow to other sites and which buttons you
-            click on this site. It sets no cookies. If you buy something, the
-            plan, amount and currency are recorded with your visit. If you sign
-            in, your visits are linked to your account’s ID, name and email.
+            operating system, language and approximate location (country, region
+            and city, looked up from your IP address, which isn’t stored in
+            Umami), the links you follow to other sites, which buttons you click
+            on this site, whether you interacted with a page, how fast pages
+            load and any script errors. It sets no cookies. If you buy
+            something, the plan, currency, amount paid and amount before tax are
+            recorded with your visit. If you sign in, your visits are linked to
+            your account’s ID, name and email.
           </li>
           <li>
             <strong className="font-medium text-foreground">
@@ -134,6 +136,12 @@ export default function Page() {
           and issues the invoice, under its own privacy policy. From Dodo I
           receive and keep the payment ID, its customer ID for you, the product,
           amount, currency, status and date.
+        </DocsParagraph>
+        <DocsParagraph>
+          When you start a checkout, the site also sends Dodo your IP address
+          and your browser’s user agent. Dodo keeps them with the payment and
+          sends them back when it goes through, so my analytics can match the
+          sale to your visit.
         </DocsParagraph>
         <DocsParagraph>
           You can pay before you have an account. Until you sign in, I also keep
@@ -214,9 +222,9 @@ export default function Page() {
 
       <LegalSection title="Cookies and browser storage">
         <DocsParagraph>
-          Without your consent, the only cookies are the ones that make
-          sign-in work. Analytics sets no cookies. The authentication system
-          sets these (their names start with <DocsCode>better-auth</DocsCode>):
+          Without your consent, the only cookies are the ones that make sign-in
+          work. Analytics sets no cookies. The authentication system sets these
+          (their names start with <DocsCode>better-auth</DocsCode>):
         </DocsParagraph>
         <DocsList>
           <li>A session cookie that keeps you signed in for up to 30 days.</li>
@@ -269,8 +277,8 @@ export default function Page() {
             provides analytics, hosted in Finland.
           </li>
           <li>
-            <strong className="font-medium text-foreground">Umami</strong>{" "}
-            is the analytics tool I host myself, on a server I run.
+            <strong className="font-medium text-foreground">Umami</strong> is
+            the analytics tool I host myself, on a server I run.
           </li>
           <li>
             <strong className="font-medium text-foreground">Google</strong>{" "}

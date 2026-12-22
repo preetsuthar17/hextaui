@@ -1,14 +1,21 @@
 import { getDb } from "@/lib/db"
-import { getPayments, recordPayment, revokePurchase } from "@/lib/payments"
+import {
+  getPayments,
+  paymentProduct,
+  recordPayment,
+  revokePurchase,
+} from "@/lib/payments"
 import { syncSponsorSubscription, type SponsorEnv } from "@/lib/sponsor-server"
 import { apiError } from "@/lib/api-error"
+import { sendPaymentEvent } from "@/lib/umami-server"
 
 type Context = {
   request: Request
   env: SponsorEnv
+  waitUntil: (promise: Promise<unknown>) => void
 }
 
-export async function onRequestPost({ request, env }: Context) {
+export async function onRequestPost({ request, env, waitUntil }: Context) {
   const body = await request.text()
 
   let event
@@ -27,9 +34,14 @@ export async function onRequestPost({ request, env }: Context) {
   const db = getDb(env.DB)
 
   switch (event.type) {
-    case "payment.succeeded":
+    case "payment.succeeded": {
       await recordPayment(db, event.data, env)
+      const product = paymentProduct(env, event.data)
+      if (product && env.DODO_PAYMENTS_ENVIRONMENT === "live_mode") {
+        waitUntil(sendPaymentEvent(event.data, product.plan))
+      }
       break
+    }
     case "refund.succeeded":
       if (!event.data.is_partial) {
         await revokePurchase(db, event.data.payment_id, "refunded")

@@ -106,32 +106,43 @@ describe("POST /api/checkout", () => {
     expect(params.metadata.claim).toBeTruthy()
   })
 
-  it("attaches the Minilytics visitor and session to the payment", async () => {
-    mocks.getSession.mockResolvedValue({
-      user: { id: "u1", email: "ada@example.com", name: "Ada" },
-    })
+  it("stores the buyer's IP and user agent on the payment", async () => {
+    mocks.getSession.mockResolvedValue(null)
     const request = post({ plan: "solo" })
-    request.headers.set("cookie", "theme=dark; ml_vid=vid-1; ml_sid=sid-2")
+    request.headers.set("cf-connecting-ip", "203.0.113.7")
+    request.headers.set("user-agent", "Mozilla/5.0 Test")
     await onRequestPost({ request, env: makeEnv() })
 
     const params = mocks.create.mock.calls[0][0] as CheckoutParams
     expect(params.metadata).toMatchObject({
-      user_id: "u1",
       plan: "solo",
-      ml_visitor_id: "vid-1",
-      ml_session_id: "sid-2",
+      visit_ip: "203.0.113.7",
+      visit_ua: "Mozilla/5.0 Test",
     })
-    expect(params.metadata.claim).toBeTruthy()
   })
 
-  it("sends empty attribution when the tracker is blocked", async () => {
-    mocks.getSession.mockResolvedValue(null)
-    await onRequestPost({ request: post({ plan: "solo" }), env: makeEnv() })
+  it.each([
+    ["the IP is missing", { "user-agent": "Mozilla/5.0 Test" }],
+    ["the user agent is missing", { "cf-connecting-ip": "203.0.113.7" }],
+    [
+      "the user agent is over Dodo's limit",
+      { "cf-connecting-ip": "203.0.113.7", "user-agent": "a".repeat(501) },
+    ],
+  ])(
+    "still opens checkout without visit details when %s",
+    async (_, headers) => {
+      mocks.getSession.mockResolvedValue(null)
+      const request = post({ plan: "solo" })
+      for (const [name, value] of Object.entries(headers)) {
+        request.headers.set(name, value)
+      }
+      const response = await onRequestPost({ request, env: makeEnv() })
 
-    const params = mocks.create.mock.calls[0][0] as CheckoutParams
-    expect(params.metadata.ml_visitor_id).toBe("")
-    expect(params.metadata.ml_session_id).toBe("")
-  })
+      expect(response.status).toBe(200)
+      const params = mocks.create.mock.calls[0][0] as CheckoutParams
+      expect(Object.keys(params.metadata).sort()).toEqual(["claim", "plan"])
+    }
+  )
 
   it("skips checkout for a plan the account already has", async () => {
     const env = makeEnv()
