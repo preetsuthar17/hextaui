@@ -65,5 +65,4 @@ export {
   umamiWebsiteId,
   whenUmamiSettled,
   withUmami,
-  type UmamiData,
 }

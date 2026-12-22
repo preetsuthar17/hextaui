@@ -23,6 +23,24 @@ function trackOutbound(event: MouseEvent) {
   withUmami((umami) => umami.track("outbound", { url: url.href }))
 }
 
+const engagedEvents = ["pointerdown", "keydown", "wheel", "touchmove"]
+
+function trackFirstInput() {
+  const controller = new AbortController()
+  const onInput = () => {
+    controller.abort()
+    withUmami((umami) => umami.track("engaged"))
+  }
+  for (const name of engagedEvents) {
+    window.addEventListener(name, onInput, {
+      capture: true,
+      passive: true,
+      signal: controller.signal,
+    })
+  }
+  return () => controller.abort()
+}
+
 function AnalyticsScript() {
   const topLevel = React.useSyncExternalStore(
     noop,
@@ -36,12 +54,19 @@ function AnalyticsScript() {
     return () => document.removeEventListener("click", trackOutbound, true)
   }, [topLevel])
 
+  React.useEffect(() => {
+    if (topLevel) return trackFirstInput()
+  }, [topLevel])
+
   return topLevel ? (
     <>
       <Script
         defer
         data-website-id={umamiWebsiteId}
         data-domains="hextaui.com"
+        data-performance="true"
+        data-errors="true"
+        data-exclude-hash="true"
         src={umamiSrc}
         strategy="afterInteractive"
         onLoad={umamiSettled}

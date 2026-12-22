@@ -42,6 +42,19 @@ describe("trackPurchaseCompleted", () => {
     )
   })
 
+  it("sends Umami the purchase without revenue", () => {
+    const umami = { track: vi.fn(), identify: vi.fn() }
+    window.umami = umami
+    trackPurchaseCompleted(purchase)
+    delete window.umami
+
+    expect(umami.track).toHaveBeenCalledWith("purchase_completed", {
+      plan: "solo",
+      value: "49",
+      currency: "USD",
+    })
+  })
+
   it("sends a GA4 purchase only when GA is loaded under consent", () => {
     testWindow.gtag = vi.fn()
     trackPurchaseCompleted(purchase)

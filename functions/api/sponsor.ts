@@ -1,4 +1,3 @@
-import { attributionMetadata } from "@/lib/attribution"
 import { getDb } from "@/lib/db"
 import { isSameOrigin } from "@/lib/origin"
 import { parseSponsorInput } from "@/lib/sponsor"
@@ -47,11 +46,6 @@ export async function onRequestPost({ request, env }: Context) {
     })
   }
 
-  const url = await startSponsorCheckout(
-    env,
-    db,
-    parsed.input,
-    attributionMetadata(request)
-  )
+  const url = await startSponsorCheckout(env, db, parsed.input)
   return Response.json({ url })
 }

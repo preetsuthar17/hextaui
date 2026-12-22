@@ -1,4 +1,4 @@
-import { attributionMetadata } from "@/lib/attribution"
+import { visitMetadata } from "@/lib/attribution"
 import { getAuth } from "@/lib/auth"
 import { getDb } from "@/lib/db"
 import { isSameOrigin } from "@/lib/origin"
@@ -49,8 +49,7 @@ export async function onRequestPost({ request, env }: Context) {
       : env.DODO_SALE_TEAM_DISCOUNT_CODE
     : undefined
   const discountCode =
-    saleCode ||
-    (plan === "team" ? upgradeOffer(env, access)?.code : undefined)
+    saleCode || (plan === "team" ? upgradeOffer(env, access)?.code : undefined)
 
   const productId = checkoutProduct(env, plan)
   if (!productId) {
@@ -70,7 +69,7 @@ export async function onRequestPost({ request, env }: Context) {
       ...(user
         ? { user_id: user.id, plan, claim: claim.nonce }
         : { plan, claim: claim.nonce }),
-      ...attributionMetadata(request),
+      ...visitMetadata(request),
     },
     return_url: checkoutReturnUrl(env.BETTER_AUTH_URL, claim.token),
   })

@@ -481,6 +481,7 @@ export {
   findProAccess,
   getPayments,
   maskEmail,
+  paymentProduct,
   recordPayment,
   revokePurchase,
   upgradeOffer,
