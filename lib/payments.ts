@@ -31,6 +31,8 @@ type PaymentsEnv = AuthEnv & {
   DODO_TEAM_PRODUCT_ID: string
   DODO_UNLIMITED_EARLY_PRODUCT_ID?: string
   DODO_UNLIMITED_PRODUCT_ID?: string
+  DODO_SOLO_INDIA_PRODUCT_ID?: string
+  DODO_TEAM_INDIA_PRODUCT_ID?: string
   DODO_UPGRADE_DISCOUNT_CODE?: string
   DODO_UPGRADE_REGULAR_DISCOUNT_CODE?: string
   DODO_SALE_SOLO_DISCOUNT_CODE?: string
@@ -76,22 +78,27 @@ function planProducts(env: PaymentsEnv) {
     solo: {
       early: env.DODO_SOLO_EARLY_PRODUCT_ID,
       regular: env.DODO_SOLO_PRODUCT_ID,
+      india: env.DODO_SOLO_INDIA_PRODUCT_ID,
     },
     team: {
       early: env.DODO_TEAM_EARLY_PRODUCT_ID,
       regular: env.DODO_TEAM_PRODUCT_ID,
+      india: env.DODO_TEAM_INDIA_PRODUCT_ID,
     },
     unlimited: {
       early: env.DODO_UNLIMITED_EARLY_PRODUCT_ID,
       regular: env.DODO_UNLIMITED_PRODUCT_ID,
     },
-  } satisfies Record<ProPlanId, { early?: string; regular?: string }>
+  } satisfies Record<
+    ProPlanId,
+    { early?: string; regular?: string; india?: string }
+  >
 }
 
 function productPlans(env: PaymentsEnv) {
   const plans = new Map<string, ProPlanId>()
   for (const [plan, products] of Object.entries(planProducts(env))) {
-    for (const id of [products.early, products.regular]) {
+    for (const id of Object.values(products)) {
       if (id) plans.set(id, plan as ProPlanId)
     }
   }
@@ -103,8 +110,26 @@ function checkoutProduct(env: PaymentsEnv, plan: SalePlanId) {
   return (plan === "solo" ? early : regular) || null
 }
 
+function indiaProduct(env: PaymentsEnv, plan: SalePlanId) {
+  return planProducts(env)[plan].india || null
+}
+
+function isIndiaProduct(env: PaymentsEnv, productId: string) {
+  return (
+    productId === indiaProduct(env, "solo") ||
+    productId === indiaProduct(env, "team")
+  )
+}
+
+function paidFromIndia(payment: Payment) {
+  return (
+    payment.payment_method === "upi" || payment.card_issuing_country === "IN"
+  )
+}
+
 function upgradeOffer(env: PaymentsEnv, access: ProAccess | null) {
   if (access?.via !== "owner" || access.plan !== "solo") return null
+  if (isIndiaProduct(env, access.purchase.productId)) return null
   const early = access.purchase.productId === env.DODO_SOLO_EARLY_PRODUCT_ID
   const code = early
     ? env.DODO_UPGRADE_DISCOUNT_CODE
@@ -119,7 +144,16 @@ function paymentProduct(env: PaymentsEnv, payment: Payment) {
     ?.map((item) => item.product_id)
     .find((id) => plans.has(id))
   const plan = productId ? plans.get(productId) : undefined
-  return productId && plan ? { productId, plan } : null
+  if (!productId || !plan) return null
+  if (isIndiaProduct(env, productId) && !paidFromIndia(payment)) {
+    console.error("India price paid from outside India", {
+      paymentId: payment.payment_id,
+      method: payment.payment_method,
+      type: payment.payment_method_type,
+    })
+    return null
+  }
+  return { productId, plan }
 }
 
 function paymentClaim(payment: Payment) {
@@ -480,6 +514,7 @@ export {
   findOwnPurchase,
   findProAccess,
   getPayments,
+  indiaProduct,
   maskEmail,
   paymentProduct,
   recordPayment,

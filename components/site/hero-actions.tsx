@@ -5,12 +5,17 @@ import { cn } from "cn"
 
 import { TrackedLink } from "@/components/site/tracked-link"
 import { useChrome } from "@/lib/i18n/chrome"
-import { formatPrice } from "@/lib/pro/pricing"
-import { usePlanPrice } from "@/lib/pro/use-sale"
+import { usePlanOffer } from "@/lib/pro/use-sale"
 
-function ProPriceLink({ from, className }: { from: string; className: string }) {
+function ProPriceLink({
+  from,
+  className,
+}: {
+  from: string
+  className: string
+}) {
   const c = useChrome()
-  const price = formatPrice(usePlanPrice("solo"))
+  const { price } = usePlanOffer("solo")
 
   return (
     <TrackedLink
@@ -34,7 +39,7 @@ function HeroActions({
   payment: string
   refund: string
 }) {
-  const price = formatPrice(usePlanPrice("solo"))
+  const { price } = usePlanOffer("solo")
 
   return (
     <div className="flex flex-col items-center gap-3">

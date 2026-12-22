@@ -5,16 +5,17 @@ import Link from "@/components/site/link"
 import { IconCheck } from "@tabler/icons-react"
 import { cn } from "cn"
 
-import { CheckoutButton } from "@/components/site/pricing-checkout"
+import { CheckoutButton, PayByCard } from "@/components/site/pricing-checkout"
 import { buttonVariants } from "@/components/ui/button"
 import { NumberFlow } from "@/components/ui/number-flow"
 import {
+  formatIndiaPrice,
   formatPrice,
   sale as saleConfig,
   proPlans,
   type SalePlanId,
 } from "@/lib/pro/pricing"
-import { useSaleActive } from "@/lib/pro/use-sale"
+import { useIndiaVisitorOffer, useSaleActive } from "@/lib/pro/use-sale"
 
 type PricingPlanId = "free" | SalePlanId
 
@@ -90,6 +91,7 @@ function PricingRuler({ plans }: { plans: PricingPlan[] }) {
   const [ref, seen] = useInView<HTMLDivElement>()
   const [active, setActive] = React.useState<PricingPlanId | null>(null)
   const onSale = useSaleActive()
+  const india = useIndiaVisitorOffer()
   const rows = plans.map((plan, index) => ({
     plan,
     index,
@@ -107,62 +109,66 @@ function PricingRuler({ plans }: { plans: PricingPlan[] }) {
       data-run={seen || undefined}
       onPointerLeave={() => setActive(null)}
     >
-      <div className="pricing-ruler-scale" aria-hidden="true">
-        <div className="pricing-ruler-track" />
-        {rulerTicks.map((value) => (
-          <span
-            key={value}
-            ref={cssVars({ "--p": String(value) })}
-            className="pricing-ruler-tick"
-            data-edge={
-              value === 0 ? "start" : value === rulerMax ? "end" : undefined
-            }
+      {india ? null : (
+        <>
+          <div className="pricing-ruler-scale" aria-hidden="true">
+            <div className="pricing-ruler-track" />
+            {rulerTicks.map((value) => (
+              <span
+                key={value}
+                ref={cssVars({ "--p": String(value) })}
+                className="pricing-ruler-tick"
+                data-edge={
+                  value === 0 ? "start" : value === rulerMax ? "end" : undefined
+                }
+              >
+                ${value}
+              </span>
+            ))}
+            {rows.map(({ plan, now }) => (
+              <span
+                key={plan.id}
+                ref={cssVars({ "--p": String(now) })}
+                className="pricing-ruler-pin"
+                data-plan={plan.id}
+                onPointerEnter={() => setActive(plan.id)}
+                {...state(plan.id)}
+              >
+                <span className="pricing-ruler-pin-label">
+                  <span className="text-muted-foreground">{plan.name}</span>
+                  <NumberFlow
+                    value={now}
+                    prefix="$"
+                    format={priceFormat}
+                    duration={1100}
+                    className="font-semibold tabular-nums"
+                  />
+                </span>
+              </span>
+            ))}
+          </div>
+          <svg
+            className="pricing-ruler-links hidden lg:block"
+            viewBox="0 0 100 64"
+            preserveAspectRatio="none"
+            aria-hidden="true"
           >
-            ${value}
-          </span>
-        ))}
-        {rows.map(({ plan, now }) => (
-          <span
-            key={plan.id}
-            ref={cssVars({ "--p": String(now) })}
-            className="pricing-ruler-pin"
-            data-plan={plan.id}
-            onPointerEnter={() => setActive(plan.id)}
-            {...state(plan.id)}
-          >
-            <span className="pricing-ruler-pin-label">
-              <span className="text-muted-foreground">{plan.name}</span>
-              <NumberFlow
-                value={now}
-                prefix="$"
-                format={priceFormat}
-                duration={1100}
-                className="font-semibold tabular-nums"
-              />
-            </span>
-          </span>
-        ))}
-      </div>
-      <svg
-        className="pricing-ruler-links hidden lg:block"
-        viewBox="0 0 100 64"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        {rows.map(({ plan, index, now }) => {
-          const from = (now / rulerMax) * 100
-          const to = ((index + 0.5) / rows.length) * 100
-          return (
-            <path
-              key={plan.id}
-              className="pricing-ruler-link"
-              d={`M ${from} 0 C ${from} 34, ${to} 30, ${to} 64`}
-              vectorEffect="non-scaling-stroke"
-              {...state(plan.id)}
-            />
-          )
-        })}
-      </svg>
+            {rows.map(({ plan, index, now }) => {
+              const from = (now / rulerMax) * 100
+              const to = ((index + 0.5) / rows.length) * 100
+              return (
+                <path
+                  key={plan.id}
+                  className="pricing-ruler-link"
+                  d={`M ${from} 0 C ${from} 34, ${to} 30, ${to} 64`}
+                  vectorEffect="non-scaling-stroke"
+                  {...state(plan.id)}
+                />
+              )
+            })}
+          </svg>
+        </>
+      )}
       <ul className="mt-10 grid gap-y-12 sm:grid-cols-3 sm:gap-x-8 lg:mt-0 lg:gap-x-0">
         {rows.map(({ plan, now }) => (
           <li
@@ -191,9 +197,11 @@ function PricingRuler({ plans }: { plans: PricingPlan[] }) {
             <div className="flex flex-col gap-1.5 lg:items-center">
               <p className="flex items-baseline gap-2 tabular-nums">
                 <span className="marketing-number font-semibold">
-                  {formatPrice(now)}
+                  {india && plan.id !== "free"
+                    ? formatIndiaPrice(plan.id)
+                    : formatPrice(now)}
                 </span>
-                {now < listPrice(plan.id) ? (
+                {!india && now < listPrice(plan.id) ? (
                   <s className="text-muted-foreground">
                     <span className="sr-only">Was </span>
                     {formatPrice(listPrice(plan.id))}
@@ -203,9 +211,11 @@ function PricingRuler({ plans }: { plans: PricingPlan[] }) {
               <p className="text-xs font-medium text-muted-foreground">
                 {plan.id === "free"
                   ? "Free forever"
-                  : now < listPrice(plan.id)
-                    ? `Paid once · ${saleConfig.name} price`
-                    : "Paid once"}
+                  : india
+                    ? "Paid once by UPI · GST included"
+                    : now < listPrice(plan.id)
+                      ? `Paid once · ${saleConfig.name} price`
+                      : "Paid once"}
               </p>
             </div>
             <ul className="flex flex-col gap-2 border-t pt-5 text-sm">
@@ -226,7 +236,10 @@ function PricingRuler({ plans }: { plans: PricingPlan[] }) {
               {plan.id === "free" ? (
                 <FreePlanLink />
               ) : (
-                <CheckoutButton plan={plan.id} className="w-full" />
+                <div className="flex flex-col gap-1">
+                  <CheckoutButton plan={plan.id} className="w-full" />
+                  <PayByCard plan={plan.id} className="w-full" />
+                </div>
               )}
             </div>
           </li>

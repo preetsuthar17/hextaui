@@ -44,6 +44,12 @@ const earlySoloPrice = 49
 
 const regularSoloPrice = 79
 
+const indiaOffer = {
+  prices: { solo: 2999, team: 14999 },
+  endsAt: "2027-01-28T18:30:00Z",
+  lastDay: "January 28",
+} as const
+
 const sale = {
   name: "Black Friday",
   prices: { solo: 49, team: 149 },
@@ -54,12 +60,20 @@ function isSaleActive(now = Date.now()) {
   return now < Date.parse(sale.endsAt)
 }
 
+function isIndiaOfferActive(now = Date.now()) {
+  return now < Date.parse(indiaOffer.endsAt)
+}
+
 function planPrice(plan: SalePlanId, now = Date.now()) {
   return isSaleActive(now) ? sale.prices[plan] : proPlans[plan].price
 }
 
 function formatPrice(value: number) {
   return Number.isInteger(value) ? `$${value}` : `$${value.toFixed(2)}`
+}
+
+function formatIndiaPrice(plan: SalePlanId) {
+  return `₹${indiaOffer.prices[plan].toLocaleString("en-IN")}`
 }
 
 function isProPlanId(value: unknown): value is ProPlanId {
@@ -77,7 +91,10 @@ function isTeamPlan(plan: ProPlanId): plan is TeamPlanId {
 export {
   allProPlans,
   earlySoloPrice,
+  formatIndiaPrice,
   formatPrice,
+  indiaOffer,
+  isIndiaOfferActive,
   isProPlanId,
   isSaleActive,
   isSalePlanId,

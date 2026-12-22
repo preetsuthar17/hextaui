@@ -2,11 +2,7 @@
 
 import * as React from "react"
 import Link from "@/components/site/link"
-import {
-  IconBrandGithub,
-  IconBrandGoogle,
-  IconLock,
-} from "@tabler/icons-react"
+import { IconBrandGithub, IconBrandGoogle, IconLock } from "@tabler/icons-react"
 
 import { DocsCodePanel } from "@/components/docs/docs-code-panel"
 import { Button } from "@/components/ui/button"
@@ -23,8 +19,7 @@ import { BlockBuyButton, BlockPriceNote } from "@/components/blocks/block-buy"
 import { useInAppBrowserGate } from "@/components/site/open-in-browser"
 import { signIn, startCheckout, useSession } from "@/lib/auth-client"
 import { useChrome } from "@/lib/i18n/chrome"
-import { formatPrice } from "@/lib/pro/pricing"
-import { usePlanPrice } from "@/lib/pro/use-sale"
+import { usePlanOffer } from "@/lib/pro/use-sale"
 import { track } from "@/lib/track"
 
 type ProFile = { path: string; code: string; html: string }
@@ -79,7 +74,7 @@ function LockedCode({
   reason: "signed-out" | "free"
 }) {
   const c = useChrome()
-  const price = formatPrice(usePlanPrice("solo"))
+  const { price, upi } = usePlanOffer("solo")
   const { guard, dialog } = useInAppBrowserGate()
 
   return (
@@ -139,7 +134,7 @@ function LockedCode({
                   to: "checkout",
                   block: name,
                 })
-                return guard("checkout", () => startCheckout("solo"))
+                return guard("checkout", () => startCheckout("solo", upi))
               }}
             >
               {c("Get the full block")}

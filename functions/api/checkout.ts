@@ -6,11 +6,17 @@ import {
   checkoutProduct,
   findProAccess,
   getPayments,
+  indiaProduct,
   upgradeOffer,
   type PaymentsEnv,
 } from "@/lib/payments"
 import { checkoutReturnUrl, createClaim } from "@/lib/purchase-claim"
-import { isSaleActive, isSalePlanId, planRank } from "@/lib/pro/pricing"
+import {
+  isIndiaOfferActive,
+  isSaleActive,
+  isSalePlanId,
+  planRank,
+} from "@/lib/pro/pricing"
 import { apiError, sameOriginError } from "@/lib/api-error"
 
 type Context = {
@@ -23,13 +29,25 @@ export async function onRequestPost({ request, env }: Context) {
     return sameOriginError()
   }
 
-  const body = (await request.json().catch(() => ({}))) as { plan?: unknown }
+  const body = (await request.json().catch(() => ({}))) as {
+    plan?: unknown
+    upi?: unknown
+  }
+  const upi = body.upi === true
   const plan = body.plan ?? "solo"
   if (!isSalePlanId(plan)) {
     return apiError("bad_request", {
       error: "Unknown plan",
       detail: "The plan must be solo or team.",
       resolution: 'Send { "plan": "solo" } or { "plan": "team" }.',
+    })
+  }
+
+  if (upi && !isIndiaOfferActive()) {
+    return apiError("not_found", {
+      error: "The India price has ended",
+      detail: "UPI checkout at the India price is no longer on sale.",
+      resolution: 'Send { "plan": "solo" } or { "plan": "team" } without upi.',
     })
   }
 
@@ -51,7 +69,7 @@ export async function onRequestPost({ request, env }: Context) {
   const discountCode =
     saleCode || (plan === "team" ? upgradeOffer(env, access)?.code : undefined)
 
-  const productId = checkoutProduct(env, plan)
+  const productId = upi ? indiaProduct(env, plan) : checkoutProduct(env, plan)
   if (!productId) {
     return apiError("not_found", {
       error: "This plan isn't on sale yet",
@@ -63,7 +81,20 @@ export async function onRequestPost({ request, env }: Context) {
   const claim = await createClaim(env.BETTER_AUTH_SECRET)
   const checkout = await getPayments(env).checkoutSessions.create({
     product_cart: [{ product_id: productId, quantity: 1 }],
-    ...(discountCode ? { discount_codes: [discountCode] } : {}),
+    minimal_address: true,
+    ...(upi
+      ? {
+          allowed_payment_method_types: ["upi_intent" as const],
+          billing_address: { country: "IN" as const },
+          billing_currency: "INR" as const,
+          feature_flags: {
+            allow_currency_selection: false,
+            allow_discount_code: false,
+          },
+        }
+      : discountCode
+        ? { discount_codes: [discountCode] }
+        : {}),
     ...(user ? { customer: { email: user.email, name: user.name } } : {}),
     metadata: {
       ...(user

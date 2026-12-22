@@ -6,8 +6,8 @@ import { useInAppBrowserGate } from "@/components/site/open-in-browser"
 import { Button } from "@/components/ui/button"
 import { startCheckout } from "@/lib/auth-client"
 import { useChrome } from "@/lib/i18n/chrome"
-import { formatPrice, refundDays } from "@/lib/pro/pricing"
-import { usePlanPrice } from "@/lib/pro/use-sale"
+import { refundDays } from "@/lib/pro/pricing"
+import { usePlanOffer } from "@/lib/pro/use-sale"
 import { track } from "@/lib/track"
 
 function fill(text: string, values: Record<string, string | number>) {
@@ -30,7 +30,7 @@ function BlockBuyButton({
   pro?: boolean
 }) {
   const c = useChrome()
-  const price = formatPrice(usePlanPrice("solo"))
+  const { price } = usePlanOffer("solo")
 
   return (
     <Button
@@ -66,7 +66,7 @@ function BlockBuyButton({
 
 function BlockPriceNote({ count }: { count: number }) {
   const c = useChrome()
-  const price = formatPrice(usePlanPrice("solo"))
+  const { price } = usePlanOffer("solo")
 
   return (
     <>
@@ -83,6 +83,7 @@ function BlockPriceNote({ count }: { count: number }) {
 
 function BlockCheckoutButton({ name, from }: { name: string; from: string }) {
   const c = useChrome()
+  const { upi } = usePlanOffer("solo")
   const { guard, dialog } = useInAppBrowserGate()
 
   return (
@@ -94,7 +95,7 @@ function BlockCheckoutButton({ name, from }: { name: string; from: string }) {
         errorLabel={c("Try again")}
         onClick={() => {
           track("Pro link clicked", { from, to: "checkout", block: name })
-          return guard("checkout", () => startCheckout("solo"))
+          return guard("checkout", () => startCheckout("solo", upi))
         }}
       >
         {c("Get Pro")}
@@ -114,7 +115,7 @@ function BlockBuyBar({
   free?: boolean
 }) {
   const c = useChrome()
-  const price = formatPrice(usePlanPrice("solo"))
+  const { price } = usePlanOffer("solo")
 
   return (
     <UnlessPro
