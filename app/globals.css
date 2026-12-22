@@ -1363,6 +1363,30 @@
   }
 }
 
+:root[data-from="shadcn"] {
+  & .marketing-display {
+    font-size: clamp(2rem, 1.2rem + 2.2vw, 2.75rem);
+  }
+  & .hero-copy {
+    gap: 1.25rem;
+    padding-top: 2.25rem;
+    @media (max-width: 39.99rem) {
+      padding-top: 1.5rem;
+    }
+  }
+  & .hero-lede {
+    margin-top: 0.75rem;
+  }
+  & .hero-logos {
+    @media (max-width: 39.99rem) {
+      display: none;
+    }
+  }
+  & .hero-stage {
+    margin-top: 1.75rem;
+  }
+}
+
 .marketing-heading {
   font-family: var(--font-display);
   font-size: 2rem;

@@ -48,7 +48,7 @@ export default function Page() {
         <span aria-hidden="true" className="hero-gradient" />
         <span aria-hidden="true" className="hero-lines" />
         <div className="frame-width relative flex flex-col items-center px-4 sm:px-8">
-          <div className="flex w-full max-w-215 flex-col items-center gap-7 pt-10 text-center text-white sm:gap-10 sm:pt-24">
+          <div className="hero-copy flex w-full max-w-215 flex-col items-center gap-7 pt-10 text-center text-white sm:gap-10 sm:pt-24">
             <div className="flex flex-col items-center">
               <h1
                 id="home-title"
@@ -56,7 +56,7 @@ export default function Page() {
               >
                 <T>Ship your AI app’s chat UI this weekend</T>
               </h1>
-              <p className="hero-reveal mt-5 max-w-140 text-base/6 font-medium text-pretty text-white/85 [--reveal-delay:0.6s] sm:text-lg/7">
+              <p className="hero-lede hero-reveal mt-5 max-w-140 text-base/6 font-medium text-pretty text-white/85 [--reveal-delay:0.6s] sm:text-lg/7">
                 <T>
                   Skip the weeks it takes to get streaming, tool calls, voice
                   and agent states right, and drop in shadcn/ui blocks that
@@ -71,11 +71,11 @@ export default function Page() {
                 refund={t("{days}-day refund", { days: refundDays })}
               />
             </div>
-            <div className="hero-reveal [--reveal-delay:0.8s]">
+            <div className="hero-logos hero-reveal [--reveal-delay:0.8s]">
               <CustomerLogos label={t("Used by developers at")} />
             </div>
           </div>
-          <div className="relative mt-8 w-full max-w-252 pb-20 sm:mt-14 sm:pb-28">
+          <div className="hero-stage relative mt-8 w-full max-w-252 pb-20 sm:mt-14 sm:pb-28">
             <h2 id="home-preview" className="sr-only">
               {t("Live previews")}
             </h2>
