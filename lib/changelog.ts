@@ -16,6 +16,22 @@ const changelogGroups = [
 
 const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-22",
+    title: "UPI prices for India and safer tool approvals",
+    body: [
+      "Pro can now be paid by UPI in India at a lower price until January 28. The Integrations and Tool Calls docs move to the AI SDK's current approval setting, and the chat template comparison is rewritten.",
+    ],
+    added: [
+      "UPI checkout in India: Solo is ₹2,999 and Team is ₹14,999, including GST, until January 28.",
+      "Account: a What's new switch turns off announcements on the site.",
+    ],
+    changed: [
+      "Integrations: the approvals example uses the AI SDK's `toolApproval` instead of the deprecated `needsApproval`. `toolsFor` now returns `tools` and `toolApproval`, so pass both to `streamText` when you update.",
+      "Tool Calls: the docs explain approvals with `toolApproval`.",
+      "Compare: the shadcn AI chat templates page opens with the table and picks, adds shadcn/ui's chatbot template and prices, and says what HextaUI leaves out.",
+    ],
+  },
+  {
     date: "2026-12-15",
     title: "A calmer Cart and Address Form",
     body: [
