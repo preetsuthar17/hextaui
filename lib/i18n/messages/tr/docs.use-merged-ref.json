@@ -1,5 +1,4 @@
 {
-  "A video player with a scrubbable seek bar, auto-hiding controls, keyboard shortcuts, speed, picture in picture and full screen.": "Sürüklenebilir arama çubuğu, otomatik gizlenen denetimler, klavye kısayolları, hız, pencere içinde pencere ve tam ekranı olan bir video oynatıcı.",
   "An element has one `ref`, but components often need to hand it to several places: the parent that forwarded a ref, a local ref for effects, and hooks that work through a callback ref.`useMergedRef` returns one callback that feeds all of them.": "Bir öğenin tek bir `ref`'i vardır, ama bileşenler çoğu zaman onu birkaç yere vermek ister: ref ileten üst öğe, effect'ler için yerel bir ref ve geri çağırma ref'iyle çalışan hook'lar. `useMergedRef` hepsini besleyen tek bir geri çağırma döndürür.",
   "For one forwarded ref plus a local object ref, <0>useComposedRef</0> is shorter.": "İletilen tek bir ref ve yerel bir nesne ref'i için <0>useComposedRef</0> daha kısadır.",
   "Object refs, callback refs or undefined.": "Nesne ref'leri, geri çağırma ref'leri veya undefined.",

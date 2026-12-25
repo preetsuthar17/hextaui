@@ -181,4 +181,14 @@ describe("getSpinDelta", () => {
       container.querySelector("[data-slot=number-flow]")!.getAttribute("dir")
     ).toBe("auto")
   })
+
+  it("aligns every cell to the line instead of the clipped box", () => {
+    const { container } = render(
+      <NumberFlow value={48.5} format={{ style: "currency", currency: "USD" }} />
+    )
+    const cells = [...root(container).querySelectorAll("[data-number-flow-key]")]
+
+    expect(cells.length).toBe(6)
+    expect(cells.every((item) => item.classList.contains("align-top"))).toBe(true)
+  })
 })

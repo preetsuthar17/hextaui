@@ -1,6 +1,5 @@
 {
   "An on/off toggle you can tap, press or drag, with a thumb that stretches under your finger and an optional pending state for saves.": "Um toggle de ligar/desligar que você pode tocar, pressionar ou arrastar, com um thumb que se estica sob o dedo e um estado pendente opcional para salvamentos.",
-  "Disabled and read-only": "Desabilitado e somente leitura",
   "In a field": "Em um field",
   "On and off marks": "Marcas de ligado e desligado",
   "Pass `checked` and `onCheckedChange`.": "Passe `checked` e `onCheckedChange`.",

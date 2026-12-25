@@ -1,5 +1,4 @@
 [
-  "A video player with a scrubbable seek bar, auto-hiding controls, keyboard shortcuts, speed, picture in picture and full screen.",
   "An element has one `ref`, but components often need to hand it to several places: the parent that forwarded a ref, a local ref for effects, and hooks that work through a callback ref.`useMergedRef` returns one callback that feeds all of them.",
   "For one forwarded ref plus a local object ref, <0>useComposedRef</0> is shorter.",
   "Object refs, callback refs or undefined.",

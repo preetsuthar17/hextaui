@@ -38,7 +38,6 @@
   "Present when any slot is filled.": "Herhangi bir slot doluyken bulunur.",
   "Present when every slot is filled.": "Her slot doluyken bulunur.",
   "Present when read-only, including while loading.": "Yükleme dahil salt okunur olduğunda bulunur.",
-  "Present when required.": "Zorunlu olduğunda bulunur.",
   "Present when the slot has a character.": "Slotta bir karakter olduğunda bulunur.",
   "Present while a slot has focus.": "Bir slot odaktayken bulunur.",
   "Present while the field shakes after the status turns to error.": "Durum error olduktan sonra alan sarsılırken bulunur.",

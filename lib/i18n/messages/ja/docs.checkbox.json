@@ -16,8 +16,6 @@
   "Pass `checked` and `onCheckedChange` to keep the state in your own code.": "状態を自分のコードで管理するには、`checked` と `onCheckedChange` を渡します。",
   "Present when indeterminate.": "不確定状態のときに付与されます。",
   "Present when invalid inside a Base UI Field.": "Base UI の Field 内で無効なときに付与されます。",
-  "Present when read-only.": "読み取り専用のときに付与されます。",
-  "Present when required.": "必須のときに付与されます。",
   "Present when the group is disabled.": "グループが無効なときに付与されます。",
   "Present when ticked.": "チェックされているときに付与されます。",
   "Present when unticked.": "チェックされていないときに付与されます。",

@@ -30,7 +30,6 @@
   "Size of the edge fades. They animate in and out.": "Kenar solmalarının boyutu. Giriş ve çıkışta animasyonludur.",
   "Space kept above messages scrolled into view.": "Görünüme kaydırılan mesajların üstünde bırakılan boşluk.",
   "Stable id for following, anchors and counts.": "Takip, çapalar ve sayımlar için kararlı id.",
-  "Target the button in CSS.": "CSS'te düğmeyi hedefler.",
   "The jump button's label says how many messages are new, so \"3 new messages\" is read out, not just an arrow.": "Atlama düğmesinin etiketi kaç mesajın yeni olduğunu söyler; böylece yalnızca bir ok değil, \"3 yeni mesaj\" okunur.",
   "The unseen count, while it's above zero.": "Görülmeyenlerin sayısı; sıfırın üstündeyken.",
   "The viewport is a labelled, focusable region and the content is a `role=\"log\"`, so screen readers announce new messages as they arrive. Give the viewport an `aria-label`.": "Viewport etiketli, odaklanabilir bir bölgedir ve içerik bir `role=\"log\"`'dur; böylece ekran okuyucular yeni mesajları geldikçe duyurur. Viewport'a bir `aria-label` verin.",

@@ -10,12 +10,11 @@
   "Called when the shopper picks an option, and when the block replaces one that’s no longer offered.": "Alışverişçi bir seçenek seçtiğinde ve blok artık sunulmayan bir seçeneği değiştirdiğinde çağrılır.",
   "Carrier APIs return transit days or a delivery date. Pass them through and the block turns them into real dates, skipping weekends and the holidays you list.": "Kargo API'leri taşıma günlerini veya bir teslimat tarihi döndürür. Bunları iletin; blok hafta sonlarını ve listelediğiniz tatilleri atlayarak gerçek tarihlere dönüştürür.",
   "Closes the ZIP code popover and returns focus to Change.": "Posta kodu popover'ını kapatır ve odağı Change'e döndürür.",
-  "Days nothing ships or arrives on.": "Hiçbir şeyin gönderilmediği veya ulaşmadığı günler.",
-  "Delivery dates as YYYY-MM-DD, or business days counted from the ship day.": "YYYY-MM-DD biçiminde teslimat tarihleri veya gönderim gününden itibaren sayılan iş günleri.",
+  "Delivery dates as YYYY-MM-DD, or business days counted from the ship day. Leave it out when you don’t know, and the card shows no date.": "YYYY-MM-DD biçiminde teslimat tarihleri veya gönderim gününden itibaren sayılan iş günleri. Bilmiyorsanız boş bırakın; kart tarih göstermez.",
   "Delivery options for checkout and delivery dates for product pages. Handles order cutoffs, store pickup and rates that change with the address.": "Ödeme için teslimat seçenekleri ve ürün sayfaları için teslimat tarihleri. Sipariş son saatlerini, mağazadan teslim almayı ve adrese göre değişen ücretleri ele alır.",
   "DeliveryEstimate": "DeliveryEstimate",
   "Every visible and announced string, including the cutoff and ready sentences.": "Son sipariş saati ve hazır olma cümleleri dahil görünen ve duyurulan tüm metinler.",
-  "ISO time of the order cutoff for this estimate. After it, the estimate moves one business day.": "Bu tahmin için son sipariş saatinin ISO zamanı. Ondan sonra tahmin bir iş günü kayar.",
+  "ISO time of the order cutoff for this estimate. After it, the estimate moves one business day. A cutoff on a closed day moves to the next open day.": "Bu tahmin için son sipariş saatinin ISO zamanı. Ondan sonra tahmin bir iş günü kayar. Kapalı bir güne denk gelen son sipariş saati bir sonraki açık güne kayar.",
   "Loading shows skeleton cards; error shows the error message with Retry.": "Yükleme skeleton kartları gösterir; hata ise hata mesajını Retry ile gösterir.",
   "Locale for dates and prices.": "Tarihler ve fiyatlar için locale.",
   "Looks up a new ZIP code. Return null when you don’t deliver there; throw to show your message.": "Yeni bir posta kodunu sorgular. Oraya teslimat yapmıyorsanız null döndürün; mesajınızı göstermek için hata fırlatın.",
@@ -40,7 +39,7 @@
   "Show the cutoff line only when it’s this many minutes away or fewer.": "Son sipariş saati satırını yalnızca bu kadar dakika veya daha az kaldığında gösterir.",
   "Shows Change address when there are no options.": "Seçenek olmadığında Change address'i gösterir.",
   "Shows Retry in the error state. A returned promise shows a spinner on the button.": "Hata durumunda Retry'ı gösterir. Döndürülen bir promise düğmede bir spinner gösterir.",
-  "Store details for pickup. readyBy is an ISO time.": "Teslim alma için mağaza bilgileri. readyBy bir ISO zamanıdır.",
+  "Store details for pickup. readyBy is an ISO time. Once it has passed, the card says “Ready now”.": "Teslim alma için mağaza bilgileri. readyBy bir ISO zamanıdır. Bu saat geçtiğinde kart “Ready now” der.",
   "Stripe shipping rates": "Stripe kargo ücretleri",
   "Stripe shipping rates carry a price in minor units and a delivery estimate in business days, hours or weeks. Convert them once and let the block show dates instead of speeds.": "Stripe kargo ücretleri, alt birim cinsinden bir fiyat ve iş günü, saat veya hafta cinsinden bir teslimat tahmini taşır. Bunları bir kez dönüştürün ve bloğun hızlar yerine tarihleri göstermesine izin verin.",
   "Submits the ZIP code in the delivery estimate popover.": "Teslimat tahmini popover'ındaki posta kodunu gönderir.",
@@ -57,5 +56,6 @@
   "The returns line. null hides it.": "İade satırı. null onu gizler.",
   "The selected rate id. Leave undefined for uncontrolled.": "Seçili ücret id'si. Kontrolsüz kullanım için undefined bırakın.",
   "The usual price, struck through, when shipping is discounted.": "Kargo indirimliyken üstü çizili olarak gösterilen normal fiyat.",
-  "Turn a rate into dates for a given time, including cutoffs, and work out the fastest and cheapest badges.": "Bir ücreti, son sipariş saatleri dahil belirli bir zaman için tarihlere dönüştürür ve en hızlı ile en ucuz rozetlerini hesaplar."
+  "Turn a rate into dates for a given time, including cutoffs, and work out the fastest and cheapest badges.": "Bir ücreti, son sipariş saatleri dahil belirli bir zaman için tarihlere dönüştürür ve en hızlı ile en ucuz rozetlerini hesaplar.",
+  "When two or more options have dates, each card also shows a thin line of the coming days with its arrival days filled in. Every card uses the same scale, so speeds are easy to compare. An option without an estimate leads with its name and promises no date.": "İki veya daha fazla seçeneğin tarihi olduğunda, her kart önümüzdeki günleri gösteren ince bir çizgi de içerir ve varış günleri doludur. Tüm kartlar aynı ölçeği kullanır, böylece hızları karşılaştırmak kolaydır. Tahmini olmayan bir seçenek adıyla başlar ve hiçbir tarih vaat etmez."
 }

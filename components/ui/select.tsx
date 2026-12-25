@@ -50,7 +50,7 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
     <SelectPrimitive.Value
       data-slot="select-value"
       className={mergeClassName(
-        "flex min-w-0 flex-1 items-center gap-2 truncate text-start",
+        "block min-w-0 flex-1 truncate text-start has-[>*]:flex has-[>*]:items-center has-[>*]:gap-2",
         className
       )}
       {...props}

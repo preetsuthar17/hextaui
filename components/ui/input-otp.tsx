@@ -122,7 +122,8 @@ function normalizeCode(
     validationType === "none" ? null : validationPatterns[validationType]
   const filter = (value: string) =>
     pattern ? value.replace(pattern, "") : value
-  let value = filter(raw.replace(/\s/g, ""))
+  const plain = pattern ? raw.normalize("NFKC") : raw
+  let value = filter(plain.replace(/\s/g, ""))
   if (normalizeValue) {
     value = filter(normalizeValue(value))
   }
@@ -349,6 +350,7 @@ function InputOTP({
   onValueChange,
   length,
   validationType = "numeric",
+  inputMode,
   normalizeValue,
   disabled = false,
   onFocus,
@@ -472,8 +474,13 @@ function InputOTP({
         value={value}
         onValueChange={handleValueChange}
         length={length}
-        validationType={validationType}
-        normalizeValue={normalizeValue}
+        validationType="none"
+        inputMode={
+          inputMode ?? (validationType === "numeric" ? "numeric" : "text")
+        }
+        normalizeValue={(next) =>
+          normalizeCode(next, length, validationType, normalizeValue)
+        }
         disabled={disabled}
         readOnly={locked}
         onKeyDownCapture={(event) => {

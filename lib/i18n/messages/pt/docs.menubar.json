@@ -6,7 +6,6 @@
   "Disable a single menu with `disabled` on <l1/>, or the whole bar on <l2/>. Arrow keys skip disabled menus.": "Desabilite um único menu com `disabled` em <l1/>, ou a barra inteira em <l2/>. As setas ignoram menus desabilitados.",
   "Each <l0/> is a Dropdown menu, so items, checkbox and radio items, submenus, labels and shortcuts work and look exactly the same. Open a menu, then move the pointer or press the arrow keys to sweep across the bar.": "Cada <l0/> é um Dropdown menu, então itens, itens de checkbox e de rádio, submenus, rótulos e atalhos funcionam e têm exatamente a mesma aparência. Abra um menu e depois mova o ponteiro ou use as setas para percorrer a barra.",
   "Give the menubar a name with `aria-label`. It renders `role=\"menubar\"` and each trigger is a menu item, so screen readers announce it as an application menu.": "Dê um nome à menubar com `aria-label`. Ela renderiza `role=\"menubar\"` e cada gatilho é um item de menu, então os leitores de tela a anunciam como um menu de aplicativo.",
-  "Icons": "Ícones",
   "Items": "Itens",
   "Lines the menu's items up with the trigger's label.": "Alinha os itens do menu com o rótulo do gatilho.",
   "Menu parts accept the same props as their Dropdown menu counterparts.": "As partes do menu aceitam as mesmas props que suas equivalentes do Dropdown menu.",

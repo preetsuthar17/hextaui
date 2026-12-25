@@ -28,7 +28,6 @@
   "Present while the input shakes after a failed submit.": "Başarısız bir gönderimden sonra girdi sarsılırken bulunur.",
   "Present within the threshold, and at the limit.": "Eşik içinde ve sınırda bulunur.",
   "Read only": "Salt okunur",
-  "Required.": "Zorunlu.",
   "Shake once when a form submit finds this input invalid. Works with native validation, Base UI Field and libraries that set aria-invalid. Skipped under reduced motion.": "Bir form gönderimi bu girdiyi geçersiz bulduğunda bir kez sarsılır. Yerel doğrulama, Base UI Field ve aria-invalid ayarlayan kütüphanelerle çalışır. Azaltılmış harekette atlanır.",
   "Shows the invalid edge and focus ring.": "Geçersiz kenarı ve odak halkasını gösterir.",
   "Side by side with a gap, or joined into one control inside a <l0/>, where the input takes the remaining width.": "Boşlukla yan yana veya bir <l0/> içinde tek bir kontrol olacak şekilde birleşik; girdi kalan genişliği alır.",

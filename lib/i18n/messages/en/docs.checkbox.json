@@ -16,8 +16,6 @@
   "Pass `checked` and `onCheckedChange` to keep the state in your own code.",
   "Present when indeterminate.",
   "Present when invalid inside a Base UI Field.",
-  "Present when read-only.",
-  "Present when required.",
   "Present when the group is disabled.",
   "Present when ticked.",
   "Present when unticked.",

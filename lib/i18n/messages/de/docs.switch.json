@@ -1,6 +1,5 @@
 {
   "An on/off toggle you can tap, press or drag, with a thumb that stretches under your finger and an optional pending state for saves.": "Ein Ein/Aus-Schalter, den du antippen, drücken oder ziehen kannst, mit einem Thumb, der sich unter deinem Finger streckt, und einem optionalen Pending-Zustand für Speichervorgänge.",
-  "Disabled and read-only": "Deaktiviert und schreibgeschützt",
   "In a field": "In einem Field",
   "On and off marks": "Ein- und Aus-Markierungen",
   "Pass `checked` and `onCheckedChange`.": "Übergib `checked` und `onCheckedChange`.",

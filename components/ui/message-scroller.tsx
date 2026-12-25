@@ -52,6 +52,33 @@ function MessageScrollerViewport({
   )
 }
 
+const scrollKeys = new Set([
+  "ArrowDown",
+  "ArrowUp",
+  "End",
+  "Home",
+  "PageDown",
+  "PageUp",
+  " ",
+])
+
+function isScrollIntent(event: Event, viewport: HTMLElement) {
+  if (event.type === "pointerdown") {
+    return event.target === viewport
+  }
+  if (event instanceof KeyboardEvent) {
+    return (
+      scrollKeys.has(event.key) &&
+      !(event.target as Element).closest(
+        event.key === " "
+          ? "input, textarea, select, button, [contenteditable]"
+          : "input, textarea, select, [contenteditable]"
+      )
+    )
+  }
+  return true
+}
+
 const MessageScrollerReadyContext = React.createContext(false)
 
 function useSpacerHold(contentRef: React.RefObject<HTMLDivElement | null>) {
@@ -114,7 +141,10 @@ function useSpacerHold(contentRef: React.RefObject<HTMLDivElement | null>) {
       }
     }
 
-    const onUserScroll = () => {
+    const onUserScroll = (event: Event) => {
+      if (!isScrollIntent(event, viewport)) {
+        return
+      }
       reading = true
       if (!collapsed) {
         release()
@@ -158,7 +188,7 @@ function useSpacerHold(contentRef: React.RefObject<HTMLDivElement | null>) {
     const rows = new MutationObserver(onRows)
     rows.observe(content, { childList: true })
     viewport.addEventListener("scroll", onScroll, { passive: true })
-    const intents = ["wheel", "touchstart", "keydown", "pointerdown"] as const
+    const intents = ["wheel", "touchmove", "keydown", "pointerdown"] as const
     for (const type of intents) {
       viewport.addEventListener(type, onUserScroll, { passive: true })
     }

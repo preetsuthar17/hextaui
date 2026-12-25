@@ -224,13 +224,14 @@ function sectionFor(
   return null
 }
 
-const textAction = "site-nav-item inline-flex items-center gap-1"
+const textAction =
+  "site-nav-item inline-flex items-center gap-1 whitespace-nowrap"
 
 const loadSiteNav = () => import("@/components/site/site-nav")
 
 type SiteNavModule = Awaited<ReturnType<typeof loadSiteNav>>
 
-const desktopQuery = "(min-width: 48rem) and (hover: hover)"
+const desktopQuery = "(min-width: 64rem) and (hover: hover)"
 
 function useSiteNav() {
   const [siteNav, setSiteNav] = React.useState<SiteNavModule | null>(null)
@@ -416,7 +417,7 @@ function MobileMenu({ menus }: { menus: Menu[] }) {
         aria-label={c("Menu")}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="md:hidden"
+        className="lg:hidden"
         onPointerDown={prefetchMobileMenu}
         onFocus={prefetchMobileMenu}
         onClick={() => {
@@ -503,11 +504,11 @@ function SiteHeader({
         className
       )}
     >
-      <div className="frame-width grid h-12 grid-cols-[1fr_auto] items-center gap-6 px-4 sm:px-8 md:grid-cols-[1fr_auto_1fr]">
+      <div className="frame-width grid h-12 grid-cols-[1fr_auto] items-center gap-3 px-4 sm:gap-6 sm:px-8 lg:max-xl:gap-3 lg:grid-cols-[1fr_auto_1fr]">
         <div className="flex min-w-0 items-center">
           <Logo />
         </div>
-        <div className="site-nav flex justify-center max-md:hidden">
+        <div className="site-nav flex justify-center max-lg:hidden">
           {siteNav ? (
             <siteNav.SiteNavMenu
               menus={menus}
@@ -519,7 +520,7 @@ function SiteHeader({
             <StaticNav menus={menus} active={active} soloPrice={soloPrice} />
           )}
         </div>
-        <div className="flex items-center justify-end gap-4">
+        <div className="flex items-center justify-end gap-1 sm:gap-4">
           <a
             href={siteRepository}
             target="_blank"
@@ -533,7 +534,7 @@ function SiteHeader({
           >
             <GithubLogo />
             {stars === null ? null : (
-              <span className="tabular-nums">{formatStars(stars)}</span>
+              <span className="tabular-nums lg:max-xl:hidden">{formatStars(stars)}</span>
             )}
           </a>
           <ThemeToggle siteNav={siteNav} />

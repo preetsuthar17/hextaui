@@ -33,8 +33,6 @@
   "Present when the trigger is disabled.": "Vorhanden, wenn der Trigger deaktiviert ist.",
   "Present while its popover is open.": "Vorhanden, solange sein Popover offen ist.",
   "Present while the popover is open.": "Vorhanden, solange das Popover offen ist.",
-  "Present while the popup animates in.": "Vorhanden, solange das Popup einblendet.",
-  "Present while the popup animates out.": "Vorhanden, solange das Popup ausblendet.",
   "Props for the portal, such as container.": "Props für das Portal, etwa container.",
   "Renders the portal, the positioner and the popup in one part.": "Rendert Portal, Positioner und Popup in einem Teil.",
   "Set `openOnHover` on the trigger for preview cards. `delay` and `closeDelay` keep it from flickering as the pointer passes over.": "Setze `openOnHover` am Trigger für Vorschaukarten. `delay` und `closeDelay` verhindern Flackern, wenn der Zeiger darüberfährt.",

@@ -30,7 +30,6 @@
   "Size of the edge fades. They animate in and out.",
   "Space kept above messages scrolled into view.",
   "Stable id for following, anchors and counts.",
-  "Target the button in CSS.",
   "The jump button's label says how many messages are new, so \"3 new messages\" is read out, not just an arrow.",
   "The unseen count, while it's above zero.",
   "The viewport is a labelled, focusable region and the content is a `role=\"log\"`, so screen readers announce new messages as they arrive. Give the viewport an `aria-label`.",

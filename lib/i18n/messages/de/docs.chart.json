@@ -24,7 +24,6 @@
   "Formatting values": "Werte formatieren",
   "Give <l0/> a height, a `min-h-*` or an `aspect-*` so the chart can measure itself on the first render. Without one it falls back to `aspect-video`.": "Gib <l0/> eine Höhe, ein `min-h-*` oder ein `aspect-*`, damit sich der Chart beim ersten Rendern selbst messen kann. Ohne eines fällt er auf `aspect-video` zurück.",
   "Horizontal bars": "Horizontale Balken",
-  "Icons": "Icons",
   "Keys that are not valid in a CSS name, such as `Mobile users`, become `--color-Mobile-users`.": "Schlüssel, die in einem CSS-Namen ungültig sind, etwa `Mobile users`, werden zu `--color-Mobile-users`.",
   "Labels, icons and colors for each data key.": "Labels, Icons und Farben für jeden Datenschlüssel.",
   "Light and dark colors": "Helle und dunkle Farben",

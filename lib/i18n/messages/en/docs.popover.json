@@ -33,8 +33,6 @@
   "Present when the trigger is disabled.",
   "Present while its popover is open.",
   "Present while the popover is open.",
-  "Present while the popup animates in.",
-  "Present while the popup animates out.",
   "Props for the portal, such as container.",
   "Renders the portal, the positioner and the popup in one part.",
   "Set `openOnHover` on the trigger for preview cards. `delay` and `closeDelay` keep it from flickering as the pointer passes over.",

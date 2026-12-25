@@ -33,8 +33,6 @@
   "Present when the trigger is disabled.": "トリガーが無効なときに付与されます。",
   "Present while its popover is open.": "その popover が開いている間付きます。",
   "Present while the popover is open.": "popover が開いている間付きます。",
-  "Present while the popup animates in.": "ポップアップが表示アニメーション中に付きます。",
-  "Present while the popup animates out.": "ポップアップが非表示アニメーション中に付きます。",
   "Props for the portal, such as container.": "container など、ポータル用の props。",
   "Renders the portal, the positioner and the popup in one part.": "ポータル、ポジショナー、ポップアップを1つのパーツで描画します。",
   "Set `openOnHover` on the trigger for preview cards. `delay` and `closeDelay` keep it from flickering as the pointer passes over.": "プレビューカードにするには、トリガーに `openOnHover` を設定します。`delay` と `closeDelay` により、ポインターが通り過ぎるときのちらつきを防ぎます。",

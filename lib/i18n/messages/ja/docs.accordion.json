@@ -7,7 +7,6 @@
   "An inner accordion keeps its own variant, focus styles and arrow-key navigation.": "内側のアコーディオンは、独自の variant、フォーカススタイル、矢印キーによる操作を保持します。",
   "Built on the Base UI accordion. Every part accepts the props of the primitive it wraps.": "Base UI の accordion をベースにしています。各パーツは、ラップしているプリミティブの props をすべて受け付けます。",
   "Content, icons and the open motion follow the reading direction.": "コンテンツ、アイコン、開くときのモーションは、読む方向に従います。",
-  "Custom icon": "カスタムアイコン",
   "Disable a single item with `disabled` on <l1/>, or the whole accordion on the root.": "個別の項目は <l1/> の `disabled` で、アコーディオン全体はルートで無効にできます。",
   "Each item is its own card.": "各項目が独立したカードになります。",
   "Generated automatically when omitted.": "省略すると自動生成されます。",

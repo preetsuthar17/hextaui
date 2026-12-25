@@ -7,7 +7,6 @@
   "CollapsibleContent": "CollapsibleContent",
   "CollapsibleTrigger": "CollapsibleTrigger",
   "CollapsibleTriggerIcon": "CollapsibleTriggerIcon",
-  "Custom icon": "Icône personnalisée",
   "Each folder is its own collapsible. Outer panels grow smoothly as inner ones open.": "Chaque dossier est son propre collapsible. Les panneaux extérieurs s’agrandissent en douceur à mesure que les intérieurs s’ouvrent.",
   "File tree": "Arborescence de fichiers",
   "Hidden from assistive tech. Nudges down while the trigger is pressed.": "Masqué aux technologies d’assistance. S’abaisse légèrement pendant que le déclencheur est pressé.",

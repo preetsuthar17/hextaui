@@ -4,7 +4,11 @@ import * as React from "react"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { cn } from "cn"
 
-import { DialogLayerProvider, useDialogLayer } from "@/components/ui/sheet"
+import {
+  DialogLayerProvider,
+  keepOpenOnDoubleClick,
+  useDialogLayer,
+} from "@/components/ui/sheet"
 
 type ClassName<State> =
   string | ((state: State) => string | undefined) | undefined
@@ -53,6 +57,7 @@ function Drawer<Payload>({
   swipeDirection = "down",
   showSwipeHandle,
   snapPoints,
+  onOpenChange,
   children,
   ...props
 }: DrawerPrimitive.Root.Props<Payload> & {
@@ -107,6 +112,11 @@ function Drawer<Payload>({
             modal={modal}
             swipeDirection={swipeDirection}
             snapPoints={snapPoints}
+            onOpenChange={(open, details) => {
+              if (!keepOpenOnDoubleClick(open, details)) {
+                onOpenChange?.(open, details)
+              }
+            }}
             {...props}
           >
             {children}
@@ -279,7 +289,7 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="drawer-footer"
       className={cn(
-        "mt-auto flex shrink-0 flex-col gap-2 p-4 pt-0 max-sm:[&>*:not([data-slot=button-status])]:h-10",
+        "mt-auto flex shrink-0 flex-col gap-2 p-4 pt-0 max-sm:[&>*:not([data-slot=button-status])]:h-11",
         className
       )}
       {...props}

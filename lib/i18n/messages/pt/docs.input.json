@@ -28,7 +28,6 @@
   "Present while the input shakes after a failed submit.": "Presente enquanto o input balança após um envio malsucedido.",
   "Present within the threshold, and at the limit.": "Presente dentro do limite e no máximo.",
   "Read only": "Somente leitura",
-  "Required.": "Obrigatório.",
   "Shake once when a form submit finds this input invalid. Works with native validation, Base UI Field and libraries that set aria-invalid. Skipped under reduced motion.": "Balança uma vez quando o envio de um formulário encontra este input inválido. Funciona com validação nativa, o Field do Base UI e bibliotecas que definem aria-invalid. Ignorado com movimento reduzido.",
   "Shows the invalid edge and focus ring.": "Mostra a borda de inválido e o anel de foco.",
   "Side by side with a gap, or joined into one control inside a <l0/>, where the input takes the remaining width.": "Lado a lado com um espaço, ou unidos em um único controle dentro de um <l0/>, onde o input ocupa a largura restante.",

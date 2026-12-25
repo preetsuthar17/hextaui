@@ -6,7 +6,6 @@
   "Disable a single menu with `disabled` on <l1/>, or the whole bar on <l2/>. Arrow keys skip disabled menus.",
   "Each <l0/> is a Dropdown menu, so items, checkbox and radio items, submenus, labels and shortcuts work and look exactly the same. Open a menu, then move the pointer or press the arrow keys to sweep across the bar.",
   "Give the menubar a name with `aria-label`. It renders `role=\"menubar\"` and each trigger is a menu item, so screen readers announce it as an application menu.",
-  "Icons",
   "Items",
   "Lines the menu's items up with the trigger's label.",
   "Menu parts accept the same props as their Dropdown menu counterparts.",

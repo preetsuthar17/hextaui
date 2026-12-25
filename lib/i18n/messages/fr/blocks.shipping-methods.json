@@ -10,12 +10,11 @@
   "Called when the shopper picks an option, and when the block replaces one that’s no longer offered.": "Appelé quand l’acheteur choisit une option, et quand le block en remplace une qui n’est plus proposée.",
   "Carrier APIs return transit days or a delivery date. Pass them through and the block turns them into real dates, skipping weekends and the holidays you list.": "Les API des transporteurs renvoient des jours de transit ou une date de livraison. Transmettez-les et le block les transforme en vraies dates, en sautant les week-ends et les jours fériés que vous indiquez.",
   "Closes the ZIP code popover and returns focus to Change.": "Ferme le popover du code postal et rend le focus à Change.",
-  "Days nothing ships or arrives on.": "Les jours où rien n’est expédié ni livré.",
-  "Delivery dates as YYYY-MM-DD, or business days counted from the ship day.": "Les dates de livraison au format YYYY-MM-DD, ou des jours ouvrés comptés à partir du jour d’expédition.",
+  "Delivery dates as YYYY-MM-DD, or business days counted from the ship day. Leave it out when you don’t know, and the card shows no date.": "Les dates de livraison au format YYYY-MM-DD, ou des jours ouvrés comptés à partir du jour d’expédition. Omettez-le quand vous ne savez pas, et la carte n’affiche aucune date.",
   "Delivery options for checkout and delivery dates for product pages. Handles order cutoffs, store pickup and rates that change with the address.": "Des options de livraison pour le checkout et des dates de livraison pour les pages produit. Gère les heures limites de commande, le retrait en magasin et les tarifs qui changent selon l’adresse.",
   "DeliveryEstimate": "DeliveryEstimate",
   "Every visible and announced string, including the cutoff and ready sentences.": "Chaque texte visible et annoncé, y compris les phrases d’heure limite et de disponibilité.",
-  "ISO time of the order cutoff for this estimate. After it, the estimate moves one business day.": "Heure ISO de la limite de commande pour cette estimation. Au-delà, l’estimation avance d’un jour ouvré.",
+  "ISO time of the order cutoff for this estimate. After it, the estimate moves one business day. A cutoff on a closed day moves to the next open day.": "Heure ISO de la limite de commande pour cette estimation. Au-delà, l’estimation avance d’un jour ouvré. Une heure limite un jour fermé passe au jour ouvert suivant.",
   "Loading shows skeleton cards; error shows the error message with Retry.": "Le chargement affiche des cartes skeleton ; l’erreur affiche le message d’erreur avec Retry.",
   "Locale for dates and prices.": "Locale pour les dates et les prix.",
   "Looks up a new ZIP code. Return null when you don’t deliver there; throw to show your message.": "Recherche un nouveau code postal. Renvoyez null quand vous ne livrez pas à cet endroit ; levez une erreur pour afficher votre message.",
@@ -40,7 +39,7 @@
   "Show the cutoff line only when it’s this many minutes away or fewer.": "N’affiche la ligne d’heure limite que lorsqu’elle est à ce nombre de minutes ou moins.",
   "Shows Change address when there are no options.": "Affiche Change address quand il n’y a aucune option.",
   "Shows Retry in the error state. A returned promise shows a spinner on the button.": "Affiche Retry dans l’état d’erreur. Une promesse renvoyée affiche un spinner sur le bouton.",
-  "Store details for pickup. readyBy is an ISO time.": "Les informations du magasin pour le retrait. readyBy est une heure ISO.",
+  "Store details for pickup. readyBy is an ISO time. Once it has passed, the card says “Ready now”.": "Les informations du magasin pour le retrait. readyBy est une heure ISO. Une fois cette heure passée, la carte indique « Ready now ».",
   "Stripe shipping rates": "Tarifs de livraison Stripe",
   "Stripe shipping rates carry a price in minor units and a delivery estimate in business days, hours or weeks. Convert them once and let the block show dates instead of speeds.": "Les tarifs de livraison Stripe portent un prix en unités mineures et une estimation de livraison en jours ouvrés, en heures ou en semaines. Convertissez-les une fois et laissez le block afficher des dates au lieu de vitesses.",
   "Submits the ZIP code in the delivery estimate popover.": "Soumet le code postal dans le popover d’estimation de livraison.",
@@ -57,5 +56,6 @@
   "The returns line. null hides it.": "La ligne sur les retours. null la masque.",
   "The selected rate id. Leave undefined for uncontrolled.": "L’id du tarif sélectionné. Laissez undefined pour le mode non contrôlé.",
   "The usual price, struck through, when shipping is discounted.": "Le prix habituel, barré, quand la livraison est remisée.",
-  "Turn a rate into dates for a given time, including cutoffs, and work out the fastest and cheapest badges.": "Transformez un tarif en dates pour une heure donnée, heures limites comprises, et déterminez les badges du plus rapide et du moins cher."
+  "Turn a rate into dates for a given time, including cutoffs, and work out the fastest and cheapest badges.": "Transformez un tarif en dates pour une heure donnée, heures limites comprises, et déterminez les badges du plus rapide et du moins cher.",
+  "When two or more options have dates, each card also shows a thin line of the coming days with its arrival days filled in. Every card uses the same scale, so speeds are easy to compare. An option without an estimate leads with its name and promises no date.": "Quand au moins deux options ont des dates, chaque carte affiche aussi une fine ligne des jours à venir, avec ses jours d’arrivée remplis. Toutes les cartes utilisent la même échelle, ce qui facilite la comparaison des vitesses. Une option sans estimation commence par son nom et ne promet aucune date."
 }

@@ -52,6 +52,5 @@
   "`sm`, `default` and `lg` scale the thumb and track together.": "`sm`、`default`、`lg` は、つまみとトラックをまとめて拡大縮小します。",
   "`step` snaps the value, `largeStep` sets the Page Up and Shift + arrow jump, and `format` formats every number the slider shows or announces.": "`step` は値をスナップさせ、`largeStep` は Page Up と Shift + 矢印のジャンプ量を設定し、`format` はスライダーが表示または読み上げるすべての数値をフォーマットします。",
   "edge keeps the thumb inside the track at min and max.": "edge は、min と max でつまみをトラックの内側に収めます。",
-  "horizontal or vertical.": "horizontal または vertical。",
   "sm, default or lg.": "sm、default、lg。"
 }

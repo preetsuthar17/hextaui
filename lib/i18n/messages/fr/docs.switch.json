@@ -1,6 +1,5 @@
 {
   "An on/off toggle you can tap, press or drag, with a thumb that stretches under your finger and an optional pending state for saves.": "Un interrupteur on/off qu'on peut toucher, presser ou faire glisser, avec un curseur qui s'étire sous le doigt et un état d'attente facultatif pour les enregistrements.",
-  "Disabled and read-only": "Désactivé et en lecture seule",
   "In a field": "Dans un champ",
   "On and off marks": "Marques on et off",
   "Pass `checked` and `onCheckedChange`.": "Passez `checked` et `onCheckedChange`.",

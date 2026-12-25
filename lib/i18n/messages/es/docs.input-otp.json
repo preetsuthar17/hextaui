@@ -38,7 +38,6 @@
   "Present when any slot is filled.": "Presente cuando algún slot está lleno.",
   "Present when every slot is filled.": "Presente cuando todos los slots están llenos.",
   "Present when read-only, including while loading.": "Presente cuando es de solo lectura, incluso durante la carga.",
-  "Present when required.": "Presente cuando es obligatorio.",
   "Present when the slot has a character.": "Presente cuando el slot tiene un carácter.",
   "Present while a slot has focus.": "Presente mientras un slot tiene foco.",
   "Present while the field shakes after the status turns to error.": "Presente mientras el campo se sacude tras pasar el estado a error.",

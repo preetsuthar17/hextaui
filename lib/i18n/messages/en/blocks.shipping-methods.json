@@ -10,12 +10,11 @@
   "Called when the shopper picks an option, and when the block replaces one that’s no longer offered.",
   "Carrier APIs return transit days or a delivery date. Pass them through and the block turns them into real dates, skipping weekends and the holidays you list.",
   "Closes the ZIP code popover and returns focus to Change.",
-  "Days nothing ships or arrives on.",
-  "Delivery dates as YYYY-MM-DD, or business days counted from the ship day.",
+  "Delivery dates as YYYY-MM-DD, or business days counted from the ship day. Leave it out when you don’t know, and the card shows no date.",
   "Delivery options for checkout and delivery dates for product pages. Handles order cutoffs, store pickup and rates that change with the address.",
   "DeliveryEstimate",
   "Every visible and announced string, including the cutoff and ready sentences.",
-  "ISO time of the order cutoff for this estimate. After it, the estimate moves one business day.",
+  "ISO time of the order cutoff for this estimate. After it, the estimate moves one business day. A cutoff on a closed day moves to the next open day.",
   "Loading shows skeleton cards; error shows the error message with Retry.",
   "Locale for dates and prices.",
   "Looks up a new ZIP code. Return null when you don’t deliver there; throw to show your message.",
@@ -40,7 +39,7 @@
   "Show the cutoff line only when it’s this many minutes away or fewer.",
   "Shows Change address when there are no options.",
   "Shows Retry in the error state. A returned promise shows a spinner on the button.",
-  "Store details for pickup. readyBy is an ISO time.",
+  "Store details for pickup. readyBy is an ISO time. Once it has passed, the card says “Ready now”.",
   "Stripe shipping rates",
   "Stripe shipping rates carry a price in minor units and a delivery estimate in business days, hours or weeks. Convert them once and let the block show dates instead of speeds.",
   "Submits the ZIP code in the delivery estimate popover.",
@@ -57,5 +56,6 @@
   "The returns line. null hides it.",
   "The selected rate id. Leave undefined for uncontrolled.",
   "The usual price, struck through, when shipping is discounted.",
-  "Turn a rate into dates for a given time, including cutoffs, and work out the fastest and cheapest badges."
+  "Turn a rate into dates for a given time, including cutoffs, and work out the fastest and cheapest badges.",
+  "When two or more options have dates, each card also shows a thin line of the coming days with its arrival days filled in. Every card uses the same scale, so speeds are easy to compare. An option without an estimate leads with its name and promises no date."
 ]

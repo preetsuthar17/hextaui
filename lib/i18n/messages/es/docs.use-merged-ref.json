@@ -1,5 +1,4 @@
 {
-  "A video player with a scrubbable seek bar, auto-hiding controls, keyboard shortcuts, speed, picture in picture and full screen.": "Un reproductor de vídeo con barra de búsqueda arrastrable, controles que se ocultan solos, atajos de teclado, velocidad, imagen en imagen y pantalla completa.",
   "An element has one `ref`, but components often need to hand it to several places: the parent that forwarded a ref, a local ref for effects, and hooks that work through a callback ref.`useMergedRef` returns one callback that feeds all of them.": "Un elemento tiene un solo `ref`, pero los componentes a menudo necesitan entregarlo a varios sitios: el padre que reenvió un ref, un ref local para efectos y hooks que trabajan mediante un ref de callback. `useMergedRef` devuelve un solo callback que alimenta a todos.",
   "For one forwarded ref plus a local object ref, <0>useComposedRef</0> is shorter.": "Para un ref reenviado más un ref de objeto local, <0>useComposedRef</0> es más corto.",
   "Object refs, callback refs or undefined.": "Refs de objeto, refs de callback o undefined.",

@@ -16,7 +16,6 @@
   "Numbers always read left to right, even inside a right-to-left layout, matching how browsers render them.": "Sayılar, tarayıcıların onları işleyişine uygun olarak, sağdan sola düzende bile her zaman soldan sağa okunur.",
   "Only changed digits move": "Yalnızca değişen haneler hareket eder",
   "Passed to Intl.NumberFormat.": "Intl.NumberFormat'a iletilir.",
-  "Required.": "Zorunlu.",
   "Screen readers read the real formatted number. The spinning columns are hidden from assistive tech, and characters that are leaving are hidden while they animate out.": "Ekran okuyucular gerçek biçimlendirilmiş sayıyı okur. Dönen sütunlar yardımcı teknolojilerden gizlenir; ayrılan karakterler animasyonla çıkarken gizlenir.",
   "Separators, signs, symbols, prefix and suffix.": "Ayırıcılar, işaretler, semboller, önek ve sonek.",
   "Spin duration in milliseconds.": "Dönüş süresi, milisaniye cinsinden.",

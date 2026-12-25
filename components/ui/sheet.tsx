@@ -33,6 +33,19 @@ function useDialogLayer() {
   return React.useContext(DialogLayerContext)
 }
 
+function keepOpenOnDoubleClick(
+  open: boolean,
+  details: SheetPrimitive.Root.ChangeEventDetails
+) {
+  const secondClick =
+    details.event instanceof UIEvent && details.event.detail > 1
+  if (open || !secondClick || details.reason !== "outside-press") {
+    return false
+  }
+  details.cancel()
+  return true
+}
+
 type SwipeDirection = "up" | "down" | "left" | "right"
 
 const SheetRootContext = React.createContext<
@@ -41,6 +54,7 @@ const SheetRootContext = React.createContext<
 
 function Sheet<Payload>({
   swipeDirection,
+  onOpenChange,
   ...props
 }: SheetPrimitive.Root.Props<Payload>) {
   const [contentDirection, setContentDirection] =
@@ -52,6 +66,11 @@ function Sheet<Payload>({
         <SheetPrimitive.Root
           data-slot="sheet"
           swipeDirection={swipeDirection ?? contentDirection}
+          onOpenChange={(open, details) => {
+            if (!keepOpenOnDoubleClick(open, details)) {
+              onOpenChange?.(open, details)
+            }
+          }}
           {...props}
         />
       </SheetRootContext.Provider>
@@ -271,7 +290,7 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sheet-footer"
       className={cn(
-        "mt-auto flex flex-col-reverse gap-2 px-6 pb-6 sm:flex-row sm:justify-end max-sm:[&>*:not([data-slot=button-status])]:h-10",
+        "mt-auto flex flex-col-reverse gap-2 px-6 pb-6 sm:flex-row sm:justify-end max-sm:[&>*:not([data-slot=button-status])]:h-11",
         className
       )}
       {...props}
@@ -311,6 +330,7 @@ function SheetDescription({
 const createSheetHandle = SheetPrimitive.createHandle
 
 export {
+  keepOpenOnDoubleClick,
   Sheet,
   SheetTrigger,
   SheetPortal,

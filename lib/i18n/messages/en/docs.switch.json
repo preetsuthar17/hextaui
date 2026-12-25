@@ -1,6 +1,5 @@
 [
   "An on/off toggle you can tap, press or drag, with a thumb that stretches under your finger and an optional pending state for saves.",
-  "Disabled and read-only",
   "In a field",
   "On and off marks",
   "Pass `checked` and `onCheckedChange`.",

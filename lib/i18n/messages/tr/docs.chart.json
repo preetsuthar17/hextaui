@@ -24,7 +24,6 @@
   "Formatting values": "Değerleri biçimlendirme",
   "Give <l0/> a height, a `min-h-*` or an `aspect-*` so the chart can measure itself on the first render. Without one it falls back to `aspect-video`.": "Grafiğin ilk render'da kendini ölçebilmesi için <l0/> bileşenine bir yükseklik, bir `min-h-*` veya bir `aspect-*` verin. Hiçbiri yoksa `aspect-video`'ya geri döner.",
   "Horizontal bars": "Yatay çubuklar",
-  "Icons": "Simgeler",
   "Keys that are not valid in a CSS name, such as `Mobile users`, become `--color-Mobile-users`.": "`Mobile users` gibi CSS adında geçerli olmayan anahtarlar `--color-Mobile-users` olur.",
   "Labels, icons and colors for each data key.": "Her veri anahtarı için etiketler, simgeler ve renkler.",
   "Light and dark colors": "Açık ve koyu renkler",

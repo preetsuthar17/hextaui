@@ -1,5 +1,4 @@
 {
-  "A video player with a scrubbable seek bar, auto-hiding controls, keyboard shortcuts, speed, picture in picture and full screen.": "ドラッグ可能なシークバー、自動で隠れるコントロール、キーボードショートカット、再生速度、ピクチャーインピクチャー、全画面表示を備えた動画プレーヤー。",
   "An element has one `ref`, but components often need to hand it to several places: the parent that forwarded a ref, a local ref for effects, and hooks that work through a callback ref.`useMergedRef` returns one callback that feeds all of them.": "要素の `ref` は1つだけですが、コンポーネントは多くの場合、それを複数の場所に渡す必要があります。ref を転送した親、effect 用のローカル ref、コールバック ref を通じて動作するフックなどです。`useMergedRef` は、それらすべてに渡す1つのコールバックを返します。",
   "For one forwarded ref plus a local object ref, <0>useComposedRef</0> is shorter.": "転送された ref 1つとローカルのオブジェクト ref の組み合わせなら、<0>useComposedRef</0> の方が短く書けます。",
   "Object refs, callback refs or undefined.": "オブジェクト ref、コールバック ref、または undefined。",

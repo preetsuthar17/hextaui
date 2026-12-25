@@ -677,6 +677,33 @@ describe("Highlight", () => {
       "j",
     ])
   })
+
+  it.each([
+    ["resume", "Résumé: the first draft, summary message", "Résumé"],
+    ["résumé", "My resume", "resume"],
+    ["cafe", "Cafe\u0301 menu", "Cafe\u0301"],
+    ["draft", "🎉🎉 Draft", "Draft"],
+    ["istanbul", "İstanbul", "İstanbul"],
+    ["lodz", "Trip to Łódź", "Łódź"],
+    ["strasse", "Lange Straße 5", "Straße"],
+    ["कि", "काम किताब", "कि"],
+  ])("ignores accents when it paints %s in %s", (query, title, expected) => {
+    render(
+      <Command highlight shouldFilter={false}>
+        <CommandInput />
+        <CommandList>
+          <CommandItem>{title}</CommandItem>
+        </CommandList>
+      </Command>
+    )
+
+    type(query)
+
+    const painted = registry.get("command-match") as { ranges: Range[] }
+    expect(painted.ranges.map((range) => range.toString()).join("")).toBe(
+      expected
+    )
+  })
 })
 
 describe("Link items", () => {

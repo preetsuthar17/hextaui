@@ -28,7 +28,6 @@
   "Present while the input shakes after a failed submit.": "送信に失敗した後、入力欄が揺れている間、付与されます。",
   "Present within the threshold, and at the limit.": "しきい値内、および上限に達したときに付与されます。",
   "Read only": "読み取り専用",
-  "Required.": "必須。",
   "Shake once when a form submit finds this input invalid. Works with native validation, Base UI Field and libraries that set aria-invalid. Skipped under reduced motion.": "フォームの送信時にこの入力欄が無効と判定されると、1 回揺れます。ネイティブの検証、Base UI の Field、aria-invalid を設定するライブラリで動作します。モーションの低減が有効な場合はスキップされます。",
   "Shows the invalid edge and focus ring.": "不正の縁とフォーカスリングを表示します。",
   "Side by side with a gap, or joined into one control inside a <l0/>, where the input takes the remaining width.": "余白を空けて横に並べるか、<l0/> の内側で 1 つのコントロールに連結します。後者では、入力欄が残りの幅を占めます。",

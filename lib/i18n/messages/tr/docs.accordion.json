@@ -7,7 +7,6 @@
   "An inner accordion keeps its own variant, focus styles and arrow-key navigation.": "İç içe bir accordion kendi variant'ını, odak stillerini ve ok tuşuyla gezinmesini korur.",
   "Built on the Base UI accordion. Every part accepts the props of the primitive it wraps.": "Base UI accordion üzerine kuruludur. Her parça, sardığı primitive'in prop'larını kabul eder.",
   "Content, icons and the open motion follow the reading direction.": "İçerik, simgeler ve açılma hareketi okuma yönünü izler.",
-  "Custom icon": "Özel simge",
   "Disable a single item with `disabled` on <l1/>, or the whole accordion on the root.": "Tek bir öğeyi <l1/> üzerinde `disabled` ile veya tüm accordion'u kökte devre dışı bırakın.",
   "Each item is its own card.": "Her öğe kendi kartıdır.",
   "Generated automatically when omitted.": "Belirtilmezse otomatik olarak oluşturulur.",

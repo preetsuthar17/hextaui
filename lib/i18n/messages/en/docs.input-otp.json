@@ -38,7 +38,6 @@
   "Present when any slot is filled.",
   "Present when every slot is filled.",
   "Present when read-only, including while loading.",
-  "Present when required.",
   "Present when the slot has a character.",
   "Present while a slot has focus.",
   "Present while the field shakes after the status turns to error.",

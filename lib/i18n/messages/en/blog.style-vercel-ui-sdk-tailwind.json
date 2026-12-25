@@ -80,7 +80,6 @@
   "Transitions to its normal styles",
   "Trigger width",
   "Two rows of stars with keyboard focus on the fourth star. On the left no focus ring is visible. On the right a rounded ring surrounds the star",
-  "UI SDK",
   "UI SDK has three layers. `@ui-sdk/core` holds behaviors such as roving focus, typeahead and popups. A primitive, written with `definePrimitive`, combines behaviors with state and named slots. A framework adapter such as `@ui-sdk/react` renders each slot as a part you import, like `SelectTrigger` or `RatingItem`.",
   "UI SDK is a beta, one day old at the time of writing. Everything here worked as documented in 0.1.0-beta.1, and the attribute lists in the bundled docs at `node_modules/@ui-sdk/react/docs/` match what the components rendered. HextaUI is working on a styled UI SDK flavor of its components, separate from the Base UI one, and this post is what I learned building the first pieces.",
   "UI SDK needs a little CSS of its own, for example to keep a closed popup hidden. It adds that CSS at runtime in a cascade layer named `ui-sdk`. Declare the layer first in your global stylesheet, above the Tailwind import, so your styles win wherever the page inserts the runtime CSS:",

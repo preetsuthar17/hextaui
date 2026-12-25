@@ -155,7 +155,7 @@ function formatHotkey(hotkey: string, apple: boolean) {
 function eventKeys(event: KeyboardEvent) {
   const keys = new Set([normalizeKey(event.key === " " ? "space" : event.key)])
   const physical = /^(?:Key([A-Z])|Digit([0-9]))$/.exec(event.code ?? "")
-  if (physical) {
+  if (physical && !/^[a-z0-9]$/i.test(event.key)) {
     keys.add((physical[1] ?? physical[2]).toLowerCase())
   }
   return keys

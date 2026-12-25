@@ -16,8 +16,6 @@
   "Pass `checked` and `onCheckedChange` to keep the state in your own code.": "Passe `checked` e `onCheckedChange` para manter o estado no seu próprio código.",
   "Present when indeterminate.": "Presente quando indeterminado.",
   "Present when invalid inside a Base UI Field.": "Presente quando inválido dentro de um Field do Base UI.",
-  "Present when read-only.": "Presente quando somente leitura.",
-  "Present when required.": "Presente quando obrigatório.",
   "Present when the group is disabled.": "Presente quando o grupo está desativado.",
   "Present when ticked.": "Presente quando marcado.",
   "Present when unticked.": "Presente quando desmarcado.",

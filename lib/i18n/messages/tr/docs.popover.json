@@ -33,8 +33,6 @@
   "Present when the trigger is disabled.": "Trigger devre dışıyken bulunur.",
   "Present while its popover is open.": "Popover'ı açıkken bulunur.",
   "Present while the popover is open.": "Popover açıkken bulunur.",
-  "Present while the popup animates in.": "Açılır pencere animasyonla girerken bulunur.",
-  "Present while the popup animates out.": "Açılır pencere animasyonla çıkarken bulunur.",
   "Props for the portal, such as container.": "container gibi portal prop'ları.",
   "Renders the portal, the positioner and the popup in one part.": "Portal'ı, konumlandırıcıyı ve açılır pencereyi tek bir parçada işler.",
   "Set `openOnHover` on the trigger for preview cards. `delay` and `closeDelay` keep it from flickering as the pointer passes over.": "Önizleme kartları için tetikleyicide `openOnHover` ayarlayın. `delay` ve `closeDelay`, imleç üzerinden geçerken titremesini önler.",

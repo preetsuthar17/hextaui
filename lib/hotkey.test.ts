@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import {
   formatHotkey,
   keyLabel,
+  isApplePlatform,
   matchesHotkey,
   parseHotkey,
   spokenKey,
@@ -99,5 +100,21 @@ describe("matchesHotkey", () => {
     expect(
       matchesHotkey(press({ key: "˚", code: "KeyK", altKey: true }), "alt+k")
     ).toBe(true)
+  })
+
+  it.each([
+    ["a German keyboard", "z", "KeyY", "mod+y", "mod+z"],
+    ["a French keyboard", "a", "KeyQ", "mod+q", "mod+a"],
+    ["a Dvorak keyboard", "o", "KeyS", "mod+s", "mod+o"],
+  ])("follows the typed letter on %s", (_, key, code, wrong, right) => {
+    const apple = isApplePlatform()
+    const event = new KeyboardEvent("keydown", {
+      key,
+      code,
+      metaKey: apple,
+      ctrlKey: !apple,
+    })
+    expect(matchesHotkey(event, wrong)).toBe(false)
+    expect(matchesHotkey(event, right)).toBe(true)
   })
 })

@@ -16,6 +16,7 @@ const proBlockTitles: Record<string, string> = {
   "diff-review": "AI Code Diff Review block for React & shadcn/ui",
   "discount-builder": "Discount Code Builder for React & shadcn/ui",
   "hexta-ai": "HextaAI: complete AI chat app template for React",
+  "image-studio": "AI Image Generator block for React & shadcn/ui",
   inventory: "Inventory Table with inline editing for React",
   markdown: "Streaming Markdown for AI chat in React & shadcn/ui",
   memory: "AI Memory Manager block for React & shadcn/ui",

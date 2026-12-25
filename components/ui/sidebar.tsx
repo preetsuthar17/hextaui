@@ -435,7 +435,7 @@ function Sidebar({
           data-slot="sidebar"
           data-mobile="true"
           data-mobile-layout={mobile}
-          className="w-[calc(var(--sidebar-width)+var(--bleed))] max-w-[calc(100%-3rem+var(--bleed))] gap-0 bg-sidebar text-sidebar-foreground data-[mobile-layout=fullscreen]:w-[calc(100%+var(--bleed))] data-[mobile-layout=fullscreen]:max-w-none data-[mobile-layout=fullscreen]:rounded-none data-[mobile-layout=fullscreen]:shadow-none data-[mobile-layout=fullscreen]:ring-0"
+          className="w-[calc(var(--sidebar-width)+var(--bleed))] max-w-[calc(100%-3rem+var(--bleed))] gap-0 bg-sidebar text-sidebar-foreground data-[mobile-layout=fullscreen]:w-[calc(100%+var(--bleed))] data-[mobile-layout=fullscreen]:max-w-none data-[mobile-layout=fullscreen]:rounded-none data-[mobile-layout=fullscreen]:shadow-none data-[mobile-layout=fullscreen]:ring-0 data-[mobile-layout=fullscreen]:[&>[data-slot=sheet-handle]]:hidden"
           onClick={(event) => {
             if (isLinkNavigation(event)) {
               setOpenMobile(false)

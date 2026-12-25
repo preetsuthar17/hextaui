@@ -7,7 +7,6 @@
   "An inner accordion keeps its own variant, focus styles and arrow-key navigation.": "Un accordéon imbriqué conserve sa propre variante, ses styles de focus et sa navigation aux flèches.",
   "Built on the Base UI accordion. Every part accepts the props of the primitive it wraps.": "Construit sur l’accordéon de Base UI. Chaque partie accepte les props de la primitive qu’elle enveloppe.",
   "Content, icons and the open motion follow the reading direction.": "Le contenu, les icônes et l’animation d’ouverture suivent le sens de lecture.",
-  "Custom icon": "Icône personnalisée",
   "Disable a single item with `disabled` on <l1/>, or the whole accordion on the root.": "Désactivez un seul élément avec `disabled` sur <l1/>, ou tout l’accordéon sur la racine.",
   "Each item is its own card.": "Chaque élément est sa propre carte.",
   "Generated automatically when omitted.": "Généré automatiquement si omis.",

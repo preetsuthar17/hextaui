@@ -30,7 +30,6 @@
   "Size of the edge fades. They animate in and out.": "端のフェードのサイズ。出入りにアニメーションが付きます。",
   "Space kept above messages scrolled into view.": "表示位置までスクロールされたメッセージの上に確保する余白。",
   "Stable id for following, anchors and counts.": "追従、アンカー、カウントに使う安定した id。",
-  "Target the button in CSS.": "CSS でボタンを指定します。",
   "The jump button's label says how many messages are new, so \"3 new messages\" is read out, not just an arrow.": "ジャンプボタンのラベルが新着数を伝えるため、矢印だけでなく「3 new messages」と読み上げられます。",
   "The unseen count, while it's above zero.": "未読数。0を超えている間のみ。",
   "The viewport is a labelled, focusable region and the content is a `role=\"log\"`, so screen readers announce new messages as they arrive. Give the viewport an `aria-label`.": "ビューポートはラベル付きでフォーカス可能な領域で、コンテンツは `role=\"log\"` なので、スクリーンリーダーは新しいメッセージを届いた時点で読み上げます。ビューポートに `aria-label` を付けてください。",

@@ -10,12 +10,11 @@
   "Called when the shopper picks an option, and when the block replaces one that’s no longer offered.": "買い物客が選択肢を選んだとき、および提供されなくなった選択肢をブロックが置き換えたときに呼ばれます。",
   "Carrier APIs return transit days or a delivery date. Pass them through and the block turns them into real dates, skipping weekends and the holidays you list.": "配送業者の API は輸送日数かお届け日を返します。それをそのまま渡すと、ブロックが週末と指定した祝日を除いて実際の日付に変換します。",
   "Closes the ZIP code popover and returns focus to Change.": "郵便番号のポップオーバーを閉じ、Change にフォーカスを戻します。",
-  "Days nothing ships or arrives on.": "発送も配達も行われない日。",
-  "Delivery dates as YYYY-MM-DD, or business days counted from the ship day.": "YYYY-MM-DD 形式のお届け日、または発送日から数えた営業日数。",
+  "Delivery dates as YYYY-MM-DD, or business days counted from the ship day. Leave it out when you don’t know, and the card shows no date.": "YYYY-MM-DD 形式のお届け日、または発送日から数えた営業日数。わからない場合は省略すると、カードに日付は表示されません。",
   "Delivery options for checkout and delivery dates for product pages. Handles order cutoffs, store pickup and rates that change with the address.": "チェックアウト用の配送オプションと、商品ページ用のお届け日。注文の締め切り時刻、店舗受け取り、住所によって変わる料金に対応します。",
   "DeliveryEstimate": "DeliveryEstimate",
   "Every visible and announced string, including the cutoff and ready sentences.": "締め切りと準備完了の文を含む、表示および読み上げられるすべての文字列。",
-  "ISO time of the order cutoff for this estimate. After it, the estimate moves one business day.": "このお届け予定の注文締め切りの ISO 時刻。それを過ぎると、お届け予定は 1 営業日後ろにずれます。",
+  "ISO time of the order cutoff for this estimate. After it, the estimate moves one business day. A cutoff on a closed day moves to the next open day.": "このお届け予定の注文締め切りの ISO 時刻。それを過ぎると、お届け予定は 1 営業日後ろにずれます。休業日の締め切りは、次の営業日に移ります。",
   "Loading shows skeleton cards; error shows the error message with Retry.": "読み込み中はスケルトンのカードを表示し、エラー時は Retry 付きでエラーメッセージを表示します。",
   "Locale for dates and prices.": "日付と価格のロケール。",
   "Looks up a new ZIP code. Return null when you don’t deliver there; throw to show your message.": "新しい郵便番号を検索します。配送対象外の場合は null を返し、メッセージを表示するにはエラーを投げます。",
@@ -40,7 +39,7 @@
   "Show the cutoff line only when it’s this many minutes away or fewer.": "締め切りまでこの分数以下になったときだけ、締め切りの行を表示します。",
   "Shows Change address when there are no options.": "選択肢がないときに Change address を表示します。",
   "Shows Retry in the error state. A returned promise shows a spinner on the button.": "エラーの状態で Retry を表示します。promise を返すと、ボタンにスピナーが表示されます。",
-  "Store details for pickup. readyBy is an ISO time.": "受け取り用の店舗の詳細。readyBy は ISO 時刻です。",
+  "Store details for pickup. readyBy is an ISO time. Once it has passed, the card says “Ready now”.": "受け取り用の店舗の詳細。readyBy は ISO 時刻です。その時刻を過ぎると、カードには「Ready now」と表示されます。",
   "Stripe shipping rates": "Stripe の配送料金",
   "Stripe shipping rates carry a price in minor units and a delivery estimate in business days, hours or weeks. Convert them once and let the block show dates instead of speeds.": "Stripe の配送料金は、補助単位の価格と、営業日、時間、週単位のお届け予定を持ちます。一度変換すれば、ブロックが速さの代わりに日付を表示します。",
   "Submits the ZIP code in the delivery estimate popover.": "お届け予定のポップオーバーで郵便番号を送信します。",
@@ -57,5 +56,6 @@
   "The returns line. null hides it.": "返品の行。null にすると非表示になります。",
   "The selected rate id. Leave undefined for uncontrolled.": "選択された料金の id。非制御にするには undefined のままにします。",
   "The usual price, struck through, when shipping is discounted.": "送料が割引されているときに、取り消し線付きで表示される通常価格。",
-  "Turn a rate into dates for a given time, including cutoffs, and work out the fastest and cheapest badges.": "締め切りを含め、指定した時刻を基準に料金を日付に変換し、最速と最安のバッジを判定します。"
+  "Turn a rate into dates for a given time, including cutoffs, and work out the fastest and cheapest badges.": "締め切りを含め、指定した時刻を基準に料金を日付に変換し、最速と最安のバッジを判定します。",
+  "When two or more options have dates, each card also shows a thin line of the coming days with its arrival days filled in. Every card uses the same scale, so speeds are easy to compare. An option without an estimate leads with its name and promises no date.": "日付のある選択肢が 2 つ以上あるとき、各カードには今後の日を示す細い線も表示され、到着日が塗りつぶされます。すべてのカードが同じ尺度を使うため、速さを簡単に比較できます。お届け予定のない選択肢は名前から始まり、日付を約束しません。"
 }

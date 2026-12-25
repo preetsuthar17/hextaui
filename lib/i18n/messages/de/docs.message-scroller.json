@@ -30,7 +30,6 @@
   "Size of the edge fades. They animate in and out.": "Größe der Rand-Fades. Sie werden ein- und ausgeblendet.",
   "Space kept above messages scrolled into view.": "Platz, der über in die Ansicht gescrollten Nachrichten bleibt.",
   "Stable id for following, anchors and counts.": "Stabile id für Folgen, Anker und Zähler.",
-  "Target the button in CSS.": "Den Button per CSS ansprechen.",
   "The jump button's label says how many messages are new, so \"3 new messages\" is read out, not just an arrow.": "Das Label des Sprung-Buttons sagt, wie viele Nachrichten neu sind, sodass „3 neue Nachrichten“ vorgelesen wird und nicht nur ein Pfeil.",
   "The unseen count, while it's above zero.": "Die Zahl ungesehener Nachrichten, solange sie über null liegt.",
   "The viewport is a labelled, focusable region and the content is a `role=\"log\"`, so screen readers announce new messages as they arrive. Give the viewport an `aria-label`.": "Der Viewport ist ein beschrifteter, fokussierbarer Bereich und der Inhalt ein `role=\"log\"`, sodass Screenreader neue Nachrichten beim Eintreffen ansagen. Gib dem Viewport ein `aria-label`.",

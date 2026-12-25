@@ -30,7 +30,6 @@
   "Size of the edge fades. They animate in and out.": "Tamanho dos esmaecimentos das bordas. Eles animam na entrada e na saída.",
   "Space kept above messages scrolled into view.": "Espaço mantido acima das mensagens roladas para a vista.",
   "Stable id for following, anchors and counts.": "Id estável para acompanhamento, âncoras e contagens.",
-  "Target the button in CSS.": "Seleciona o botão no CSS.",
   "The jump button's label says how many messages are new, so \"3 new messages\" is read out, not just an arrow.": "O rótulo do botão de salto diz quantas mensagens são novas, então \"3 novas mensagens\" é lido em voz alta, e não apenas uma seta.",
   "The unseen count, while it's above zero.": "A contagem de não vistas, enquanto for maior que zero.",
   "The viewport is a labelled, focusable region and the content is a `role=\"log\"`, so screen readers announce new messages as they arrive. Give the viewport an `aria-label`.": "O viewport é uma região rotulada e focável e o conteúdo é um `role=\"log\"`, então os leitores de tela anunciam as novas mensagens conforme chegam. Dê ao viewport um `aria-label`.",

@@ -7,7 +7,6 @@
   "CollapsibleContent": "CollapsibleContent",
   "CollapsibleTrigger": "CollapsibleTrigger",
   "CollapsibleTriggerIcon": "CollapsibleTriggerIcon",
-  "Custom icon": "Özel simge",
   "Each folder is its own collapsible. Outer panels grow smoothly as inner ones open.": "Her klasör kendi collapsible'ıdır. İç paneller açıldıkça dış paneller düzgünce büyür.",
   "File tree": "Dosya ağacı",
   "Hidden from assistive tech. Nudges down while the trigger is pressed.": "Yardımcı teknolojilerden gizlenir. Trigger basılıyken aşağı kayar.",

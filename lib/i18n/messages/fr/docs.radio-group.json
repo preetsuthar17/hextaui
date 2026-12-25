@@ -4,7 +4,6 @@
   "Cards can sit in a row or any grid. The ring follows them wherever they are.": "Les cartes peuvent former une ligne ou n'importe quelle grille. L'anneau les suit où qu'elles soient.",
   "Classes for the radio inside the card.": "Classes pour le radio à l'intérieur de la carte.",
   "Disable a single option, or make the whole group `readOnly` to show a value that can't change.": "Désactivez une seule option, ou passez tout le groupe en `readOnly` pour montrer une valeur non modifiable.",
-  "Disabled and read-only": "Désactivé et en lecture seule",
   "Each radio has a 36px hit area, and 44px on touch screens, while staying 16px on screen.": "Chaque radio a une zone de clic de 36px, et de 44px sur écran tactile, tout en restant à 16px à l'écran.",
   "Inside `Field` and `FieldSet`, the group gets a legend, required validation and an error message.": "Dans `Field` et `FieldSet`, le groupe reçoit une légende, une validation d'obligation et un message d'erreur.",
   "Moves focus into the group, onto the picked option or the first one.": "Place le focus dans le groupe, sur l'option choisie ou la première.",

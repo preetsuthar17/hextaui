@@ -16,6 +16,38 @@ const changelogGroups = [
 
 const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-25",
+    title: "Every Pro block, polished",
+    body: [
+      "All 55 Pro blocks have now been reviewed, reworked and tested by hand, on desktop and in iPhone Safari on the simulator. If you already copied a block, read the changes for it below before you update, because a few defaults and examples are different.",
+    ],
+    added: [
+      "Server examples for Hexta AI, Image Studio, Memory, Model Compare, Models and Diff Review, plus route examples for API Keys and a sign-in window example for Integrations.",
+      "Integrations: paste `mcpServers` JSON with several servers at once, connect a second account, and undo a change to a whole group of tools.",
+      "Memory: press a source to see the original words and who said them. `onRefresh`, `onExport` and `clearMemoryDrafts` are new.",
+      "Models: custom models can be edited, and two admins can save at the same time.",
+      "Artifact: hold Before on the Preview tab to see the previous version in place.",
+      "Workflow, Model Compare, Image Studio, Integrations, Memory and Prompt Library pages are translated into six languages.",
+    ],
+    changed: [
+      "Integrations: read-only tools now ask first unless the connection is marked `trusted: true`. Choices people already saved stay.",
+      "Artifact: previews run offline by default. List the hosts an app loads files from in `allowedHosts`.",
+      "Markdown: remote images no longer load by themselves. Allow them with `allowedImageHosts`.",
+      "API Keys: Revoke sends its request at once, and Undo is optional. Replace a copied `usage-server.tsx`.",
+      "Billing: extra usage goes on the next bill, currencies without decimals show correctly, and Pay asks before it charges.",
+      "Profile: the Verified label needs `emailVerified`. Copy the examples again, because the old ones could write to the wrong account.",
+      "Security: recovery codes that aren't saved yet stay when you change section. Copy `usage-basic.tsx` again, because the old one could lose them.",
+      "Hexta AI: copy `usage-ai-sdk.tsx` and `parts.ts` again, so edits to a plan reach the model.",
+      "Model Compare: a vote that fails to save stays and offers Try again. Copy the save example again, because the old one never saved.",
+      "Diff Review: copy the usage files again, and set `status: \"added\"` on new files that have an empty `before`.",
+      "Prompt Library: a new prompt can't overwrite a teammate's prompt with the same title.",
+      "Image Studio: a paid action runs once per press, and region editing gets redo and transparent masks.",
+      "Phones: menus in Prompt Input and Prompt Library open beside what you type, search results in Integrations stay above the keyboard, and the save bar no longer covers the field you're in.",
+      "Dialog, Sheet and Drawer: a double click on the button that opens one no longer closes it again.",
+      "Dialog, Alert Dialog, Drawer and Sheet footer buttons, and tabs, are 44px tall on phones.",
+    ],
+  },
+  {
     date: "2026-12-22",
     title: "UPI prices for India and safer tool approvals",
     body: [

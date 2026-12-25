@@ -442,7 +442,10 @@ function NumberFlow({
     <span
       ref={rootRef}
       dir="ltr"
-      className={cn("inline-block max-w-full tabular-nums", className)}
+      className={cn(
+        "inline-block max-w-full tabular-nums [--number-flow-pad:0.2em] supports-[width:round(1px,1px)]:[--number-flow-pad:round(0.2em,1px)]",
+        className
+      )}
       {...props}
       data-slot="number-flow"
     >
@@ -459,7 +462,7 @@ function NumberFlow({
             data-number-flow-key={item.key}
             data-slot="number-flow-symbol"
             aria-hidden
-            className="inline-block max-w-full overflow-clip wrap-anywhere whitespace-pre-wrap"
+            className="inline-block max-w-full overflow-clip align-top leading-[round(1lh,1px)] wrap-anywhere whitespace-pre-wrap"
           >
             {item.value}
           </span>
@@ -469,7 +472,7 @@ function NumberFlow({
             data-number-flow-key={item.key}
             data-slot="number-flow-digit"
             aria-hidden
-            className="relative -my-[0.2em] inline-block overflow-clip [mask-image:linear-gradient(to_bottom,transparent,black_0.2em,black_calc(100%-0.2em),transparent)] py-[0.2em]"
+            className="relative -my-(--number-flow-pad) inline-block overflow-clip align-top leading-[round(1lh,1px)] [mask-image:linear-gradient(to_bottom,transparent,black_0.2em,black_calc(100%-0.2em),transparent)] py-(--number-flow-pad)"
           >
             <span className="opacity-0">{item.value}</span>
             <span
@@ -482,7 +485,7 @@ function NumberFlow({
               )}
             >
               {Array.from({ length: rows }, (_, row) => (
-                <span key={row} className="block py-[0.2em]">
+                <span key={row} className="block py-(--number-flow-pad)">
                   {glyphFor(item, row)}
                 </span>
               ))}

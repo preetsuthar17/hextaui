@@ -16,8 +16,6 @@
   "Pass `checked` and `onCheckedChange` to keep the state in your own code.": "State'i kendi kodunuzda tutmak için `checked` ve `onCheckedChange` geçin.",
   "Present when indeterminate.": "Belirsiz (indeterminate) olduğunda bulunur.",
   "Present when invalid inside a Base UI Field.": "Bir Base UI Field içinde geçersiz olduğunda bulunur.",
-  "Present when read-only.": "Salt okunur olduğunda bulunur.",
-  "Present when required.": "Zorunlu olduğunda bulunur.",
   "Present when the group is disabled.": "Grup devre dışı olduğunda bulunur.",
   "Present when ticked.": "İşaretli olduğunda bulunur.",
   "Present when unticked.": "İşaretsiz olduğunda bulunur.",

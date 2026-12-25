@@ -401,3 +401,22 @@ describe("Drawer", () => {
     expect(renderToString(<Basic />)).toContain('data-slot="drawer-trigger"')
   })
 })
+
+it("stays open when a double click opened it, and closes on a later press outside", async () => {
+  const onOpenChange = vi.fn()
+  render(<Basic rootProps={{ onOpenChange }} />)
+  await click(slot("drawer-trigger")!)
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 50))
+  })
+  const outside = (detail: number) => {
+    const overlay = slot("drawer-overlay")!
+    fireEvent.pointerDown(overlay, { pointerType: "mouse", detail })
+    fireEvent.mouseDown(overlay, { detail })
+    fireEvent.click(overlay, { detail })
+  }
+  outside(2)
+  expect(onOpenChange).toHaveBeenCalledTimes(1)
+  outside(1)
+  expect(onOpenChange).toHaveBeenLastCalledWith(false, expect.anything())
+})

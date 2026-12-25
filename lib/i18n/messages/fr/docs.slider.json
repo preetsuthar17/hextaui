@@ -52,6 +52,5 @@
   "`sm`, `default` and `lg` scale the thumb and track together.": "`sm`, `default` et `lg` mettent à l'échelle ensemble le curseur et la piste.",
   "`step` snaps the value, `largeStep` sets the Page Up and Shift + arrow jump, and `format` formats every number the slider shows or announces.": "`step` aimante la valeur, `largeStep` définit le saut de Page Up et de Shift + flèche, et `format` formate chaque nombre que le slider affiche ou annonce.",
   "edge keeps the thumb inside the track at min and max.": "edge garde le curseur dans la piste à min et max.",
-  "horizontal or vertical.": "horizontal ou vertical.",
   "sm, default or lg.": "sm, default ou lg."
 }

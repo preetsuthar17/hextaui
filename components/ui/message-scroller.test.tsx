@@ -1,7 +1,7 @@
 import * as React from "react"
-import { cleanup, render, screen } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { renderToString } from "react-dom/server"
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import {
   MessageScroller,
@@ -14,6 +14,8 @@ import {
 
 afterEach(() => {
   cleanup()
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 
 function slot(name: string) {
@@ -77,5 +79,69 @@ describe("MessageScroller", () => {
     const html = renderToString(<Thread count={2} />)
     expect(html).toContain('data-slot="message-scroller"')
     expect(html).toContain('role="log"')
+  })
+
+  describe("the room kept under a finished reply", () => {
+    function hold() {
+      const watched = new Map<Element, () => void>()
+      vi.stubGlobal(
+        "ResizeObserver",
+        class {
+          run: () => void
+          constructor(run: () => void) {
+            this.run = run
+          }
+          observe(node: Element) {
+            if (node.hasAttribute("data-message-scroller-spacer")) {
+              watched.set(node, this.run)
+            }
+          }
+          unobserve() {}
+          disconnect() {}
+        }
+      )
+      vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(
+        function (this: Element) {
+          const height = this.hasAttribute("data-message-scroller-spacer")
+            ? 100
+            : 900
+          return new DOMRect(0, 0, 400, height)
+        }
+      )
+      render(<Thread />)
+      for (const run of watched.values()) run()
+      const content = slot("message-scroller-content")!
+      expect(content.style.minHeight).toBe("900px")
+      return content
+    }
+
+    it("stays while someone presses, taps or types inside a message", () => {
+      const content = hold()
+      const message = slot("message-scroller-item")!
+      fireEvent.pointerDown(message)
+      fireEvent.touchStart(message)
+      fireEvent.keyDown(message, { key: "Enter" })
+      fireEvent.keyDown(message, { key: "a" })
+      expect(content.style.minHeight).toBe("900px")
+    })
+
+    it.each([
+      ["the wheel", (node: Element) => fireEvent.wheel(node)],
+      ["a finger", (node: Element) => fireEvent.touchMove(node)],
+      ["Page Up", (node: Element) => fireEvent.keyDown(node, { key: "PageUp" })],
+      ["the scrollbar", (node: Element) => fireEvent.pointerDown(node)],
+    ])("goes when someone scrolls with %s", (_, scroll) => {
+      const content = hold()
+      scroll(slot("message-scroller-viewport")!)
+      expect(content.style.minHeight).toBe("")
+    })
+
+    it("stays while arrow keys move the caret in a field", () => {
+      const content = hold()
+      const field = document.createElement("textarea")
+      slot("message-scroller-item")!.append(field)
+      fireEvent.keyDown(field, { key: "ArrowUp" })
+      expect(content.style.minHeight).toBe("900px")
+    })
   })
 })

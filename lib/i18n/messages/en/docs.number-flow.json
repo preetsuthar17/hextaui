@@ -16,7 +16,6 @@
   "Numbers always read left to right, even inside a right-to-left layout, matching how browsers render them.",
   "Only changed digits move",
   "Passed to Intl.NumberFormat.",
-  "Required.",
   "Screen readers read the real formatted number. The spinning columns are hidden from assistive tech, and characters that are leaving are hidden while they animate out.",
   "Separators, signs, symbols, prefix and suffix.",
   "Spin duration in milliseconds.",

@@ -101,27 +101,62 @@ function publishHighlights() {
   }
 }
 
-function matchIndices(text: string, query: string) {
-  const haystack = text.toLowerCase()
-  const needle = query.toLowerCase()
-  const start = haystack.indexOf(needle)
-  if (start !== -1) {
-    return Array.from({ length: needle.length }, (_, index) => start + index)
-  }
+const plainLetters: Record<string, string> = {
+  ı: "i",
+  ł: "l",
+  ø: "o",
+  đ: "d",
+  ß: "ss",
+  æ: "ae",
+  œ: "oe",
+}
+
+function foldWithIndices(text: string) {
+  let folded = ""
   const indices: number[] = []
+  let index = 0
+  for (const char of text) {
+    const letter = char
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/(?=\p{M})\p{Diacritic}/gu, "")
+    const plain = plainLetters[letter] ?? letter
+    folded += plain
+    for (let unit = 0; unit < plain.length; unit++) {
+      indices.push(index)
+    }
+    index += char.length
+  }
+  return { folded, indices }
+}
+
+function matchIndices(text: string, query: string) {
+  const haystack = foldWithIndices(text)
+  const needle = foldWithIndices(query).folded
+  if (!needle) {
+    return []
+  }
+  const start = haystack.folded.indexOf(needle)
+  if (start !== -1) {
+    const first = haystack.indices[start]
+    const last = haystack.indices[start + needle.length - 1]
+    const next = haystack.indices.find((index) => index > last) ?? text.length
+    return Array.from({ length: next - first }, (_, index) => first + index)
+  }
+  const matched: number[] = []
   let from = 0
   for (const char of needle) {
     if (char === " ") {
       continue
     }
-    const found = haystack.indexOf(char, from)
+    const found = haystack.folded.indexOf(char, from)
     if (found === -1) {
       return []
     }
-    indices.push(found)
+    matched.push(haystack.indices[found])
     from = found + 1
   }
-  return indices
+  return matched
 }
 
 function highlightItem(item: HTMLElement, query: string) {

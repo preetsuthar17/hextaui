@@ -201,6 +201,21 @@ describe("InputOTP", () => {
     ).toBe("654321")
   })
 
+  it("reads full-width digits as plain digits", () => {
+    const onValueInvalid = vi.fn()
+    render(<Code onValueInvalid={onValueInvalid} />)
+
+    fireEvent.change(inputs()[0], { target: { value: "１２３４５６" } })
+
+    expect(
+      inputs()
+        .map((input) => input.value)
+        .join("")
+    ).toBe("123456")
+    expect(onValueInvalid).not.toHaveBeenCalled()
+    expect(inputs()[0].inputMode).toBe("numeric")
+  })
+
   it("drops characters the validation rejects", () => {
     const onValueInvalid = vi.fn()
     render(<Code onValueInvalid={onValueInvalid} />)

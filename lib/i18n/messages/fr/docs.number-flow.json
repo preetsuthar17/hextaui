@@ -16,7 +16,6 @@
   "Numbers always read left to right, even inside a right-to-left layout, matching how browsers render them.": "Les nombres se lisent toujours de gauche à droite, même dans une mise en page de droite à gauche, comme les navigateurs les affichent.",
   "Only changed digits move": "Seuls les chiffres modifiés bougent",
   "Passed to Intl.NumberFormat.": "Transmis à Intl.NumberFormat.",
-  "Required.": "Requis.",
   "Screen readers read the real formatted number. The spinning columns are hidden from assistive tech, and characters that are leaving are hidden while they animate out.": "Les lecteurs d'écran lisent le vrai nombre formaté. Les colonnes qui tournent sont masquées aux technologies d'assistance, et les caractères qui partent sont masqués pendant leur animation de sortie.",
   "Separators, signs, symbols, prefix and suffix.": "Séparateurs, signes, symboles, préfixe et suffixe.",
   "Spin duration in milliseconds.": "Durée de rotation en millisecondes.",

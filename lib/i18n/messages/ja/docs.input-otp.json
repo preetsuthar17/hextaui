@@ -38,7 +38,6 @@
   "Present when any slot is filled.": "いずれかのスロットが埋まっているときに付与されます。",
   "Present when every slot is filled.": "すべてのスロットが埋まっているときに付与されます。",
   "Present when read-only, including while loading.": "読み取り専用のとき（読み込み中を含む）に付与されます。",
-  "Present when required.": "必須のときに付与されます。",
   "Present when the slot has a character.": "スロットに文字があるときに付与されます。",
   "Present while a slot has focus.": "スロットにフォーカスがある間、付与されます。",
   "Present while the field shakes after the status turns to error.": "ステータスがエラーになった後、フィールドが揺れている間、付与されます。",

@@ -24,7 +24,6 @@
   "Formatting values",
   "Give <l0/> a height, a `min-h-*` or an `aspect-*` so the chart can measure itself on the first render. Without one it falls back to `aspect-video`.",
   "Horizontal bars",
-  "Icons",
   "Keys that are not valid in a CSS name, such as `Mobile users`, become `--color-Mobile-users`.",
   "Labels, icons and colors for each data key.",
   "Light and dark colors",

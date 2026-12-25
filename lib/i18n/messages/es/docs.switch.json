@@ -1,6 +1,5 @@
 {
   "An on/off toggle you can tap, press or drag, with a thumb that stretches under your finger and an optional pending state for saves.": "Un interruptor de activado/desactivado que puedes tocar, pulsar o arrastrar, con un thumb que se estira bajo tu dedo y un estado pendiente opcional para los guardados.",
-  "Disabled and read-only": "Deshabilitado y de solo lectura",
   "In a field": "En un field",
   "On and off marks": "Marcas de activado y desactivado",
   "Pass `checked` and `onCheckedChange`.": "Pasa `checked` y `onCheckedChange`.",

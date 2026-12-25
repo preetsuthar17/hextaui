@@ -7,7 +7,6 @@
   "CollapsibleContent",
   "CollapsibleTrigger",
   "CollapsibleTriggerIcon",
-  "Custom icon",
   "Each folder is its own collapsible. Outer panels grow smoothly as inner ones open.",
   "File tree",
   "Hidden from assistive tech. Nudges down while the trigger is pressed.",

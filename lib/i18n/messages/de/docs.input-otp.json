@@ -38,7 +38,6 @@
   "Present when any slot is filled.": "Vorhanden, wenn ein Slot gefüllt ist.",
   "Present when every slot is filled.": "Vorhanden, wenn jeder Slot gefüllt ist.",
   "Present when read-only, including while loading.": "Vorhanden, wenn schreibgeschützt, auch während des Ladens.",
-  "Present when required.": "Vorhanden, wenn erforderlich.",
   "Present when the slot has a character.": "Vorhanden, wenn der Slot ein Zeichen hat.",
   "Present while a slot has focus.": "Vorhanden, solange ein Slot den Fokus hat.",
   "Present while the field shakes after the status turns to error.": "Vorhanden, während das Feld wackelt, nachdem der Status auf error gewechselt hat.",

@@ -1,6 +1,5 @@
 {
   "An on/off toggle you can tap, press or drag, with a thumb that stretches under your finger and an optional pending state for saves.": "タップ、押下、ドラッグで切り替えられるオン/オフのトグル。つまみは指の下で伸び、保存向けの保留状態も任意で使えます。",
-  "Disabled and read-only": "無効と読み取り専用",
   "In a field": "フィールド内",
   "On and off marks": "オンとオフの印",
   "Pass `checked` and `onCheckedChange`.": "`checked` と `onCheckedChange` を渡します。",

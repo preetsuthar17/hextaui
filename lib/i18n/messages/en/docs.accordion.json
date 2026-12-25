@@ -7,7 +7,6 @@
   "An inner accordion keeps its own variant, focus styles and arrow-key navigation.",
   "Built on the Base UI accordion. Every part accepts the props of the primitive it wraps.",
   "Content, icons and the open motion follow the reading direction.",
-  "Custom icon",
   "Disable a single item with `disabled` on <l1/>, or the whole accordion on the root.",
   "Each item is its own card.",
   "Generated automatically when omitted.",
