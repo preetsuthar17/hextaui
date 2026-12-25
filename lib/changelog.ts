@@ -19,7 +19,13 @@ const changelog: ChangelogEntry[] = [
     date: "2026-12-25",
     title: "Every Pro block, polished",
     body: [
-      "All 55 Pro blocks have now been reviewed, reworked and tested by hand, on desktop and in iPhone Safari on the simulator. If you already copied a block, read the changes for it below before you update, because a few defaults and examples are different.",
+      "All 55 Pro blocks have now been reviewed, reworked and tested by hand.",
+      "We tested on desktop and in iPhone Safari on the simulator. If you already copied a block, read the changes for it below before you update, because a few defaults and examples are different.",
+    ],
+    highlights: [
+      "Touch, typing and menus work better on phones.",
+      "New server examples for Hexta AI, Image Studio, Memory, Model Compare, Models and Diff Review.",
+      "Already using a block? Some examples had bugs, so read its changes and copy the fixed files.",
     ],
     added: [
       "Server examples for Hexta AI, Image Studio, Memory, Model Compare, Models and Diff Review, plus route examples for API Keys and a sign-in window example for Integrations.",
