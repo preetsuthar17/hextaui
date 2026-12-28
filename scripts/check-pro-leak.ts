@@ -57,7 +57,6 @@ const needles = new Set(
         !/\.test\.tsx?$/.test(file)
     )
     .flatMap(sourceLines)
-    .filter((line) => !publicSource.includes(line))
 )
 
 function candidates(text: string) {
@@ -72,11 +71,22 @@ function candidates(text: string) {
     .filter((segment) => segment.length >= 24)
 }
 
+const publicLines = new Map<string, boolean>()
+
+function isPublic(line: string) {
+  let known = publicLines.get(line)
+  if (known === undefined) {
+    known = publicSource.includes(line)
+    publicLines.set(line, known)
+  }
+  return known
+}
+
 const leaks = walk(outDir)
   .filter((file) => /\.(html|js|txt|json|md|css|xml|svg|rsc|map)$/.test(file))
   .flatMap((file) =>
     candidates(fs.readFileSync(file, "utf8"))
-      .filter((segment) => needles.has(segment))
+      .filter((segment) => needles.has(segment) && !isPublic(segment))
       .map((segment) => `${path.relative(root, file)}: ${segment}`)
   )
 

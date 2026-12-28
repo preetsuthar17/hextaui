@@ -11,7 +11,7 @@
     "start": "next start",
     "registry:sync": "node scripts/sync-registry.mjs",
     "registry:build": "pnpm registry:sync && shadcn build",
-    "lint": "eslint",
+    "lint": "eslint --concurrency 4",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "pnpm pro:build && tsc --noEmit",
     "test": "vitest run",
