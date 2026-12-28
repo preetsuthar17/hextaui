@@ -2,11 +2,17 @@
 
 import * as React from "react"
 
-type Entry = { visible: boolean; queued: boolean; mount: () => void }
+type Entry = {
+  visible: boolean
+  queued: boolean
+  mount: () => void
+  unmount?: () => void
+}
 
 const entries = new WeakMap<Element, Entry>()
 const queue: Element[] = []
 let observer: IntersectionObserver | null = null
+let farObserver: IntersectionObserver | null = null
 let scheduled = false
 
 function nextIdle(callback: () => void) {
@@ -25,8 +31,10 @@ function flush() {
     if (!entry) continue
     entry.queued = false
     if (!entry.visible) continue
-    entries.delete(element)
-    observer?.unobserve(element)
+    if (!entry.unmount) {
+      entries.delete(element)
+      observer?.unobserve(element)
+    }
     React.startTransition(entry.mount)
     break
   }
@@ -39,7 +47,7 @@ function schedule() {
   nextIdle(flush)
 }
 
-function observe(element: Element, mount: () => void) {
+function observe(element: Element, mount: () => void, unmount?: () => void) {
   observer ??= new IntersectionObserver(
     (records) => {
       for (const record of records) {
@@ -55,11 +63,24 @@ function observe(element: Element, mount: () => void) {
     },
     { rootMargin: "400px 0px" }
   )
-  entries.set(element, { visible: false, queued: false, mount })
+  entries.set(element, { visible: false, queued: false, mount, unmount })
   observer.observe(element)
+  if (unmount) {
+    farObserver ??= new IntersectionObserver(
+      (records) => {
+        for (const record of records) {
+          if (record.isIntersecting || !navigator.onLine) continue
+          entries.get(record.target)?.unmount?.()
+        }
+      },
+      { rootMargin: "1000px 0px" }
+    )
+    farObserver.observe(element)
+  }
   return () => {
     entries.delete(element)
     observer?.unobserve(element)
+    farObserver?.unobserve(element)
   }
 }
 
@@ -76,4 +97,20 @@ function useInViewOnce<T extends Element>() {
   return [ref, inView] as const
 }
 
-export { useInViewOnce }
+function useNearView<T extends Element>() {
+  const ref = React.useRef<T>(null)
+  const [near, setNear] = React.useState(false)
+
+  React.useEffect(() => {
+    if (!ref.current) return
+    return observe(
+      ref.current,
+      () => setNear(true),
+      () => setNear(false)
+    )
+  }, [])
+
+  return [ref, near] as const
+}
+
+export { useInViewOnce, useNearView }
