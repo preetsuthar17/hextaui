@@ -1062,6 +1062,7 @@ function TreeItemLabel({
                 disabled={disabled}
                 tabIndex={-1}
                 aria-hidden
+                aria-label={value}
                 className="pointer-events-none group-hover/tree-item-label:inset-ring-foreground/70"
               />
             ) : null}

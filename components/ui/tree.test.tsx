@@ -235,6 +235,28 @@ describe("Tree", () => {
     expect(row(container, "src").getAttribute("aria-checked")).toBe("false")
   })
 
+  it("keeps row checkboxes hidden and never looks up their labels", () => {
+    const labels = vi.spyOn(HTMLInputElement.prototype, "labels", "get")
+    const { container, getByRole } = render(
+      <Files checkboxes defaultExpandedValues={["src"]} />
+    )
+    act(() => row(container, "src").focus())
+    key(row(container, "src"), "ArrowDown")
+    key(row(container, "app"), " ")
+    const reads = labels.mock.calls.length
+    labels.mockRestore()
+
+    expect(reads).toBe(0)
+    expect(
+      getByRole("treeitem", { name: "app" }).getAttribute("aria-checked")
+    ).toBe("true")
+    expect(
+      row(container, "app")
+        .querySelector('[role="checkbox"]')!
+        .getAttribute("aria-hidden")
+    ).toBe("true")
+  })
+
   it("treats a checked parent as checking its children", () => {
     const { container } = render(
       <Files checkboxes defaultCheckedValues={["app"]} />
