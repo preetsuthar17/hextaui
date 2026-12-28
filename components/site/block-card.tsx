@@ -9,7 +9,7 @@ import {
   CatalogCardPreview,
 } from "@/components/site/catalog-card"
 import { NewDot } from "@/components/site/new-dot"
-import { useInViewOnce } from "@/components/site/use-in-view-once"
+import { useNearView } from "@/components/site/use-in-view-once"
 import { useChrome } from "@/lib/i18n/chrome"
 
 const maxLoading = 2
@@ -48,6 +48,7 @@ function useLoadSlot(requested: boolean) {
         held.current = false
         release()
       }
+      setGranted(false)
     }
   }, [requested])
 
@@ -101,9 +102,8 @@ function BlockCard({
   newUntil?: string
   onFavoriteChange?: (favorite: boolean) => void
 }) {
-  const [ref, inView] = useInViewOnce<HTMLLIElement>()
-  const [granted, done] = useLoadSlot(inView)
-  const [loaded, setLoaded] = React.useState(false)
+  const [ref, near] = useNearView<HTMLLIElement>()
+  const [granted, done] = useLoadSlot(near)
 
   return (
     <CatalogCard ref={ref}>
@@ -120,11 +120,11 @@ function BlockCard({
             title={`${title} preview`}
             tabIndex={-1}
             aria-hidden
-            onLoad={() => {
-              setLoaded(true)
+            onLoad={(event) => {
+              const frame = event.currentTarget
+              if (frame.contentDocument) frame.dataset.loaded = ""
               done()
             }}
-            data-loaded={loaded ? "" : undefined}
             className="pointer-events-none absolute top-0 left-0 size-[300%] origin-top-left scale-[calc(1/3)] opacity-0 transition-opacity duration-300 ease-out-cubic data-loaded:opacity-100 motion-reduce:transition-none"
           />
         ) : null}
