@@ -68,7 +68,7 @@ const changelog: ChangelogEntry[] = [
       "Security: recovery codes that aren't saved yet stay when you change section. Copy `usage-basic.tsx` again, because the old one could lose them.",
       "Hexta AI: copy `usage-ai-sdk.tsx` and `parts.ts` again, so edits to a plan reach the model.",
       "Model Compare: a vote that fails to save stays and offers Try again. Copy the save example again, because the old one never saved.",
-      "Diff Review: copy the usage files again, and set `status: \"added\"` on new files that have an empty `before`.",
+      'Diff Review: copy the usage files again, and set `status: "added"` on new files that have an empty `before`.',
       "Prompt Library: a new prompt can't overwrite a teammate's prompt with the same title.",
       "Image Studio: a paid action runs once per press, and region editing gets redo and transparent masks.",
       "Phones: menus in Prompt Input and Prompt Library open beside what you type, search results in Integrations stay above the keyboard, and the save bar no longer covers the field you're in.",
@@ -143,9 +143,7 @@ const changelog: ChangelogEntry[] = [
       "Segmented Control: a sliding indicator, three sizes, icon-only items, full width, a vertical layout and disabled items.",
       "Timeline: vertical and horizontal layouts, statuses, timestamps and icon markers, with examples for agent steps and activity feeds.",
     ],
-    changed: [
-      "UI SDK components now use `@ui-sdk/react` 0.1.0-beta.2.",
-    ],
+    changed: ["UI SDK components now use `@ui-sdk/react` 0.1.0-beta.2."],
   },
   {
     date: "2026-11-13",
