@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process"
+import { createHash } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 
@@ -10,8 +11,11 @@ const root = path.resolve(import.meta.dirname, "..")
 const proDir = path.join(root, "pro")
 const blocksDir = path.join(proDir, "blocks")
 const outDir = path.join(root, "lib/pro/generated")
+const highlightCacheFile = path.join(root, ".next/cache/pro-highlight.json")
 const registryBase = "https://hextaui.com/r"
 const proRepo = "github.com/preetsuthar17/hextaui-pro.git"
+
+type Compact = NonNullable<ReturnType<typeof encodeCompactHtml>>
 
 type BlockMeta = {
   title: string
@@ -205,6 +209,24 @@ function lang(file: string) {
     : "tsx"
 }
 
+function readHighlightCache(): Record<string, Compact> {
+  try {
+    return JSON.parse(fs.readFileSync(highlightCacheFile, "utf8"))
+  } catch {
+    return {}
+  }
+}
+
+function highlightVersion() {
+  return [
+    "lib/highlight.ts",
+    "lib/pro/compact-html.ts",
+    "node_modules/shiki/package.json",
+  ]
+    .map((file) => fs.readFileSync(path.join(root, file), "utf8"))
+    .join("\0")
+}
+
 async function main() {
   ensureCheckout()
   fs.mkdirSync(outDir, { recursive: true })
@@ -220,6 +242,9 @@ async function main() {
   const catalog = []
   const items: Record<string, unknown> = {}
   const previewImports: string[] = []
+  const cached = readHighlightCache()
+  const used: Record<string, Compact> = {}
+  const version = highlightVersion()
 
   for (const name of names) {
     const dir = path.join(blocksDir, name)
@@ -293,10 +318,18 @@ async function main() {
       },
       files: await Promise.all(
         itemFiles.map(async (file) => {
+          const key = createHash("sha256")
+            .update([version, lang(file.path), file.code].join("\0"))
+            .digest("hex")
+          if (cached[key]) {
+            used[key] = cached[key]
+            return { path: file.path, code: file.code, compact: cached[key] }
+          }
           const html = await highlight(file.code, lang(file.path), {
             lineNumbers: true,
           })
           const compact = encodeCompactHtml(file.code, html)
+          if (compact) used[key] = compact
           return compact
             ? { path: file.path, code: file.code, compact }
             : { path: file.path, code: file.code, html }
@@ -314,6 +347,8 @@ async function main() {
     `${JSON.stringify(catalog, null, 2)}\n`
   )
   fs.writeFileSync(path.join(outDir, "items.json"), JSON.stringify(items))
+  fs.mkdirSync(path.dirname(highlightCacheFile), { recursive: true })
+  fs.writeFileSync(highlightCacheFile, JSON.stringify(used))
   fs.writeFileSync(
     path.join(outDir, "previews.tsx"),
     `"use client"\n\nimport dynamic from "next/dynamic"\nimport type { ComponentType } from "react"\n\nconst previews: Record<string, ComponentType> = {\n${previewImports.join("\n")}\n}\n\nexport { previews }\n`
