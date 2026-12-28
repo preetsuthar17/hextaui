@@ -8,9 +8,21 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-After making changes, run `pnpm lint` and fix all errors.
+## Working here
 
-To check a change, follow VERIFY.md.
+- **No code comments, including short "why" comments.** This repo's rule replaces any general advice to comment the why. Don't write line, block or JSDoc comments in source or test files, even for edge cases such as `NaN`. Put the reason in a test name or in your reply.
+- **Commits and PRs:** plain conventional messages, with no co-author or AI attribution lines.
+- **Shell:** the shell is zsh. Quote every glob you pass to a command, such as `--include='*.ts'`, because an unmatched bare glob stops the whole command.
+
+## Checking a change
+
+For a change to one or a few files, these are the only checks to run:
+
+1. `pnpm lint`, and fix all errors.
+2. The tests near the files you changed, such as `pnpm exec vitest run lib/i18n`. If they need block data, run `pnpm pro:build` first.
+3. `pnpm typecheck` when types changed.
+
+Don't run `pnpm test` or `pnpm build` for a small change, because they take minutes and every core. Run each once just before a push, or when the change touches the build, config or code used across the whole site. VERIFY.md is only for checking behaviour in the running app.
 
 ## Page metadata
 
