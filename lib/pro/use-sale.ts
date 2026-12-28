@@ -74,6 +74,7 @@ function usePlanOffer(plan: SalePlanId) {
 }
 
 export {
+  indiaTimeZones,
   useIndiaOfferActive,
   useIndiaVisitorOffer,
   usePlanOffer,

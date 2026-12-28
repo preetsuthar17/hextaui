@@ -4,6 +4,7 @@ import type * as React from "react"
 import { IconArrowRight } from "@tabler/icons-react"
 
 import { fill } from "@/components/blocks/block-buy"
+import { InlineScript } from "@/components/site/inline-script"
 import { TrackedLink } from "@/components/site/tracked-link"
 import { useChrome } from "@/lib/i18n/chrome"
 import {
@@ -15,7 +16,14 @@ import {
   salePlanIds,
   type SalePlanId,
 } from "@/lib/pro/pricing"
-import { useIndiaVisitorOffer, useSaleActive } from "@/lib/pro/use-sale"
+import {
+  indiaTimeZones,
+  useIndiaOfferActive,
+  useIndiaVisitorOffer,
+  useSaleActive,
+} from "@/lib/pro/use-sale"
+
+const indiaVisitorScript = `try{if(Date.now()<${Date.parse(indiaOffer.endsAt)}&&${JSON.stringify(indiaTimeZones)}.includes(Intl.DateTimeFormat().resolvedOptions().timeZone))document.documentElement.dataset.indiaVisitor=""}catch{}`
 
 const maxPercentOff = Math.round(
   Math.max(
@@ -85,13 +93,26 @@ function IndiaBanner() {
   )
 }
 
+function IndiaBannerSpace() {
+  return (
+    <>
+      <InlineScript html={indiaVisitorScript} />
+      <div
+        aria-hidden="true"
+        className="hidden h-10 bg-brand-ink in-data-india-visitor:block max-[502px]:h-13.25 max-[350px]:h-18"
+      />
+    </>
+  )
+}
+
 function SaleBanner() {
   const active = useSaleActive()
+  const indiaOffered = useIndiaOfferActive()
   const india = useIndiaVisitorOffer()
   const c = useChrome()
 
   if (india) return <IndiaBanner />
-  if (!active) return null
+  if (!active) return indiaOffered ? <IndiaBannerSpace /> : null
 
   const was = c("was")
 

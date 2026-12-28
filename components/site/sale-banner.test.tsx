@@ -1,4 +1,5 @@
 import { cleanup, render, screen } from "@testing-library/react"
+import { renderToString } from "react-dom/server"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { SaleBanner } from "@/components/site/sale-banner"
@@ -18,7 +19,7 @@ function visitFrom(timeZone: string, now: string) {
 }
 
 beforeEach(() => {
-  vi.useFakeTimers({ toFake: ["Date"] })
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-01T00:00:00Z") })
 })
 
 afterEach(() => {
@@ -45,6 +46,27 @@ describe("India price", () => {
     expect(
       screen.getByRole("button", { name: "Get Solo for $49" })
     ).toBeTruthy()
+  })
+
+  it("holds the banner's space before React runs, only in India", () => {
+    const html = renderToString(<SaleBanner />)
+    const script = html.match(/<script[^>]*>(.*?)<\/script>/)![1]
+    const root = document.documentElement
+    const run = (timeZone: string, now: string) => {
+      delete root.dataset.indiaVisitor
+      vi.setSystemTime(new Date(now))
+      vi.spyOn(
+        Intl.DateTimeFormat.prototype,
+        "resolvedOptions"
+      ).mockReturnValue({ timeZone } as Intl.ResolvedDateTimeFormatOptions)
+      new Function(script)()
+      return root.dataset.indiaVisitor
+    }
+
+    expect(html).toContain("in-data-india-visitor:block")
+    expect(run("Asia/Kolkata", "2027-01-10T00:00:00Z")).toBe("")
+    expect(run("America/New_York", "2027-01-10T00:00:00Z")).toBeUndefined()
+    expect(run("Asia/Kolkata", "2027-01-28T18:30:00Z")).toBeUndefined()
   })
 
   it("stays hidden outside India", () => {
