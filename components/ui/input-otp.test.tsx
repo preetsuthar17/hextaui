@@ -127,7 +127,7 @@ describe("InputOTP", () => {
         .querySelector("[data-slot=input-otp-separator]")
         ?.getAttribute("role")
     ).toBe("separator")
-    expect(slots()[0].className).toContain("size-9")
+    expect(slots()[0].className).toContain("size-8")
     expect(slots()[0].className).toContain("first:rounded-s-md")
   })
 
@@ -295,14 +295,14 @@ describe("InputOTP", () => {
     const { rerender } = render(<Code variant="separate" size="sm" />)
 
     expect(slots()[0].className).toContain("rounded-md")
-    expect(slots()[0].className).toContain("size-8")
+    expect(slots()[0].className).toContain("size-7")
     expect(slots()[0].className).not.toContain("first:rounded-s-md")
     expect(
       document.querySelector("[data-slot=input-otp-group]")?.className
     ).toContain("gap-1.5")
 
     rerender(<Code variant="separate" size="lg" />)
-    expect(slots()[0].className).toContain("size-10")
+    expect(slots()[0].className).toContain("size-9")
     expect(
       document.querySelector("[data-slot=input-otp-group]")?.className
     ).toContain("gap-2.5")

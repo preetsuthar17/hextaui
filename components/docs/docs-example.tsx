@@ -1,7 +1,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
-import { DocsCodePanel } from "@/components/docs/docs-code-panel"
+import { DocsExampleCode } from "@/components/docs/docs-example-code"
 import { DocsDeferredPreview } from "@/components/docs/docs-deferred-preview"
 import { DocsSection } from "@/components/docs/docs-content"
 import { getDocsExampleHref } from "@/lib/docs"
@@ -53,17 +53,19 @@ async function DocsExample({
     await readDocsSource(`components/examples/${file}.tsx`)
   ).trimEnd()
   const html = await highlight(code)
-  const collapsible = code.split("\n").length > 8
 
   const frame = (
-    <div className="min-w-0 overflow-hidden rounded-xl border">
-      <DocsPreview className={previewClassName} deferred={Boolean(title)}>
-        {children}
-      </DocsPreview>
-      <DocsCodePanel
+    <div className="min-w-0 rounded-2xl bg-stage p-1 forced-colors:border">
+      <div className="min-w-0 overflow-hidden rounded-xl bg-raised shadow-raised [--table-surface:color-mix(in_oklab,var(--card),var(--foreground)_var(--raised-mix))]">
+        <DocsPreview className={previewClassName} deferred={Boolean(title)}>
+          {children}
+        </DocsPreview>
+      </div>
+      <DocsExampleCode
         html={html}
-        collapsible={collapsible}
-        className="border-t bg-muted"
+        defaultOpen={!title}
+        href={title ? getDocsExampleHref(file) : undefined}
+        title={title ? t(title) : undefined}
       />
     </div>
   )
@@ -73,20 +75,7 @@ async function DocsExample({
   }
 
   return (
-    <DocsSection
-      title={title}
-      description={description}
-      level={level}
-      action={
-        <a
-          href={getDocsExampleHref(file)}
-          className="shrink-0 rounded-sm text-sm text-muted-foreground underline decoration-foreground/20 underline-offset-4 transition-colors duration-150 outline-none hover:text-foreground hover:decoration-foreground focus-visible:ring-3 focus-visible:ring-focus-ring motion-reduce:transition-none"
-        >
-          {t("Open example")}
-          <span className="sr-only">: {t(title)}</span>
-        </a>
-      }
-    >
+    <DocsSection title={title} description={description} level={level}>
       {frame}
     </DocsSection>
   )

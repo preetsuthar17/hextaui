@@ -1,10 +1,7 @@
-import { isAppToolPath } from "@/lib/tools"
-
-type SiteChromeMode = "site" | "app" | "bare"
+type SiteChromeMode = "site" | "bare"
 
 function getSiteChromeMode(pathname: string): SiteChromeMode {
   if (pathname.startsWith("/preview/")) return "bare"
-  if (isAppToolPath(pathname.replace(/\/$/, ""))) return "app"
   return "site"
 }
 

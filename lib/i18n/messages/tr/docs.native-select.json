@@ -21,7 +21,7 @@
   "Present when a surrounding Field is invalid.": "Çevreleyen bir Field geçersiz olduğunda bulunur.",
   "Set `aria-invalid` and link the message with `aria-describedby`.": "`aria-invalid` ayarlayın ve mesajı `aria-describedby` ile bağlayın.",
   "Shake once when a form submit finds it invalid.": "Form gönderimi geçersiz bulduğunda bir kez sallanır.",
-  "Sizes, borders, focus rings and invalid styles match Input exactly, so the two line up in a row.": "Boyutlar, kenarlıklar, odak halkaları ve geçersiz stilleri Input ile birebir aynıdır, böylece ikisi bir satırda hizalanır.",
+  "Sizes, fills, focus rings and invalid styles match Input exactly, so the two line up in a row.": "Boyutlar, dolgular, odak halkaları ve geçersiz stilleri Input ile birebir aynıdır, böylece ikisi bir satırda hizalanır.",
   "The chevron and padding move to the other side.": "Ok işareti ve dolgu diğer tarafa geçer.",
   "The chevron. Darkens on hover and focus.": "Ok işareti. Hover ve odakta koyulaşır.",
   "The native size attribute, renamed because size is the variant.": "Yerel size niteliği; size variant olduğu için yeniden adlandırılmıştır.",

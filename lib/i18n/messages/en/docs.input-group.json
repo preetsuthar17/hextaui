@@ -24,7 +24,7 @@
   "Height of the group for the current size.",
   "Height of the group, passed down to the input.",
   "Icon",
-  "Icons sit inside the border on either side. Clicking an icon focuses the input, so the whole group feels like one field.",
+  "Icons sit inside the field on either side. Clicking an icon focuses the input, so the whole group feels like one field.",
   "Inherited from the group.",
   "Inline addons ease to their new width when their content changes, so the field never jumps as a spinner turns into a result count. The spinner only turns when motion is allowed, and `role=\"status\"` announces the text.",
   "Input Group component for React & shadcn/ui",

@@ -1,7 +1,5 @@
 "use client"
 
-import { cn } from "cn"
-
 import { useLocale, useSitePathname } from "@/lib/i18n/client"
 import {
   isLocalizedPath,
@@ -9,33 +7,45 @@ import {
   locales,
   localizeHref,
 } from "@/lib/i18n/config"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 
-function LocaleSwitcher({
-  className,
-  linkClassName,
-}: {
-  className?: string
-  linkClassName?: string
-}) {
+const items = locales.map((locale) => ({
+  value: locale,
+  label: localeNames[locale],
+}))
+
+function LocaleSwitcher() {
   const current = useLocale()
   const pathname = useSitePathname()
   const path = isLocalizedPath(pathname) ? pathname : "/"
 
   return (
-    <nav aria-label="Language" className={className}>
-      {locales.map((locale) => (
-        <a
-          key={locale}
-          href={localizeHref(path, locale)}
-          hrefLang={locale}
-          lang={locale}
-          aria-current={locale === current ? "true" : undefined}
-          className={cn(linkClassName, locale === current && "text-foreground")}
-        >
-          {localeNames[locale]}
-        </a>
-      ))}
-    </nav>
+    <Select
+      items={items}
+      value={current}
+      modal={false}
+      onValueChange={(locale) => {
+        if (locale && locale !== current)
+          window.location.assign(localizeHref(path, locale))
+      }}
+    >
+      <SelectTrigger size="sm" aria-label="Language">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent align="end" side="top" alignItemWithTrigger={false}>
+        {items.map((item) => (
+          <SelectItem key={item.value} value={item.value} lang={item.value}>
+            {item.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   )
 }
 

@@ -42,10 +42,7 @@ async function DocsCodeBlock({
 
   return (
     <figure
-      className={cn(
-        "min-w-0 overflow-hidden rounded-xl border bg-muted",
-        className
-      )}
+      className={cn("min-w-0 overflow-hidden rounded-xl bg-stage", className)}
     >
       <DocsCodePanel html={html} collapsible={isCollapsible} />
     </figure>

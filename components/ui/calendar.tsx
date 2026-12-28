@@ -237,7 +237,7 @@ function Calendar({
             defaultClassNames.dropdowns
           ),
           dropdown_root: cn(
-            "relative rounded-(--cell-radius) transition-[background-color,box-shadow] duration-150 ease-out-quint has-focus-visible:ring-3 has-focus-visible:ring-focus-ring [@media(hover:hover)]:has-[select:hover]:bg-muted",
+            "relative rounded-(--cell-radius) transition-[background-color,box-shadow] duration-150 ease-out-quint has-focus-visible:ring-3 has-focus-visible:ring-focus-ring [@media(hover:hover)]:has-[select:hover]:bg-control",
             defaultClassNames.dropdown_root
           ),
           dropdown: cn(

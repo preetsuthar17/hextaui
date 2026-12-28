@@ -152,11 +152,11 @@ const fileInputDropzoneVariants = cva(
     variants: {
       variant: {
         default:
-          "relative flex min-h-40 w-full min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-input px-6 py-8 text-center group-data-invalid/file-input:border-destructive/70 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-dragging:border-ring data-dragging:bg-muted/50 data-drag-reject:border-destructive data-drag-reject:bg-destructive/5 dark:bg-input/10 dark:data-dragging:bg-input/30 dark:data-drag-reject:bg-destructive/10 forced-colors:data-dragging:border-[Highlight]",
+          "relative flex min-h-40 w-full min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-control-edge bg-control px-6 py-8 text-center [--muted-foreground:var(--control-muted)] group-data-invalid/file-input:border-destructive/70 data-drag-reject:border-destructive data-drag-reject:bg-destructive/5 data-dragging:border-ring data-dragging:bg-control-hover dark:data-drag-reject:bg-destructive/10 forced-colors:data-dragging:border-[Highlight] data-disabled:cursor-not-allowed data-disabled:opacity-50",
         overlay:
-          "pointer-events-none invisible fixed inset-0 z-50 m-0 flex flex-col items-center justify-center gap-1 bg-background/85 p-6 text-center opacity-0 backdrop-blur-sm before:pointer-events-none before:absolute before:inset-3 before:rounded-2xl before:border-2 before:border-dashed before:border-ring/60 data-dragging:visible data-dragging:opacity-100 data-drag-reject:before:border-destructive/70 forced-colors:bg-[Canvas]",
+          "pointer-events-none invisible fixed inset-0 z-50 m-0 flex flex-col items-center justify-center gap-1 bg-background/85 p-6 text-center opacity-0 backdrop-blur-sm before:pointer-events-none before:absolute before:inset-3 before:rounded-2xl before:border-2 before:border-dashed before:border-ring/60 data-drag-reject:before:border-destructive/70 data-dragging:visible data-dragging:opacity-100 forced-colors:bg-[Canvas]",
         composer:
-          "relative flex w-full min-w-0 flex-col gap-2 rounded-2xl bg-card p-2 inset-ring-(length:--hairline) inset-ring-border transition-[background-color,box-shadow] group-data-invalid/file-input:inset-ring-destructive/70 has-[textarea:focus-visible]:ring-3 has-[textarea:focus-visible]:ring-focus-ring has-[textarea:focus-visible]:inset-ring-ring data-disabled:opacity-50 data-dragging:bg-muted/40 data-dragging:inset-ring-ring data-drag-reject:bg-destructive/5 data-drag-reject:inset-ring-destructive dark:bg-input/20 dark:data-dragging:bg-input/40 forced-colors:border",
+          "relative flex w-full min-w-0 flex-col gap-2 rounded-2xl bg-control p-2 inset-ring-(length:--hairline) inset-ring-control-edge transition-[background-color,box-shadow] [--muted-foreground:var(--control-muted)] group-data-invalid/file-input:inset-ring-destructive/70 has-[textarea:focus-visible]:ring-3 has-[textarea:focus-visible]:ring-focus-ring has-[textarea:focus-visible]:inset-ring-ring data-drag-reject:bg-destructive/5 data-drag-reject:inset-ring-destructive data-dragging:bg-control-hover data-dragging:inset-ring-ring forced-colors:border data-disabled:opacity-50",
       },
     },
     defaultVariants: {
@@ -211,7 +211,7 @@ function FileInputDropzoneTitle({
     <p
       data-slot="file-input-dropzone-title"
       className={cn(
-        "relative z-10 m-0 font-medium text-foreground text-balance",
+        "relative z-10 m-0 font-medium text-balance text-foreground",
         className
       )}
       {...props}
@@ -227,7 +227,7 @@ function FileInputDropzoneDescription({
     <p
       data-slot="file-input-dropzone-description"
       className={cn(
-        "relative z-10 m-0 text-xs text-muted-foreground text-pretty",
+        "relative z-10 m-0 text-xs text-pretty text-muted-foreground",
         className
       )}
       {...props}
@@ -298,7 +298,7 @@ function FileInputList({
 }
 
 const fileInputItemVariants = cva(
-  "group/file-input-item relative flex min-w-0 bg-card text-card-foreground inset-ring-(length:--hairline) inset-ring-border transition-[background-color,box-shadow] duration-150 ease-out-quint outline-none focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring data-disabled:opacity-50 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:animation-duration-200 motion-safe:ease-out-quint dark:bg-input/20 forced-colors:border",
+  "group/file-input-item relative flex min-w-0 bg-panel text-card-foreground inset-ring-(length:--hairline) inset-ring-control-edge transition-[background-color,box-shadow] duration-150 ease-out-quint outline-none focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring motion-safe:animate-in motion-safe:ease-out-quint motion-safe:animation-duration-200 motion-safe:fade-in-0 forced-colors:border data-disabled:opacity-50",
   {
     variants: {
       layout: {
@@ -378,9 +378,7 @@ function fileIcon(file: File) {
 }
 
 function useObjectUrl(file: File, enabled: boolean) {
-  const [url, setUrl] = React.useState<{ file: File; url: string } | null>(
-    null
-  )
+  const [url, setUrl] = React.useState<{ file: File; url: string } | null>(null)
   React.useEffect(() => {
     if (!enabled) return
     const next = URL.createObjectURL(file)
@@ -408,7 +406,7 @@ function FileInputItemPreview({
       data-slot="file-input-item-preview"
       data-kind={shown ? "image" : "icon"}
       className={cn(
-        "relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted text-muted-foreground after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring-(length:--hairline) after:inset-ring-foreground/10 group-data-[layout=chips]/file-input-item:size-8 group-data-[layout=chips]/file-input-item:rounded-md group-data-[layout=grid]/file-input-item:size-full group-data-[layout=grid]/file-input-item:rounded-none group-data-[layout=grid]/file-input-item:after:hidden [&_svg]:size-4.5 [&_svg]:shrink-0 group-data-[layout=grid]/file-input-item:[&_svg]:size-6",
+        "relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted text-muted-foreground group-data-[layout=chips]/file-input-item:size-8 group-data-[layout=chips]/file-input-item:rounded-md group-data-[layout=grid]/file-input-item:size-full group-data-[layout=grid]/file-input-item:rounded-none after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring-(length:--hairline) after:inset-ring-foreground/10 group-data-[layout=grid]/file-input-item:after:hidden [&_svg]:size-4.5 [&_svg]:shrink-0 group-data-[layout=grid]/file-input-item:[&_svg]:size-6",
         className
       )}
       {...props}
@@ -511,7 +509,7 @@ function FileInputItemRemove({
   return (
     <FileInputPrimitive.FileInputItemRemove
       className={mergeClassName(
-        "relative inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-[color,background-color] duration-150 ease-out-quint outline-none after:absolute after:-inset-1 hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50 pointer-coarse:after:-inset-2 group-data-[layout=chips]/file-input-item:size-6 group-data-[layout=grid]/file-input-item:absolute group-data-[layout=grid]/file-input-item:end-1.5 group-data-[layout=grid]/file-input-item:top-1.5 group-data-[layout=grid]/file-input-item:size-6 group-data-[layout=grid]/file-input-item:rounded-full group-data-[layout=grid]/file-input-item:bg-background/80 group-data-[layout=grid]/file-input-item:text-foreground group-data-[layout=grid]/file-input-item:backdrop-blur-sm group-data-[layout=grid]/file-input-item:hover:bg-background dark:hover:bg-muted/60 forced-colors:group-data-[layout=grid]/file-input-item:bg-[Canvas] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 group-data-[layout=chips]/file-input-item:[&_svg]:size-3.5 group-data-[layout=grid]/file-input-item:[&_svg]:size-3.5",
+        "relative inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-[color,background-color] duration-150 ease-out-quint outline-none group-data-[layout=chips]/file-input-item:size-6 group-data-[layout=grid]/file-input-item:absolute group-data-[layout=grid]/file-input-item:end-1.5 group-data-[layout=grid]/file-input-item:top-1.5 group-data-[layout=grid]/file-input-item:size-6 group-data-[layout=grid]/file-input-item:rounded-full group-data-[layout=grid]/file-input-item:bg-background/80 group-data-[layout=grid]/file-input-item:text-foreground group-data-[layout=grid]/file-input-item:backdrop-blur-sm after:absolute after:-inset-1 hover:bg-control hover:text-foreground group-data-[layout=grid]/file-input-item:hover:bg-background disabled:pointer-events-none disabled:opacity-50 forced-colors:group-data-[layout=grid]/file-input-item:bg-[Canvas] pointer-coarse:after:-inset-2 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 group-data-[layout=chips]/file-input-item:[&_svg]:size-3.5 group-data-[layout=grid]/file-input-item:[&_svg]:size-3.5",
         className
       )}
       {...props}
@@ -525,7 +523,10 @@ function plural(count: number, one: string, other: string) {
   return count === 1 ? one : other
 }
 
-function defaultReasonLabel(reason: FileRejectionReason, rules: FileInputRules) {
+function defaultReasonLabel(
+  reason: FileRejectionReason,
+  rules: FileInputRules
+) {
   switch (reason) {
     case "file-type":
       return "This file type isn’t accepted"
@@ -546,10 +547,7 @@ function defaultReasonLabel(reason: FileRejectionReason, rules: FileInputRules) 
   }
 }
 
-type FileInputRejectionsProps = Omit<
-  React.ComponentProps<"ul">,
-  "children"
-> & {
+type FileInputRejectionsProps = Omit<React.ComponentProps<"ul">, "children"> & {
   getReasonLabel?: (
     reason: FileRejectionReason,
     rules: FileInputRules,
@@ -578,17 +576,14 @@ function FileInputRejections({
         <li
           key={`${rejection.file.name}-${index}`}
           data-slot="file-input-rejection"
-          className="flex min-w-0 items-start gap-2 text-destructive motion-safe:animate-in motion-safe:fade-in-0 motion-safe:animation-duration-200"
+          className="flex min-w-0 items-start gap-2 text-destructive motion-safe:animate-in motion-safe:animation-duration-200 motion-safe:fade-in-0"
         >
           <IconAlertCircle
             aria-hidden="true"
             className="mt-0.5 size-4 shrink-0"
           />
           <span className="min-w-0">
-            <span
-              dir="auto"
-              className="font-medium [overflow-wrap:anywhere]"
-            >
+            <span dir="auto" className="font-medium [overflow-wrap:anywhere]">
               {rejection.file.name}
             </span>
             <span className="text-destructive/80">

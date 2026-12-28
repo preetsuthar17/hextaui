@@ -81,7 +81,7 @@ function PasswordInputGroup({
     <div
       data-slot="password-input-group"
       className={cn(
-        "flex h-9 w-full min-w-0 items-center gap-1 rounded-md bg-transparent pe-1 text-sm text-foreground inset-ring-(length:--hairline) inset-ring-input transition-[background-color,box-shadow] duration-150 ease-out-cubic group-data-disabled/password-input:cursor-not-allowed group-data-disabled/password-input:opacity-50 group-data-invalid/password-input:inset-ring-destructive group-data-readonly/password-input:bg-muted/40 has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-focus-ring has-[input:focus-visible]:inset-ring-ring has-[input:user-invalid]:inset-ring-destructive group-data-invalid/password-input:has-[input:focus-visible]:ring-destructive/20 group-data-invalid/password-input:has-[input:focus-visible]:inset-ring-destructive motion-reduce:transition-none dark:bg-input/30 dark:group-data-readonly/password-input:bg-input/20 forced-colors:border pointer-coarse:h-10 [@media(hover:hover)]:hover:not-has-[input:focus-visible]:not-group-data-disabled/password-input:not-group-data-invalid/password-input:inset-ring-ring/70",
+        "flex h-(--control-h) w-full min-w-0 items-center gap-1 rounded-md bg-control pe-1 text-sm text-foreground inset-ring-(length:--hairline) inset-ring-control-edge transition-[background-color,box-shadow] duration-150 ease-out-cubic [--muted-foreground:var(--control-muted)] group-data-invalid/password-input:inset-ring-destructive group-data-readonly/password-input:bg-control/50 group-data-disabled/password-input:cursor-not-allowed group-data-disabled/password-input:opacity-50 has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-focus-ring has-[input:focus-visible]:inset-ring-ring group-data-invalid/password-input:has-[input:focus-visible]:ring-destructive/20 group-data-invalid/password-input:has-[input:focus-visible]:inset-ring-destructive has-[input:user-invalid]:inset-ring-destructive motion-reduce:transition-none forced-colors:border [@media(hover:hover)]:hover:not-has-[input:focus-visible]:not-group-data-disabled/password-input:not-group-data-invalid/password-input:not-group-data-readonly/password-input:bg-control-hover",
         className
       )}
       {...props}
@@ -98,7 +98,7 @@ function PasswordInputControl({
     <PasswordInputPrimitive.PasswordInputControl
       aria-invalid={invalid || undefined}
       className={mergeClassName(
-        "h-full w-full min-w-0 flex-1 bg-transparent ps-3 outline-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed not-data-visible:not-placeholder-shown:tracking-wider pointer-coarse:text-touch [&::-ms-reveal]:hidden",
+        "h-full w-full min-w-0 flex-1 bg-transparent ps-3 outline-none not-data-visible:not-placeholder-shown:tracking-wider selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed pointer-coarse:text-touch [&::-ms-reveal]:hidden",
         className
       )}
       {...props}
@@ -116,7 +116,7 @@ function PasswordInputToggle({
     <PasswordInputPrimitive.PasswordInputToggle
       aria-label={ariaLabel}
       className={mergeClassName(
-        "group/password-input-toggle relative inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--radius-md)-var(--spacing))] text-muted-foreground transition-[color,background-color,box-shadow] duration-150 ease-out-quint outline-none after:absolute after:-inset-1 hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring disabled:pointer-events-none data-visible:text-foreground pointer-coarse:after:-inset-2 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+        "group/password-input-toggle relative inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--radius-md)-var(--spacing))] text-muted-foreground transition-[color,background-color,box-shadow] duration-150 ease-out-quint outline-none after:absolute after:-inset-1 hover:bg-control hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring disabled:pointer-events-none data-visible:text-foreground pointer-coarse:after:-inset-2 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         className
       )}
       {...props}
@@ -144,7 +144,7 @@ function PasswordInputCapsLock({
       data-slot="password-input-capslock"
       data-active={active ? "" : undefined}
       className={cn(
-        "grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200 ease-out-quint data-active:grid-rows-[1fr] data-active:opacity-100 motion-reduce:transition-none",
+        "grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200 ease-out-quint motion-reduce:transition-none data-active:grid-rows-[1fr] data-active:opacity-100",
         className
       )}
       {...props}
@@ -247,9 +247,12 @@ function PasswordInputStrength({
             <span
               className={cn(
                 "block h-full origin-left scale-x-0 rounded-full bg-(--strength-color) transition-[scale,background-color] duration-300 ease-out-quint group-data-[score='4']/password-input-strength:bg-success group-data-active/strength-step:scale-x-100 motion-reduce:transition-none rtl:origin-right forced-colors:bg-[CanvasText]",
-                step === 2 && "motion-safe:group-data-active/strength-step:delay-50",
-                step === 3 && "motion-safe:group-data-active/strength-step:delay-100",
-                step === 4 && "motion-safe:group-data-active/strength-step:delay-150"
+                step === 2 &&
+                  "motion-safe:group-data-active/strength-step:delay-50",
+                step === 3 &&
+                  "motion-safe:group-data-active/strength-step:delay-100",
+                step === 4 &&
+                  "motion-safe:group-data-active/strength-step:delay-150"
               )}
             />
           </span>

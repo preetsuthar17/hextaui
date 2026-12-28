@@ -19,7 +19,6 @@ export default function Page() {
     <InfoPage
       breadcrumbs={[{ name: "About", path: "/about" }]}
       pageType="AboutPage"
-      eyebrow="About"
       title="About HextaUI"
       lead="HextaUI is an open-source React component library built on top of shadcn/ui, made by Preet Suthar, an independent developer based in India."
     >

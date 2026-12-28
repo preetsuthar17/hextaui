@@ -1,6 +1,5 @@
 {
   "A ghost <l0/> that closes the nearest alert. It accepts every Button prop and must be used inside <l1/>.": "最も近い alert を閉じる ghost の <l0/>。Button のすべての props を受け付け、<l1/> の内側で使う必要があります。",
-  "Actions": "アクション",
   "Activates the focused close button. Once the alert has collapsed, focus moves to the next focusable element, or the previous one when nothing follows.": "フォーカス中の閉じるボタンを実行します。alert が折りたたまれると、フォーカスは次のフォーカス可能な要素に移り、後続がない場合は前の要素に移ります。",
   "Add <l0/> to let people dismiss it. The alert collapses smoothly and the content below slides up. Dismiss it from the keyboard and focus moves to the next control, here “Reset”.": "<l0/> を追加すると、ユーザーが閉じられるようになります。alert はなめらかに折りたたまれ、下のコンテンツが上にスライドします。キーボードで閉じると、フォーカスは次のコントロール（ここでは「Reset」）に移ります。",
   "Alert component for React & shadcn/ui": "React と shadcn/ui 向けの Alert コンポーネント",
@@ -36,7 +35,7 @@
   "The icon, content and close button mirror with the reading direction.": "アイコン、コンテンツ、閉じるボタンは、読む方向に合わせて反転します。",
   "Title only, description only and no icon all line up without extra classes. The grid places each part in its own column.": "タイトルのみ、説明のみ、アイコンなしのいずれも、追加のクラスなしで揃います。グリッドが各パーツをそれぞれの列に配置します。",
   "With reduced motion on, alerts appear and disappear instantly.": "モーションの低減が有効な場合、alert は即座に表示・非表示になります。",
-  "`appearance=\"soft\"` drops the border and tints the whole surface with the variant color.": "`appearance=\"soft\"` は枠線をなくし、面全体を variant の色で淡く染めます。",
+  "`appearance=\"soft\"` tints the whole surface with the variant color.": "`appearance=\"soft\"` は面全体を variant の色で淡く染めます。",
   "`destructive` and `warning` alerts get `role=\"alert\"` and are announced right away. Every other variant gets `role=\"status\"` and waits for a pause.": "`destructive` と `warning` の alert には `role=\"alert\"` が付き、すぐに通知されます。それ以外の variant には `role=\"status\"` が付き、間を待って通知されます。",
   "`variant` colors only the icon, so the surface stays neutral and status reads at a glance without shouting.": "`variant` はアイコンにのみ色を付けるため、面は中立のままで、主張しすぎずに状態がひと目で分かります。"
 }

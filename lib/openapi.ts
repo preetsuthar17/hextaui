@@ -7,7 +7,6 @@ import {
   siteSummary,
   siteUrl,
 } from "@/lib/site"
-import { sponsorLimits } from "@/lib/sponsor"
 import { subscribeLimits } from "@/lib/subscribe"
 
 const json = "application/json"
@@ -106,14 +105,6 @@ function getOpenApiDocument() {
         description: "HextaUI Pro blocks, for accounts that bought Pro.",
       },
       {
-        name: "Tools",
-        description: "Helpers behind the free tools at /tools.",
-      },
-      {
-        name: "Sponsor",
-        description: "The sponsor card on every docs and blocks page.",
-      },
-      {
         name: "Auth",
         description: "Sign-in sessions, powered by Better Auth.",
       },
@@ -156,64 +147,6 @@ function getOpenApiDocument() {
               content: { [json]: { schema: ref("RegistryItem") } },
             },
             "404": errors["404"],
-          },
-        },
-      },
-      "/r/themes/{id}.json": {
-        get: {
-          operationId: "getThemeRegistryItem",
-          tags: ["Registry"],
-          summary: "Get a theme from the theme editor as a registry item",
-          description:
-            "Decodes a theme id from https://hextaui.com/tools/theme-editor and returns it as a shadcn `registry:theme` item with light and dark OKLCH variables. Pass the URL to `npx shadcn@latest add` to install the theme. Ids are content-addressed, so responses cache for a year.",
-          security: [],
-          parameters: [
-            {
-              name: "id",
-              in: "path",
-              required: true,
-              description:
-                "Theme id from the theme editor's share link or install command, in base64url.",
-              schema: {
-                type: "string",
-                pattern: "^[A-Za-z0-9_-]{1,1200}$",
-                example: "AVA",
-              },
-            },
-          ],
-          responses: {
-            "200": {
-              description: "The theme as a registry item.",
-              content: { [json]: { schema: ref("RegistryItem") } },
-            },
-            ...pick("400"),
-          },
-        },
-      },
-      "/r/pages/{id}.json": {
-        get: {
-          operationId: "getPageRegistryItem",
-          tags: ["Registry"],
-          summary: "Get a page from the Page Builder as a registry item",
-          description:
-            "Returns a landing page composed in the free Page Builder at https://hextaui.com/tools/page-builder as a `registry:block`: `app/page.tsx` plus one file per section, with the HextaUI components it uses as registry dependencies. The id is the page link the builder copies; pass the URL to `npx shadcn@latest add`.",
-          security: [],
-          parameters: [
-            {
-              name: "id",
-              in: "path",
-              required: true,
-              description:
-                "The encoded page from the builder's Export panel or the `p` value of its share link.",
-              schema: { type: "string", maxLength: 8001 },
-            },
-          ],
-          responses: {
-            "200": {
-              description: "The registry item.",
-              content: { [json]: { schema: ref("RegistryItem") } },
-            },
-            ...pick("400"),
           },
         },
       },
@@ -598,105 +531,6 @@ function getOpenApiDocument() {
               description: "The address is subscribed.",
               content: { [json]: { schema: ref("Subscription") } },
             },
-            ...pick("400", "403"),
-          },
-        },
-      },
-      "/api/tools/oembed": {
-        get: {
-          operationId: "importTweetTestimonial",
-          tags: ["Tools"],
-          summary: "Read a public X post as a testimonial",
-          description:
-            "Fetches the public oEmbed for an x.com or twitter.com post and returns its author, handle, text and date shaped as a testimonial for the testimonial wall builder. Only post links are accepted, replies are cached for a day, and no account or key is needed.",
-          security: [],
-          parameters: [
-            {
-              name: "url",
-              in: "query",
-              required: true,
-              description:
-                "Link to the post, like https://x.com/<handle>/status/<id>.",
-              schema: { type: "string", format: "uri", maxLength: 500 },
-            },
-          ],
-          responses: {
-            "200": {
-              description: "The post as a testimonial.",
-              content: { [json]: { schema: ref("TestimonialImport") } },
-            },
-            ...pick("400", "404"),
-            "502": { $ref: "#/components/responses/Error" },
-          },
-        },
-      },
-      "/api/sponsor": {
-        post: {
-          operationId: "createSponsorCheckout",
-          tags: ["Sponsor"],
-          summary: "Start a sponsor checkout",
-          description:
-            "Saves the sponsor card copy and creates a monthly Dodo Payments subscription checkout for the sponsor slot, returning its URL. No account is needed. The card goes live after a manual review. Only accepted from pages on hextaui.com.",
-          security: [],
-          requestBody: {
-            required: true,
-            content: {
-              [json]: {
-                schema: {
-                  type: "object",
-                  required: [
-                    "name",
-                    "headline",
-                    "description",
-                    "cta",
-                    "url",
-                    "email",
-                  ],
-                  properties: {
-                    name: {
-                      type: "string",
-                      maxLength: sponsorLimits.name,
-                      description: "Brand or product name.",
-                    },
-                    headline: {
-                      type: "string",
-                      maxLength: sponsorLimits.headline,
-                      description: "Bold first line of the card.",
-                    },
-                    description: {
-                      type: "string",
-                      maxLength: sponsorLimits.description,
-                      description: "Muted body text under the headline.",
-                    },
-                    cta: {
-                      type: "string",
-                      maxLength: sponsorLimits.cta,
-                      description: "Button label.",
-                    },
-                    url: {
-                      type: "string",
-                      format: "uri",
-                      pattern: "^https://",
-                      maxLength: sponsorLimits.url,
-                      description: "Where the button goes.",
-                    },
-                    email: {
-                      type: "string",
-                      format: "email",
-                      maxLength: sponsorLimits.email,
-                      description: "Billing and contact email.",
-                    },
-                  },
-                },
-              },
-            },
-          },
-          responses: {
-            "200": {
-              description: "The checkout to send the sponsor to.",
-              content: { [json]: { schema: ref("CheckoutUrl") } },
-            },
-            "409": errorResponse("The sponsor slot is booked."),
             ...pick("400", "403"),
           },
         },
@@ -1206,24 +1040,6 @@ function getOpenApiDocument() {
           type: "object",
           required: ["url"],
           properties: { url: { type: "string" } },
-        },
-        TestimonialImport: {
-          type: "object",
-          required: ["testimonial"],
-          properties: {
-            testimonial: {
-              type: "object",
-              required: ["name", "body"],
-              properties: {
-                name: { type: "string" },
-                handle: { type: "string" },
-                body: { type: "string" },
-                source: { type: "string", enum: ["x"] },
-                url: { type: "string", format: "uri" },
-                date: { type: "string", format: "date" },
-              },
-            },
-          },
         },
         Subscription: {
           type: "object",

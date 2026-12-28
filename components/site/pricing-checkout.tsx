@@ -3,13 +3,12 @@
 import { cn } from "cn"
 
 import { useInAppBrowserGate } from "@/components/site/open-in-browser"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { startCheckout } from "@/lib/auth-client"
 import {
   formatIndiaPrice,
   formatPrice,
   proPlans,
-  refundDays,
   salePlanIds,
   type SalePlanId,
 } from "@/lib/pro/pricing"
@@ -54,15 +53,17 @@ function CheckoutButton({
 function PayByCard({
   plan,
   className,
+  children,
 }: {
   plan: SalePlanId
   className?: string
+  children?: React.ReactNode
 }) {
   const india = useIndiaVisitorOffer()
   const price = formatPrice(usePlanPrice(plan))
   const { guard, dialog } = useInAppBrowserGate()
 
-  if (!india) return null
+  if (!india) return children
 
   return (
     <>
@@ -83,7 +84,10 @@ function PayByCard({
 }
 
 function IndiaPriceNote({ children }: { children: string }) {
-  return useIndiaOfferActive() ? `${children} ` : null
+  const active = useIndiaOfferActive()
+  const india = useIndiaVisitorOffer()
+
+  return active && !india ? `${children} ` : null
 }
 
 function UpiActions({ className }: { className?: string }) {
@@ -94,7 +98,12 @@ function UpiActions({ className }: { className?: string }) {
   if (!active || india) return null
 
   return (
-    <div className={cn("flex flex-wrap items-center gap-2", className)}>
+    <div
+      className={cn(
+        "flex flex-wrap items-center justify-center gap-2",
+        className
+      )}
+    >
       {salePlanIds.map((plan) => (
         <Button
           key={plan}
@@ -113,24 +122,4 @@ function UpiActions({ className }: { className?: string }) {
   )
 }
 
-function PricingActions({ className }: { className?: string }) {
-  return (
-    <div className={cn("flex flex-col items-start gap-3", className)}>
-      <div className="flex flex-wrap items-center gap-2">
-        <CheckoutButton plan="solo" />
-        <a
-          href="#pricing-blocks"
-          className={buttonVariants({ size: "lg", variant: "ghost" })}
-        >
-          See what’s included
-        </a>
-      </div>
-      <p className="text-sm text-muted-foreground">
-        One payment, no subscription. {refundDays}-day refund, no questions
-        asked.
-      </p>
-    </div>
-  )
-}
-
-export { CheckoutButton, IndiaPriceNote, PayByCard, PricingActions, UpiActions }
+export { CheckoutButton, IndiaPriceNote, PayByCard, UpiActions }

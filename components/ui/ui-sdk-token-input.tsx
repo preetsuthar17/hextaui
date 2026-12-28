@@ -38,7 +38,7 @@ function TokenInputEditor({
   return (
     <TokenInputPrimitive.TokenInputEditor
       className={mergeClassName(
-        "block max-h-60 min-h-16 w-full min-w-0 cursor-text overflow-y-auto rounded-md bg-transparent px-3 py-2 text-sm/6 wrap-break-word whitespace-pre-wrap text-foreground inset-ring-(length:--hairline) inset-ring-input transition-[color,background-color,box-shadow] duration-150 ease-out-cubic outline-none selection:bg-primary/20 focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring focus-visible:outline-hidden aria-invalid:inset-ring-destructive data-empty:before:pointer-events-none data-empty:before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)] data-readonly:cursor-default data-readonly:bg-muted/40 motion-reduce:transition-none dark:bg-input/30 dark:data-readonly:bg-input/20 forced-colors:border pointer-coarse:text-[max(16px,1rem)] data-disabled:cursor-not-allowed data-disabled:opacity-50 [@media(hover:hover)]:hover:not-focus-visible:not-data-disabled:not-data-readonly:inset-ring-ring/70",
+        "block max-h-60 min-h-16 w-full min-w-0 cursor-text overflow-y-auto rounded-md bg-control px-2.5 py-1.5 text-sm/6 wrap-break-word whitespace-pre-wrap text-foreground inset-ring-(length:--hairline) inset-ring-control-edge transition-[color,background-color,box-shadow] duration-150 ease-out-cubic outline-none selection:bg-primary/20 focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring focus-visible:outline-hidden aria-invalid:inset-ring-destructive data-empty:before:pointer-events-none data-empty:before:text-control-muted data-empty:before:content-[attr(aria-placeholder)] data-readonly:cursor-default data-readonly:bg-control/50 motion-reduce:transition-none forced-colors:border pointer-coarse:text-[max(16px,1rem)] data-disabled:cursor-not-allowed data-disabled:opacity-50 [@media(hover:hover)]:hover:not-focus-visible:not-data-disabled:not-data-readonly:bg-control-hover",
         className
       )}
       {...props}
@@ -53,7 +53,7 @@ function TokenInputToken({
   return (
     <TokenInputPrimitive.TokenInputToken
       className={mergeClassName(
-        "mx-px inline-flex max-w-full items-center gap-1 rounded-sm bg-muted ps-1.5 pe-0.5 align-bottom text-sm/6 font-medium whitespace-nowrap text-foreground transition-[background-color,box-shadow,opacity] duration-150 ease-out-cubic select-none not-has-data-[slot=token-input-token-remove]:pe-1.5 data-pending:text-muted-foreground data-unresolved:bg-transparent data-unresolved:inset-ring-(length:--hairline) data-unresolved:inset-ring-warning data-[selected]:bg-primary data-[selected]:text-primary-foreground motion-safe:data-pending:animate-pulse motion-reduce:transition-none dark:bg-input/60 forced-colors:border forced-colors:data-[selected]:border-[Highlight] [&_svg]:pointer-events-none [&_svg]:shrink-0 data-[selected]:[&_svg]:text-primary-foreground/70 [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "mx-px inline-flex max-w-full items-center gap-1 rounded-sm bg-control-active ps-1.5 pe-0.5 align-bottom text-sm/6 font-medium whitespace-nowrap text-foreground transition-[background-color,box-shadow,opacity] duration-150 ease-out-cubic select-none not-has-data-[slot=token-input-token-remove]:pe-1.5 data-pending:text-muted-foreground data-unresolved:bg-transparent data-unresolved:inset-ring-(length:--hairline) data-unresolved:inset-ring-warning data-[selected]:bg-primary data-[selected]:text-primary-foreground motion-safe:data-pending:animate-pulse motion-reduce:transition-none forced-colors:border forced-colors:data-[selected]:border-[Highlight] [&_svg]:pointer-events-none [&_svg]:shrink-0 data-[selected]:[&_svg]:text-primary-foreground/70 [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='text-'])]:text-muted-foreground",
         className
       )}
       {...props}
@@ -96,7 +96,7 @@ function TriggerMenuContent({
       align={align}
       collisionPadding={collisionPadding}
       className={mergeClassName(
-        "m-0 flex max-h-[min(var(--available-height),18rem)] w-60 max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-lg border-0 bg-popover p-0 text-popover-foreground shadow-md ring-(length:--hairline) ring-foreground/10 transition-[opacity,scale] duration-150 ease-out-quint outline-none [--trigger-menu-item-radius:max(calc(var(--radius-sm)*0.5),calc(var(--radius-lg)-0.25rem))] data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-96 motion-safe:data-starting-style:scale-96 motion-reduce:transition-opacity forced-colors:border",
+        "m-0 flex max-h-[min(var(--available-height),18rem)] w-60 max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-lg border-0 bg-popover p-0 text-popover-foreground shadow-md ring-(length:--hairline) ring-popover-edge transition-[opacity,scale] duration-150 ease-out-quint outline-none [--trigger-menu-item-radius:max(calc(var(--radius-sm)*0.5),calc(var(--radius-lg)-0.25rem))] data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-96 motion-safe:data-starting-style:scale-96 motion-reduce:transition-opacity forced-colors:border",
         className
       )}
       {...props}
@@ -126,7 +126,7 @@ function TriggerMenuItem<T = string>({
   return (
     <TriggerMenuPrimitive.TriggerMenuItem<T>
       className={mergeClassName(
-        "relative flex min-h-8 w-full cursor-default items-center gap-2 rounded-(--trigger-menu-item-radius) px-2 py-1.5 text-start text-sm wrap-anywhere outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-solid pointer-coarse:min-h-11 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "relative flex min-h-7 w-full cursor-default items-center gap-2 rounded-(--trigger-menu-item-radius) px-2 py-1 text-start text-sm wrap-anywhere outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-solid pointer-coarse:min-h-10 pointer-coarse:min-h-11 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         className
       )}
       {...props}

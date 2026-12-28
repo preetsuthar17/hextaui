@@ -10,6 +10,7 @@
   "A color change that invalidates the size clears it and says why.": "色の変更でサイズが無効になったら、サイズをクリアして理由を伝える。",
   "A shirt in three colors and five sizes is fifteen products as far as your warehouse is concerned. Stock lives on each combination, not on \"Oat\" or \"Large\". Most variant pickers ignore that. They render colors and sizes as two independent lists, and the shopper finds out that Oat doesn't come in XL when Add to bag fails.": "3 色 5 サイズのシャツは、倉庫から見れば 15 個の商品です。在庫は「Oat」や「Large」ではなく、それぞれの組み合わせにあります。ほとんどのバリアントピッカーはそれを無視しています。色とサイズを独立した 2 つのリストとして表示し、Oat に XL がないことを買い物客が知るのは「カートに追加」が失敗したときです。",
   "Above the swatches, show the chosen value as text (\"Color: Oat\"). On hover, preview the hovered value's name there, so people don't have to guess a color from a 32px circle.": "スウォッチの上には、選択中の値をテキストで表示します(「カラー: Oat」)。ホバー時はそこにホバー中の値の名前をプレビューして、32px の円から色を推測しなくて済むようにします。",
+  "Colors and sizes look simple until stock lives on each combination. A React variant picker for sold-out sizes, missing combinations, photos, prices and the URL.": "色とサイズは、在庫が組み合わせごとにあると気づくまでは簡単に見えます。売り切れのサイズ、存在しない組み合わせ、写真、価格、URL に対応した React のバリアントピッカー。",
   "Derive option states from variants: available, sold out, unavailable.": "オプションの状態をバリアントから導き出す: 在庫あり、売り切れ、取り扱いなし。",
   "Don't preselect the size": "サイズを事前選択しない",
   "Every value on screen gets one of three states, worked out from the variants and the rest of the current selection:": "画面上のすべての値は、バリアントと現在の選択の残りから導かれる 3 つの状態のいずれかを持ちます。",

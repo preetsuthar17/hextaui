@@ -22,6 +22,16 @@
           "color-warning": "var(--warning)",
           "color-warning-foreground": "var(--warning-foreground)",
           "color-focus-ring": "color-mix(in oklab, var(--foreground) 40%, transparent)",
+          "color-control": "var(--control)",
+          "color-control-hover": "var(--control-hover)",
+          "color-control-active": "var(--control-active)",
+          "color-control-muted": "var(--control-muted)",
+          "color-control-edge": "var(--control-edge)",
+          "color-control-off": "var(--control-off)",
+          "color-panel": "var(--panel)",
+          "color-raised": "color-mix(in oklab, var(--card), var(--foreground) var(--raised-mix))",
+          "shadow-raised": "0 1px 0 var(--raised-edge)",
+          "color-popover-edge": "var(--popover-edge)",
           "color-canvas": "Canvas",
           "color-canvas-text": "CanvasText",
           "color-highlight": "Highlight",
@@ -89,7 +99,16 @@
           "info": "oklch(0.546 0.215 262)",
           "info-foreground": "oklch(0.985 0 0)",
           "warning": "oklch(0.555 0.163 49)",
-          "warning-foreground": "oklch(0.985 0 0)"
+          "warning-foreground": "oklch(0.985 0 0)",
+          "control": "oklch(0 0 0 / 6%)",
+          "control-hover": "oklch(0 0 0 / 10%)",
+          "control-active": "oklch(0 0 0 / 14%)",
+          "control-muted": "oklch(0.48 0 0)",
+          "control-off": "oklch(0 0 0 / 20%)",
+          "panel": "oklch(0 0 0 / 4%)",
+          "raised-mix": "0%",
+          "raised-edge": "oklch(0 0 0 / 5%)",
+          "popover-edge": "oklch(0 0 0 / 6%)"
         },
         "dark": {
           "destructive-foreground": "oklch(0.205 0 0)",
@@ -98,7 +117,16 @@
           "info": "oklch(0.707 0.165 254.6)",
           "info-foreground": "oklch(0.205 0 0)",
           "warning": "oklch(0.828 0.189 84.4)",
-          "warning-foreground": "oklch(0.205 0 0)"
+          "warning-foreground": "oklch(0.205 0 0)",
+          "control": "oklch(1 0 0 / 8%)",
+          "control-hover": "oklch(1 0 0 / 12%)",
+          "control-active": "oklch(1 0 0 / 16%)",
+          "control-muted": "oklch(0.76 0 0)",
+          "control-off": "oklch(1 0 0 / 25%)",
+          "panel": "oklch(1 0 0 / 6%)",
+          "raised-mix": "4%",
+          "raised-edge": "oklch(0 0 0 / 25%)",
+          "popover-edge": "oklch(1 0 0 / 10%)"
         }
       },
       "css": {
@@ -308,12 +336,27 @@
             "background-position": "-100% 0"
           }
         },
-        "@keyframes testimonial-marquee": {
+        "@keyframes start-kit-in": {
           "from": {
-            "transform": "translateX(0)"
+            "opacity": "0",
+            "translate": "0 0.3em",
+            "filter": "blur(4px)"
+          }
+        },
+        "@keyframes live-dot": {
+          "30%": {
+            "translate": "0 -0.16em"
+          },
+          "60%": {
+            "translate": "0 0"
+          }
+        },
+        "@keyframes weekend-voice": {
+          "from": {
+            "scale": "1 0.25"
           },
           "to": {
-            "transform": "translateX(-50%)"
+            "scale": "1 1"
           }
         },
         "@utility text-hero": {
@@ -331,7 +374,9 @@
           "animation": "var(--animate-text-shimmer)"
         },
         ":root": {
-          "--hairline": "1px"
+          "--hairline": "1px",
+          "--control-h": "2rem",
+          "--control-edge": "transparent"
         },
         "@media (min-resolution: 1.5dppx)": {
           ":root": {
@@ -351,6 +396,16 @@
         "@media (min-resolution: 4dppx)": {
           ":root": {
             "--hairline": "0.25px"
+          }
+        },
+        "@media (pointer: coarse)": {
+          ":root": {
+            "--control-h": "2.5rem"
+          }
+        },
+        "@media (prefers-contrast: more)": {
+          ":root": {
+            "--control-edge": "color-mix(in oklab, currentColor 60%, transparent)"
           }
         },
         "@layer base": {
@@ -1249,7 +1304,7 @@
       "name": "input-group",
       "type": "registry:ui",
       "title": "Input group",
-      "description": "An input with icons, text, buttons or a keyboard hint attached, sharing one border and focus ring.",
+      "description": "An input with icons, text, buttons or a keyboard hint attached, sharing one fill and focus ring.",
       "categories": [
         "forms"
       ],
@@ -5021,6 +5076,24 @@
       "files": [
         {
           "path": "components/examples/card/sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "card-tray",
+      "type": "registry:example",
+      "title": "Card: Tray",
+      "description": "The Tray example from the Card docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/button.json",
+        "https://hextaui.com/r/card.json",
+        "https://hextaui.com/r/input.json",
+        "https://hextaui.com/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/card/tray.tsx",
           "type": "registry:example"
         }
       ]

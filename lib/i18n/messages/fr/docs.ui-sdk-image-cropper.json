@@ -2,7 +2,6 @@
   "A disabled cropper can’t be focused or changed, and its zoom and buttons are disabled.": "Un recadreur désactivé ne prend pas le focus et ne change pas, et son zoom et ses boutons sont désactivés.",
   "A native range input from 1, the largest crop, to `maxZoom`.": "Un input range natif de 1, le plus grand recadrage, à `maxZoom`.",
   "An image cropper on Vercel's UI SDK with a resizable selection, aspect ratios, a round avatar frame, zoom, rotate and flip.": "Un recadreur d’image sur l’UI SDK de Vercel avec sélection redimensionnable, formats, cadre d’avatar rond, zoom, rotation et retournement.",
-  "Component": "Composant",
   "Crop a photo from a file input with an object URL. Give the cropper a `key` so a new photo starts a fresh crop.": "Recadrez une photo issue d’un input de fichier avec une URL d’objet. Donnez une `key` au recadreur pour qu’une nouvelle photo reparte de zéro.",
   "Defaults to an icon with an English label.": "Par défaut, une icône avec un libellé anglais.",
   "Defaults to an icon with the label Rotate. With children it’s a small text button.": "Par défaut, une icône avec le libellé Rotate. Avec des enfants, c’est un petit bouton texte.",

@@ -1,6 +1,12 @@
 import * as React from "react"
 import Link from "@/components/site/link"
 
+import { ArticlePage } from "@/components/site/article-page"
+import {
+  getSectionTitles,
+  getSectionToc,
+  sectionId,
+} from "@/components/site/info-page"
 import { JsonLd } from "@/components/site/json-ld"
 import { siteContactEmail } from "@/lib/site"
 import { pageJsonLd } from "@/lib/structured-data"
@@ -51,16 +57,13 @@ function LegalSection({
   title: string
   children: React.ReactNode
 }) {
-  const id = title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
+  const id = sectionId(title)
 
   return (
-    <section aria-labelledby={id} className="mt-14 first:mt-0">
+    <section aria-labelledby={id} className="mt-12">
       <h2
         id={id}
-        className="scroll-mt-24 font-display text-xl font-semibold tracking-tight text-balance"
+        className="scroll-mt-20 font-display text-xl font-semibold tracking-tight text-balance"
       >
         {t(title)}
       </h2>
@@ -83,48 +86,49 @@ function LegalPage({
   children: React.ReactNode
 }) {
   return (
-    <main className="flex w-full flex-1 flex-col">
-      <JsonLd
-        data={pageJsonLd({
-          path: href,
-          name: title,
-          description: `${title} for HextaUI and HextaUI Pro.`,
-          breadcrumbs: [{ name: title, path: href }],
-        })}
-      />
-      <header className="mx-auto flex w-full max-w-252 flex-col items-start px-4 pt-16 pb-14 sm:pt-24 sm:pb-20">
-        <p className="text-sm font-medium text-brand-strong">{t("Legal")}</p>
-        <h1 className="marketing-heading mt-3 text-balance">{title}</h1>
-        <p className="marketing-lede mt-4 max-w-xl text-pretty text-muted-foreground">
-          {description}
-        </p>
-        <p className="mt-6 text-sm text-muted-foreground">
+    <ArticlePage
+      title={title}
+      lead={description}
+      nav={
+        <nav
+          aria-label="Legal"
+          className="-ms-2 no-scrollbar scroll-fade-x overflow-x-auto"
+        >
+          <ul className="flex gap-1">
+            {legalPages.map((page) => (
+              <li key={page.href}>
+                <Link
+                  href={page.href}
+                  aria-current={page.href === href ? "page" : undefined}
+                  className="flex h-8 items-center rounded-md px-2 text-sm font-medium whitespace-nowrap text-muted-foreground outline-none hover:bg-control hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden focus-visible:ring-inset aria-[current=page]:bg-control aria-[current=page]:text-foreground pointer-coarse:h-10"
+                >
+                  {page.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      }
+      meta={
+        <p className="text-sm text-muted-foreground">
           Last updated <time dateTime={updated}>{formatDate(updated)}</time>
         </p>
-      </header>
-      <div className="border-t">
-        <div className="mx-auto grid w-full max-w-252 gap-x-16 gap-y-10 px-4 pt-10 pb-24 sm:pb-28 lg:grid-cols-[12rem_1fr] lg:pt-16">
-          <nav aria-label="Legal" className="lg:sticky lg:top-24 lg:self-start">
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm lg:flex-col lg:gap-y-3">
-              {legalPages.map((page) => (
-                <li key={page.href}>
-                  <Link
-                    href={page.href}
-                    aria-current={page.href === href ? "page" : undefined}
-                    className="rounded-sm text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring aria-[current=page]:font-medium aria-[current=page]:text-foreground motion-reduce:transition-none"
-                  >
-                    {page.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="flex max-w-170 min-w-0 flex-col *:first:mt-0">
-            {children}
-          </div>
-        </div>
-      </div>
-    </main>
+      }
+      markdownHref={`${href}.md`}
+      toc={getSectionToc(getSectionTitles(children, LegalSection))}
+      footer={
+        <JsonLd
+          data={pageJsonLd({
+            path: href,
+            name: title,
+            description: `${title} for HextaUI and HextaUI Pro.`,
+            breadcrumbs: [{ name: title, path: href }],
+          })}
+        />
+      }
+    >
+      {children}
+    </ArticlePage>
   )
 }
 

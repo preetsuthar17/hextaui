@@ -17,7 +17,6 @@ export const metadata: Metadata = pageMetadata({
 export default function NotFound() {
   return (
     <InfoPage
-      eyebrow="404"
       title="Page not found"
       lead="This page moved or no longer exists. HextaUI was rebuilt on Base UI, so some older links point to components that were renamed or retired."
     >

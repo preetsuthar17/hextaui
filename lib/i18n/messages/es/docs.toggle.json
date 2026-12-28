@@ -21,5 +21,5 @@
   "With text": "Con texto",
   "`shape=\"pill\"` rounds the ends fully, for toggles inside rounded surfaces like a chat composer.": "`shape=\"pill\"` redondea por completo los extremos, para toggles dentro de superficies redondeadas como el compositor de un chat.",
   "`sm`, `default` and `lg`. Icon-only toggles stay square.": "`sm`, `default` y `lg`. Los toggles solo con icono se mantienen cuadrados.",
-  "`variant=\"outline\"` adds a border and a surface, for toggles that sit on their own.": "`variant=\"outline\"` añade un borde y una superficie, para toggles que van por sí solos."
+  "`variant=\"outline\"` adds a soft fill, for toggles that sit on their own.": "`variant=\"outline\"` añade un relleno suave, para toggles que van por sí solos."
 }

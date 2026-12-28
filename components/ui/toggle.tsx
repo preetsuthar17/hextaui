@@ -19,14 +19,15 @@ const toggleVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-transparent hover:bg-muted dark:hover:bg-muted/50",
+        default: "bg-transparent hover:bg-control",
         outline:
-          "bg-background inset-ring-border hover:bg-muted dark:bg-input/30 dark:inset-ring-input dark:hover:bg-input/50",
+          "bg-control text-control-muted inset-ring-control-edge hover:bg-control-hover",
       },
       size: {
-        default: "h-9 min-w-9 px-2 pointer-coarse:after:-inset-1",
-        sm: "h-8 min-w-8 rounded-[min(var(--radius-md),10px)] px-1.5 pointer-coarse:after:-inset-1.5",
-        lg: "h-10 min-w-10 px-2.5 pointer-coarse:after:-inset-0.5",
+        default:
+          "h-(--control-h) min-w-(--control-h) px-2 pointer-coarse:after:-inset-1",
+        sm: "h-[calc(var(--control-h)-0.25rem)] min-w-[calc(var(--control-h)-0.25rem)] rounded-[min(var(--radius-md),10px)] px-1.5 pointer-coarse:after:-inset-1.5",
+        lg: "h-[calc(var(--control-h)+0.25rem)] min-w-[calc(var(--control-h)+0.25rem)] px-2.5 pointer-coarse:after:-inset-0.5",
       },
       shape: {
         default: "",

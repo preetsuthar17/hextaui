@@ -748,7 +748,7 @@ const videoPlayerVariants = cva(
       variant: {
         overlay:
           "dark grid-rows-[minmax(0,1fr)] bg-background data-[controls=hidden]:cursor-none",
-        bar: "grid-rows-[minmax(0,1fr)_auto] bg-card text-card-foreground ring-(length:--hairline) ring-foreground/10 data-fullscreen:ring-0 forced-colors:border",
+        bar: "grid-rows-[minmax(0,1fr)_auto] bg-muted text-card-foreground forced-colors:border",
       },
     },
     defaultVariants: {

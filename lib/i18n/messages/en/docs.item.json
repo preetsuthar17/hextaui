@@ -8,7 +8,6 @@
   "A grouped list of people. Separators start where the text starts, whatever sits in the media slot, so they line up under the names.",
   "A hairline with role=\"separator\".",
   "A trailing chevron that nudges toward the reading direction when its item is hovered. Accepts every Tabler icon prop.",
-  "Actions",
   "Clamped to one line.",
   "Clamped to two lines.",
   "Corner radius of a grouped surface. The first and last items follow it.",

@@ -5,5 +5,6 @@
   "HextaUI compared with shadcn/ui, AI Elements and more": "HextaUI comparé à shadcn/ui, AI Elements et d’autres",
   "Honest comparisons between HextaUI and the libraries people weigh it against, with when each one is the better choice. Facts were checked against each project’s source and docs on the date each page states.": "Des comparaisons honnêtes entre HextaUI et les bibliothèques auxquelles on le compare, avec le cas où chacune est le meilleur choix. Les faits ont été vérifiés dans le code et la documentation de chaque projet à la date indiquée sur chaque page.",
   "How HextaUI compares with shadcn/ui, AI Elements, assistant-ui, prompt-kit and shadcn AI chat templates, plus shadcn/ui comparisons component by component.": "Comment HextaUI se compare à shadcn/ui, AI Elements, assistant-ui, prompt-kit et aux modèles de chat IA shadcn, avec des comparaisons shadcn/ui composant par composant.",
-  "Libraries": "Bibliothèques"
+  "Libraries": "Bibliothèques",
+  "shadcn AI chat templates": "Templates de chat IA shadcn"
 }

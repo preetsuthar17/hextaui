@@ -28,7 +28,6 @@
   "Focus starts on <l0/>, the least destructive choice. Pass `initialFocus` to change it.": "Le focus démarre sur <l0/>, le choix le moins destructeur. Passez `initialFocus` pour le modifier.",
   "How many dialogs are open on top of this one.": "Nombre de boîtes de dialogue ouvertes par-dessus celle-ci.",
   "Keeps the dialog open on backdrop clicks.": "Garde la boîte de dialogue ouverte lors d’un clic sur l’arrière-plan.",
-  "Media": "Média",
   "Moves between the footer buttons and wraps around. Left and right follow the reading direction.": "Passe d’un bouton du pied de page à l’autre en bouclant. Gauche et droite suivent le sens de lecture.",
   "Moves focus between controls. Focus stays inside.": "Déplace le focus entre les contrôles. Le focus reste à l’intérieur.",
   "Not called for closes blocked by a pending action.": "Non appelé pour les fermetures bloquées par une action en cours.",

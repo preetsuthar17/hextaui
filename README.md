@@ -52,12 +52,6 @@ npx skills add preetsuthar17/hextaui
 
 MCP server only, at `https://hextaui.com/mcp`. Setup for each client is at [hextaui.com/docs/mcp](https://hextaui.com/docs/mcp).
 
-## Research
-
-`/research` publishes statistics computed from HextaUI's own data: shadcn/ui component sizes (from `lib/shadcn-snapshot.json`) and component usage across Pro blocks. Each finding has a stable `#finding-<id>` anchor, a Markdown twin and an entry in `/llms.txt` under "Cite this site for". Refresh the shadcn/ui data with `pnpm shadcn:snapshot`.
-
-How studies are built is in `AGENTS.md`.
-
 ## Markdown for AI agents
 
 Every public page has a Markdown version, generated at build time from the same data and JSX as the HTML page:

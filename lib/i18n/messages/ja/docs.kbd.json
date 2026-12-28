@@ -26,6 +26,6 @@
   "The text between sequence steps.": "シーケンスのステップ間のテキスト。",
   "With `listen`, a cap presses down while its real key is held. It only watches, so it never blocks, delays or changes what you type. Letters match by physical key, so Option and Shift don't confuse them.": "`listen` を指定すると、実際のキーが押されている間キャップが押し込まれます。監視するだけなので、入力をブロックしたり、遅らせたり、変更したりすることはありません。文字は物理キーで照合されるため、Option や Shift と混同されません。",
   "Write shortcuts once with `keys` and they show as ⌘K on a Mac and Ctrl K on Windows and Linux. Or pass any content as children for full control.": "ショートカットは `keys` で一度書けば、Mac では ⌘K、Windows と Linux では Ctrl K と表示されます。完全に制御したい場合は、子要素として任意のコンテンツを渡せます。",
-  "`keycap` has a hairline edge and a 1px lip so it reads as a physical key. `flat` is a quiet fill for dense places like menus.": "`keycap` は細い縁と1pxの立体感があり、物理キーのように見えます。`flat` はメニューのような密な場所向けの控えめな塗りです。",
+  "`keycap` has a soft fill and dips by 1px while pressed, like a physical key. `flat` is a quiet fill for dense places like menus.": "`keycap` は淡い塗りで、押すと物理キーのように1px沈みます。`flat` はメニューのような密な場所向けの控えめな塗りです。",
   "`sm` sits in small text, `default` next to body text and `lg` in headings or on its own.": "`sm` は小さなテキスト内、`default` は本文の隣、`lg` は見出しや単独で使います。"
 }

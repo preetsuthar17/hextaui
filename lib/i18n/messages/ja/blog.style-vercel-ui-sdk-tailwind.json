@@ -51,6 +51,7 @@
   "State, an API and named slots in one definition.": "状態、API、名前付きスロットを一つの定義に。",
   "Stays mounted until the exit finishes": "退場が終わるまでマウントされたまま",
   "Style Vercel's UI SDK with Tailwind CSS": "Tailwind CSS で Vercel の UI SDK をスタイリングする",
+  "Style Vercel's new UI SDK with Tailwind v4 and shadcn tokens: data-slot, state attributes, CSS variables and enter and exit animations on four components.": "UI SDK を Tailwind v4 で装う。data-slot、状態属性、CSS 変数、アニメーション。",
   "Style the state you animate from": "アニメーションの起点となる状態をスタイリングする",
   "Styling by data-slot in plain CSS": "素の CSS で data-slot を使ってスタイリングする",
   "Tailwind utilities or plain CSS that target those hooks.": "それらのフックを対象にする Tailwind のユーティリティか素の CSS。",

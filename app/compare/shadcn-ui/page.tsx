@@ -28,7 +28,10 @@ export const metadata: Metadata = pageMetadata({
 export default function Page() {
   return (
     <InfoPage
-      eyebrow="Compare"
+      back={{ href: "/compare", label: "Compare" }}
+      path="/compare/shadcn-ui"
+      cover
+      footer={<MoreComparisons current="/compare/shadcn-ui" />}
       breadcrumbs={[
         { name: "Compare", path: "/compare" },
         { name: "HextaUI vs shadcn/ui", path: "/compare/shadcn-ui" },
@@ -180,17 +183,7 @@ export default function Page() {
             title: item.name,
           }))}
         />
-        <DocsParagraph>
-          For size, parts, variants and dependencies across every shadcn/ui
-          component, see the{" "}
-          <LegalLink href="/research/shadcn-ui-components">
-            shadcn/ui component statistics
-          </LegalLink>
-          .
-        </DocsParagraph>
       </InfoSection>
-
-      <MoreComparisons current="/compare/shadcn-ui" />
     </InfoPage>
   )
 }

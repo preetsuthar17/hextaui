@@ -53,7 +53,7 @@ describe("ButtonGroup", () => {
 
     expect(horizontal).toContain(":rounded-s-none")
     expect(horizontal).toContain(":rounded-e-none")
-    expect(horizontal).toContain(":-ms-(--hairline)")
+    expect(horizontal).toContain(":ms-px")
     expect(horizontal).not.toMatch(/rounded-[lr]-none|border-[lr]-0/)
   })
 
@@ -211,7 +211,7 @@ describe("ButtonGroupSeparator", () => {
     expect(vertical.className).toContain("w-(--hairline)")
     expect(vertical.className).toContain("my-px")
     expect(vertical.className).toContain("z-1")
-    expect(vertical.className).toContain("bg-input")
+    expect(vertical.className).toContain("bg-control-active")
     expect(vertical.className).not.toContain("bg-border")
     expect(horizontal.className).toContain("h-(--hairline)")
     expect(horizontal.className).toContain("mx-px")

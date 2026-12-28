@@ -21,7 +21,6 @@
   "Inherited from the group when omitted.",
   "Initials",
   "Initials show while the photo loads, then the photo fades in over them. A broken photo keeps the fallback. Pass `delay` to wait before showing initials, so fast photos never flash them.",
-  "Layout",
   "Linked group",
   "Load the image in place instead of preloading it, for loading=\"lazy\" or next/image.",
   "Milliseconds to wait before showing it.",

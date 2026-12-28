@@ -7,13 +7,7 @@ import { useChrome } from "@/lib/i18n/chrome"
 
 const subscribe = () => () => {}
 
-function NewDot({
-  until,
-  className,
-}: {
-  until?: string
-  className?: string
-}) {
+function NewDot({ until, className }: { until?: string; className?: string }) {
   const c = useChrome()
   const fresh = React.useSyncExternalStore(
     subscribe,

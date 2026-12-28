@@ -78,7 +78,7 @@ export default function Page() {
           description={
             <>
               <DocsCode>{'variant="outline"'}</DocsCode> joins the items into
-              one bordered control.
+              one filled control.
             </>
           }
         >
@@ -115,8 +115,7 @@ export default function Page() {
           description={
             <>
               <DocsCode>spacing</DocsCode> puts a gap between items on the
-              spacing scale. Outline items with a gap keep their own borders and
-              fills.
+              spacing scale. Outline items with a gap keep their own fills.
             </>
           }
         >

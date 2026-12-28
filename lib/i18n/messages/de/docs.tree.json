@@ -25,7 +25,6 @@
   "Moves focus to the previous visible row.": "Setzt den Fokus auf die vorherige sichtbare Zeile.",
   "Multiple selection": "Mehrfachauswahl",
   "Names cut off with an ellipsis and `meta` stays visible. Pass `title` to show the full name on hover.": "Namen werden mit einer Ellipse abgeschnitten, und `meta` bleibt sichtbar. Übergib `title`, um den vollen Namen bei Hover zu zeigen.",
-  "Navigation": "Navigation",
   "Nested, expandable rows for files and hierarchies, with indent guides, connector lines, cascading checkboxes, typeahead and full keyboard support.": "Verschachtelte, aufklappbare Zeilen für Dateien und Hierarchien, mit Einrückungslinien, Verbindungslinien, kaskadierenden Checkboxen, Typeahead und voller Tastaturunterstützung.",
   "Opens a closed branch. On an open branch, moves focus to its first child.": "Öffnet einen geschlossenen Zweig. Bei einem offenen Zweig wandert der Fokus zu seinem ersten Kind.",
   "Opens every branch at the focused row’s level.": "Öffnet jeden Zweig auf der Ebene der fokussierten Zeile.",

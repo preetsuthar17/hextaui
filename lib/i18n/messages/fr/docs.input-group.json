@@ -24,7 +24,7 @@
   "Height of the group for the current size.": "Hauteur du groupe pour la taille actuelle.",
   "Height of the group, passed down to the input.": "Hauteur du groupe, transmise au champ.",
   "Icon": "Icône",
-  "Icons sit inside the border on either side. Clicking an icon focuses the input, so the whole group feels like one field.": "Les icônes se placent à l’intérieur de la bordure de chaque côté. Cliquer sur une icône donne le focus au champ : tout le groupe se comporte donc comme un seul champ.",
+  "Icons sit inside the field on either side. Clicking an icon focuses the input, so the whole group feels like one field.": "Les icônes se placent à l’intérieur du champ de chaque côté. Cliquer sur une icône donne le focus au champ : tout le groupe se comporte donc comme un seul champ.",
   "Inherited from the group.": "Hérité du groupe.",
   "Inline addons ease to their new width when their content changes, so the field never jumps as a spinner turns into a result count. The spinner only turns when motion is allowed, and `role=\"status\"` announces the text.": "Les addons en ligne s’adaptent en douceur à leur nouvelle largeur lorsque leur contenu change : le champ ne saute donc jamais quand un spinner devient un nombre de résultats. Le spinner ne tourne que si l’animation est autorisée, et `role=\"status\"` annonce le texte.",
   "Input Group component for React & shadcn/ui": "Composant Input Group pour React et shadcn/ui",

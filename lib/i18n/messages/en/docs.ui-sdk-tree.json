@@ -24,7 +24,6 @@
   "Moves to the first or last visible item.",
   "Moves to the next or previous visible item.",
   "Multiple selection",
-  "Navigation",
   "Opens a branch and everything inside it.",
   "Opens a branch, or moves to its first child.",
   "Opens every branch beside the focused one.",

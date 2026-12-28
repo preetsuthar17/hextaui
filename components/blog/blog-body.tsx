@@ -16,11 +16,34 @@ import {
   type BlogBlock,
   type InlineNode,
 } from "@/lib/blog-markdown"
-import { getDocsSlug } from "@/lib/docs"
+import { getDocsSlug, type DocsTocItem } from "@/lib/docs"
 import { t, translateItems } from "@/lib/i18n/rich"
 import { siteUrl } from "@/lib/site"
 
 type Section = { title?: string; blocks: BlogBlock[] }
+
+function sectionId(title: string) {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+}
+
+function getBlogToc(blocks: BlogBlock[]): DocsTocItem[] {
+  return blocks.flatMap((block) =>
+    block.type === "heading"
+      ? [
+          block.level === 2
+            ? { id: sectionId(block.text), title: t(block.text) }
+            : {
+                id: getDocsSlug(block.text),
+                title: t(block.text),
+                depth: 3 as const,
+              },
+        ]
+      : []
+  )
+}
 
 function localHref(href: string) {
   if (href === siteUrl) return "/"
@@ -119,13 +142,10 @@ function BlogSection({
   title: string
   children: React.ReactNode
 }) {
-  const id = title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
+  const id = sectionId(title)
 
   return (
-    <section aria-labelledby={id} className="mt-14">
+    <section aria-labelledby={id} className="mt-12">
       <h2
         id={id}
         className="scroll-mt-20 font-display text-2xl/tight font-semibold tracking-tight text-balance"
@@ -166,4 +186,4 @@ function BlogBody({ blocks }: { blocks: BlogBlock[] }) {
   })
 }
 
-export { BlogBody }
+export { BlogBody, getBlogToc }

@@ -17,7 +17,10 @@
 /docs/application/counter /docs/number-flow 301
 /blocks/input-group /docs/input-group 301
 /blocks/input-otp /docs/input-otp 301
-/sponsors /sponsor 301
+/sponsor / 301
+/sponsors / 301
+/tools /components 301
+/research /components 301
 /privacy /legal/privacy 301
 /terms /legal/terms 301
 
@@ -179,3 +182,5 @@
 
 /preview/:slug /docs/:slug 301
 /:lang/components/media /:lang/components 301
+/tools/* /components 301
+/research/* /components 301

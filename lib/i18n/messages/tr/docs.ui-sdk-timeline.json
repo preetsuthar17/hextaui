@@ -7,7 +7,6 @@
   "An icon in `TimelineMarker` turns it into a small circle. Put a spinner in the current step while an agent works, and a duration like `PT5S` in `dateTime`.": "`TimelineMarker` içindeki bir simge onu küçük bir daireye dönüştürür. Bir ajan çalışırken geçerli adıma bir yükleme göstergesi, `dateTime` içine de `PT5S` gibi bir süre koyun.",
   "An icon or image. Empty draws a dot.": "Bir simge veya görsel. Boşsa nokta çizer.",
   "Custom markers": "Özel işaretler",
-  "Details": "Ayrıntılar",
   "Enters on the current event, else the first, then moves to the links and buttons inside it.": "Geçerli olaya, yoksa ilkine girer; ardından içindeki bağlantı ve düğmelere geçer.",
   "Every part inside an item is optional. The marker sits in its own column and the connector runs from it to the next event, hidden after the last one. Anything else you put in an item, like a button or a collapsible, lines up with the title.": "Bir öğenin içindeki her parça isteğe bağlıdır. İşaret kendi sütununda durur ve bağlayıcı ondan sonraki olaya uzanır, sonuncudan sonra gizlenir. Bir öğeye koyduğunuz düğme veya açılır bölüm gibi başka her şey başlıkla hizalanır.",
   "Feed": "Akış",

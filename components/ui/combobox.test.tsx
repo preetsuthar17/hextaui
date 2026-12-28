@@ -215,7 +215,7 @@ describe("Combobox", () => {
 
     const trigger = slot("combobox-trigger")!
     expect(trigger.textContent).toContain("Pick a fruit")
-    expect(trigger.className).toContain("h-9")
+    expect(trigger.className).toContain("h-(--control-h)")
     fireEvent.click(trigger)
     await flush()
 
@@ -236,7 +236,7 @@ describe("Combobox", () => {
     )
     const trigger = slot("combobox-trigger")!
     expect(trigger.className).toContain("rounded-full")
-    expect(trigger.className).not.toContain("h-9")
+    expect(trigger.className).not.toContain("h-(--control-h)")
   })
 
   it("renders chips and removes the last one with Backspace", async () => {

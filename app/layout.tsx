@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next"
 
 import "./globals.css"
-import { fontMono, fontSans } from "./fonts"
+import { fontDisplay, fontMono, fontSans } from "./fonts"
 import { DocsSearchProvider } from "@/components/docs/docs-search"
 import { AnalyticsScript } from "@/components/site/analytics-script"
-import { FrameLines } from "@/components/site/frame-lines"
 import { SiteFooter } from "@/components/site/site-footer"
 import { CookieConsent } from "@/components/site/cookie-consent"
 import { InAppBrowserPrompt } from "@/components/site/in-app-browser-prompt"
@@ -12,7 +11,6 @@ import { InlineScript } from "@/components/site/inline-script"
 import { JsonLd } from "@/components/site/json-ld"
 import { LazyToaster } from "@/components/site/lazy-toaster"
 import { SiteChrome, SiteFrame } from "@/components/site/site-chrome"
-import { SaleBanner } from "@/components/site/sale-banner"
 import { SiteHeader } from "@/components/site/site-header"
 import { WebMcp } from "@/components/site/web-mcp"
 import { WhatsNew } from "@/components/site/whats-new"
@@ -27,7 +25,6 @@ import {
   siteTwitter,
   siteUrl,
 } from "@/lib/site"
-import { catalogViewScript } from "@/lib/catalog-view"
 import { changelog } from "@/lib/changelog"
 import { docsComponents, docsHooks, docsUtilities } from "@/lib/docs"
 import { getGithubStars } from "@/lib/github"
@@ -97,38 +94,37 @@ export default async function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      data-catalog-view="single"
       suppressHydrationWarning
       className={cn(
         "antialiased",
         "font-sans",
         fontSans.variable,
+        fontDisplay.variable,
         fontMono.variable
       )}
     >
       <body>
-        <InlineScript html={catalogViewScript} />
         <JsonLd data={siteJsonLd()} />
         <ThemeProvider>
           <DocsSearchProvider>
             <SiteFrame>
               <SiteChrome>
-                <SaleBanner />
                 <SiteHeader
                   stars={stars}
                   componentSlugs={componentSlugs}
                   hooksHref={hooksHref}
                 />
               </SiteChrome>
-              <div className="flex flex-1 flex-col">{children}</div>
-              <SiteChrome modes={["site", "app"]}>
+              <div className="site-content flex flex-1 flex-col">
+                {children}
+              </div>
+              <SiteChrome>
                 <SiteFooter />
               </SiteChrome>
             </SiteFrame>
           </DocsSearchProvider>
-          <FrameLines />
           <LazyToaster />
-          <SiteChrome modes={["site", "app"]}>
+          <SiteChrome>
             <CookieConsent />
           </SiteChrome>
           <SiteChrome>

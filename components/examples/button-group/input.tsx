@@ -19,7 +19,7 @@ export function ButtonGroupInput() {
         id="share-url"
         value={value}
         onChange={(event) => setValue(event.target.value)}
-        className="h-9 rounded-md border border-input bg-background px-3 text-sm transition-shadow outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden dark:bg-input/30 pointer-coarse:text-touch"
+        className="h-(--control-h) rounded-md bg-control px-2.5 text-sm transition-shadow outline-none focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden pointer-coarse:text-touch"
       />
       <Button
         variant="outline"

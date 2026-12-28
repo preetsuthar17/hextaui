@@ -377,7 +377,7 @@ function Command({
           }
         }}
         className={cn(
-          "flex size-full min-w-0 flex-col overflow-hidden rounded-(--command-radius) bg-popover text-popover-foreground ring-(length:--hairline) ring-foreground/10 outline-none [--command-inset:--spacing(1.5)] [--command-radius:var(--radius-xl)] focus-visible:outline-hidden in-data-[slot=command-dialog]:rounded-none in-data-[slot=command-dialog]:ring-0 forced-colors:border",
+          "flex size-full min-w-0 flex-col overflow-hidden rounded-(--command-radius) bg-panel text-popover-foreground outline-none [--command-inset:--spacing(1.5)] [--command-radius:var(--radius-xl)] focus-visible:outline-hidden in-data-[slot=command-dialog]:rounded-none in-data-[slot=command-dialog]:bg-transparent in-data-[slot=popover-content]:bg-transparent forced-colors:border",
           className
         )}
         {...props}
@@ -454,7 +454,7 @@ function CommandInput({
   return (
     <div
       data-slot="command-input-wrapper"
-      className="flex shrink-0 items-center gap-2.5 border-b ps-3.5 pe-2"
+      className="flex shrink-0 items-center gap-2.5 ps-3.5 pe-2"
     >
       {page ? (
         <button
@@ -1024,7 +1024,7 @@ function CommandFooter({
     <div
       data-slot="command-footer"
       className={cn(
-        "flex shrink-0 items-center gap-4 border-t px-3.5 py-2 text-xs text-muted-foreground select-none pointer-coarse:hidden",
+        "flex shrink-0 items-center gap-4 px-3.5 py-2 text-xs text-muted-foreground select-none pointer-coarse:hidden",
         className
       )}
       {...props}
@@ -1121,7 +1121,7 @@ function CommandDialog({
           ref={popupRef}
           data-slot="command-dialog"
           className={cn(
-            "fixed inset-x-4 top-[max(env(safe-area-inset-top),1rem)] z-50 mx-auto flex max-w-lg flex-col overflow-hidden rounded-(--command-radius) bg-popover text-popover-foreground shadow-2xl ring-(length:--hairline) ring-foreground/10 outline-none [--command-radius:var(--radius-xl)] focus-visible:outline-hidden sm:top-[12dvh] forced-colors:border",
+            "fixed inset-x-4 top-[max(env(safe-area-inset-top),1rem)] z-50 mx-auto flex max-w-lg flex-col overflow-hidden rounded-(--command-radius) bg-popover text-popover-foreground shadow-2xl ring-(length:--hairline) ring-popover-edge outline-none [--command-radius:var(--radius-xl)] focus-visible:outline-hidden sm:top-[12dvh] forced-colors:border",
             className
           )}
         >

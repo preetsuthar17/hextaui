@@ -40,37 +40,12 @@ import {
 } from "@/lib/md/routes"
 import { getPricingMarkdown, pricingUpdated } from "@/lib/pricing-info"
 import { blockSections, getProBlock, proBlocks } from "@/lib/pro/catalog"
-import { getStudies, getStudy, getStudyHref } from "@/lib/research"
-import {
-  getResearchIndexMarkdown,
-  getStudyMarkdown,
-} from "@/lib/research/markdown"
 import {
   getShadcnComparison,
   getShadcnComparisonHref,
   getShadcnComparisons,
 } from "@/lib/shadcn-compare"
 import { absoluteUrl, siteName } from "@/lib/site"
-import { getTestimonialWallMarkdown } from "@/lib/testimonial-wall/content"
-import {
-  themeEditorDescription,
-  themeEditorFaq,
-  themeEditorLead,
-  themeEditorSteps,
-  themeEditorTitle,
-} from "@/lib/theme-editor/content"
-import { encodeTheme } from "@/lib/theme-editor/encode"
-import { themePresets } from "@/lib/theme-editor/presets"
-import { themeInstallCommand } from "@/lib/theme-editor/registry"
-import { defaultTheme } from "@/lib/theme-editor/theme"
-import {
-  getLiveTools,
-  getToolHref,
-  tools,
-  toolsDescription,
-  toolsTitle,
-} from "@/lib/tools"
-import { getPageBuilderMarkdown } from "@/lib/page-builder/markdown"
 
 type MarkdownSection = "core" | "docs" | "content" | "compare" | "legal"
 
@@ -107,7 +82,6 @@ type PageModule = {
 const sitePages: Record<string, () => Promise<PageModule>> = {
   "/about": () => import("@/app/about/page"),
   "/contact": () => import("@/app/contact/page"),
-  "/sponsor": () => import("@/app/sponsor/page"),
   "/compare": () => import("@/app/compare/page"),
   "/compare/ai-elements": () => import("@/app/compare/ai-elements/page"),
   "/compare/assistant-ui": () => import("@/app/compare/assistant-ui/page"),
@@ -162,9 +136,7 @@ async function renderPageTree(
 async function renderSitePage(path: string) {
   const load = sitePages[path]
   if (!load) return null
-  const { markdown, tree } = await renderPageTree(load, {
-    expand: path === "/sponsor",
-  })
+  const { markdown, tree } = await renderPageTree(load)
   const legal = findDocsElement(tree, LegalPage)
   return {
     markdown,
@@ -294,54 +266,6 @@ function getChangelogMarkdown() {
   ].join("\n\n")
 }
 
-function getToolsMarkdown() {
-  const soon = tools.filter((tool) => tool.status === "soon")
-  return [
-    heading(1, toolsTitle),
-    `> ${toolsDescription}`,
-    heading(2, "Tools"),
-    getLiveTools()
-      .map((tool) =>
-        linkItem({
-          title: tool.title,
-          href: getToolHref(tool.slug),
-          description: tool.description,
-        })
-      )
-      .join("\n"),
-    ...(soon.length > 0
-      ? [
-          heading(2, "Coming soon"),
-          bullets(soon.map((tool) => `${tool.title}: ${tool.description}`)),
-        ]
-      : []),
-  ].join("\n\n")
-}
-
-function getThemeEditorMarkdown() {
-  return [
-    heading(1, themeEditorTitle),
-    `> ${themeEditorDescription}`,
-    themeEditorLead,
-    `The editor runs in the browser at ${absoluteUrl("/tools/theme-editor")}. Presets: ${themePresets.map((preset) => preset.name).join(", ")}.`,
-    heading(2, "How it works"),
-    ...themeEditorSteps.flatMap((step) => [heading(3, step.title), step.body]),
-    heading(2, "Install a theme"),
-    `Every theme has a share link and an install command. The command for the default HextaUI theme is \`${themeInstallCommand(encodeTheme(defaultTheme))}\`.`,
-    heading(2, "Questions"),
-    ...themeEditorFaq.flatMap((item) => [
-      heading(3, item.question),
-      item.answer,
-    ]),
-  ].join("\n\n")
-}
-
-const toolMarkdown: Record<string, () => string> = {
-  "theme-editor": getThemeEditorMarkdown,
-  "testimonial-wall": getTestimonialWallMarkdown,
-  "page-builder": getPageBuilderMarkdown,
-}
-
 const renderers: MarkdownRenderer[] = [
   {
     pattern: "/",
@@ -401,12 +325,6 @@ const renderers: MarkdownRenderer[] = [
     pattern: "/contact",
     section: "core",
     paths: () => ["/contact"],
-    render: renderSitePage,
-  },
-  {
-    pattern: "/sponsor",
-    section: "core",
-    paths: () => ["/sponsor"],
     render: renderSitePage,
   },
   {
@@ -532,62 +450,6 @@ const renderers: MarkdownRenderer[] = [
         slugOf(path, 4)
       )
       return markdown ? { markdown } : null
-    },
-  },
-  {
-    pattern: "/research",
-    section: "content",
-    paths: () => ["/research"],
-    render: async () => ({
-      markdown: getResearchIndexMarkdown(),
-      updated: getStudies()
-        .map((study) => study.updated)
-        .sort()
-        .at(-1),
-    }),
-  },
-  {
-    pattern: "/research/:topic",
-    section: "content",
-    paths: () => getStudies().map((study) => getStudyHref(study.slug)),
-    render: async (path) => {
-      const study = getStudy(slugOf(path, 2))
-      if (!study) return null
-      return {
-        markdown: getStudyMarkdown(study),
-        updated: study.updated,
-        related: [
-          { title: "All research", href: "/research" },
-          ...study.related,
-        ],
-      }
-    },
-  },
-  {
-    pattern: "/tools",
-    section: "content",
-    paths: () => ["/tools"],
-    render: async () => ({ markdown: getToolsMarkdown() }),
-  },
-  {
-    pattern: "/tools/:slug",
-    section: "content",
-    paths: () =>
-      getLiveTools()
-        .filter((tool) => toolMarkdown[tool.slug])
-        .map((tool) => getToolHref(tool.slug)),
-    render: async (path) => {
-      const slug = slugOf(path, 2)
-      const markdown = toolMarkdown[slug]
-      if (!markdown) return null
-      return {
-        markdown: markdown(),
-        related: [
-          { title: "All tools", href: "/tools" },
-          { title: "Components", href: "/components" },
-          { title: "Blocks", href: "/blocks" },
-        ],
-      }
     },
   },
   {

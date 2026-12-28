@@ -21,5 +21,5 @@
   "With text": "テキスト付き",
   "`shape=\"pill\"` rounds the ends fully, for toggles inside rounded surfaces like a chat composer.": "`shape=\"pill\"` は両端を完全に丸めます。チャットのコンポーザーのような、角丸の面の内側にある toggle 向けです。",
   "`sm`, `default` and `lg`. Icon-only toggles stay square.": "`sm`、`default`、`lg`。アイコンのみの toggle は正方形のままです。",
-  "`variant=\"outline\"` adds a border and a surface, for toggles that sit on their own.": "`variant=\"outline\"` は境界線と面を追加します。単独で置く toggle 向けです。"
+  "`variant=\"outline\"` adds a soft fill, for toggles that sit on their own.": "`variant=\"outline\"` は淡い塗りを追加します。単独で置く toggle 向けです。"
 }

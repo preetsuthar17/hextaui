@@ -25,7 +25,10 @@ export const metadata: Metadata = pageMetadata({
 export default function Page() {
   return (
     <InfoPage
-      eyebrow="Compare"
+      back={{ href: "/compare", label: "Compare" }}
+      path={path}
+      cover
+      footer={<MoreComparisons current={path} />}
       breadcrumbs={[
         { name: "Compare", path: "/compare" },
         {
@@ -36,7 +39,7 @@ export default function Page() {
       title="shadcn/ui AI chat templates"
       lead="A shadcn/ui AI chat template is chat UI built from shadcn/ui components that you copy into your own project. Some give you pieces, some give you a whole app. This page compares seven options as of December 2026, and lists what a chat has to handle before you ship it."
     >
-      <InfoSection title="The options at a glance" wide>
+      <InfoSection title="The options at a glance">
         <CompareTable
           caption="shadcn/ui AI chat templates and kits"
           columns={[
@@ -141,7 +144,7 @@ export default function Page() {
         </DocsParagraph>
       </InfoSection>
 
-      <InfoSection title="Try HextaAI, the complete chat app" wide>
+      <InfoSection title="Try HextaAI, the complete chat app">
         <div className="mt-4">
           <BlockFrame name="hexta-ai" title="HextaAI" lazy />
         </div>
@@ -293,8 +296,6 @@ export default function Page() {
           </li>
         </DocsList>
       </InfoSection>
-
-      <MoreComparisons current={path} />
     </InfoPage>
   )
 }

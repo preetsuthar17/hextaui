@@ -20,9 +20,6 @@ import { metadata as privacy } from "@/app/legal/privacy/page"
 import { metadata as refunds } from "@/app/legal/refunds/page"
 import { metadata as terms } from "@/app/legal/terms/page"
 import { metadata as pricing } from "@/app/pricing/page"
-import { metadata as sponsor } from "@/app/sponsor/page"
-import { metadata as pageBuilder } from "@/app/tools/page-builder/page"
-import { metadata as themeEditor } from "@/app/tools/theme-editor/page"
 import { blogDescription, blogPosts, blogTitle, getBlogHref } from "@/lib/blog"
 import {
   componentCategories,
@@ -33,14 +30,7 @@ import { metadataTitle } from "@/lib/metadata"
 import { homeOgImage } from "@/lib/og-home"
 import type { OgImage } from "@/lib/opengraph-image"
 import { categoryTitle, proBlocks } from "@/lib/pro/catalog"
-import { getStudies, getStudyHref } from "@/lib/research"
-import { researchDescription, researchTitle } from "@/lib/research/markdown"
 import { siteName } from "@/lib/site"
-import { toolsDescription, toolsTitle } from "@/lib/tools"
-import {
-  testimonialWallDescription,
-  testimonialWallPath,
-} from "@/lib/testimonial-wall/content"
 import {
   getShadcnComparisonHref,
   getShadcnComparisons,
@@ -84,14 +74,6 @@ function getOgPages(): OgPage[] {
     fromMetadata("/contact", contact, {
       variant: "hero",
       section: heroSection,
-    }),
-    fromMetadata("/sponsor", sponsor, {
-      variant: "hero",
-      section: heroSection,
-    }),
-    fromMetadata("/tools/page-builder", pageBuilder, {
-      variant: "hero",
-      section: "Free tool",
     }),
   ]
 
@@ -230,53 +212,6 @@ function getOgPages(): OgPage[] {
     })),
   ]
 
-  const researchPages = [
-    {
-      path: "/research",
-      image: {
-        variant: "slab" as const,
-        section: "Research",
-        title: researchTitle,
-        description: researchDescription,
-      },
-    },
-    ...getStudies().map((study) => ({
-      path: getStudyHref(study.slug),
-      image: {
-        variant: "slab" as const,
-        section: "Research",
-        title: study.title,
-        description: study.summary,
-      },
-    })),
-  ]
-
-  const toolPages = [
-    {
-      path: "/tools",
-      image: {
-        variant: "slab" as const,
-        section: "Tools",
-        title: toolsTitle,
-        description: toolsDescription,
-      },
-    },
-    fromMetadata("/tools/theme-editor", themeEditor, {
-      variant: "slab",
-      section: "Tools",
-    }),
-    {
-      path: testimonialWallPath,
-      image: {
-        variant: "hero" as const,
-        section: "Free tool",
-        title: "Testimonial wall builder.",
-        accent: "Free, and the code is yours.",
-        description: testimonialWallDescription,
-      },
-    },
-  ]
-
   return [
     ...marketing,
     ...blockPages,
@@ -285,8 +220,6 @@ function getOgPages(): OgPage[] {
     ...categoryPages,
     ...comparePages,
     ...blogPages,
-    ...researchPages,
-    ...toolPages,
   ]
 }
 

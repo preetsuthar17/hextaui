@@ -43,5 +43,6 @@
   "Two things break on phones that you will never see on a laptop:",
   "Where this leaves you",
   "`prefers-reduced-motion: reduce` is on for a meaningful share of users, and the lazy implementation is a global `* { transition: none }`. That removes the information motion was carrying. A dialog that snaps open with no fade is harder to parse than one that fades.",
-  "`track` takes the promise. The hook decides whether the request was fast enough to skip the spinner, holds the spinner long enough not to flicker, and moves the button into success or error when the promise settles. The HextaUI <0>useButtonFeedback</0> hook and <1>useDelayedLoading</1> do exactly this, and they are small enough to read in one sitting."
+  "`track` takes the promise. The hook decides whether the request was fast enough to skip the spinner, holds the spinner long enough not to flicker, and moves the button into success or error when the promise settles. The HextaUI <0>useButtonFeedback</0> hook and <1>useDelayedLoading</1> do exactly this, and they are small enough to read in one sitting.",
+  "shadcn/ui gives you a clean button, not a loading button. The hard UI states every shadcn project hand-rolls, with the timings that make them feel right."
 ]

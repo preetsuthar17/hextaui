@@ -5,7 +5,7 @@
   "Add `.md` to any docs URL for that page, like `https://hextaui.com/docs/button.md`.",
   "Add components",
   "Add every component at once with:",
-  "Components use a few tokens on top of shadcn/ui: status colors, easing curves, a hairline border width and the keyframes they animate with. The CLI adds them for you. When copying files by hand, add this to your global CSS once.",
+  "Components use a few tokens on top of shadcn/ui: status colors, control fills, easing curves, a hairline border width and the keyframes they animate with. The CLI adds them for you. When copying files by hand, add this to your global CSS once.",
   "Every page is available as Markdown, so assistants get the full source, examples and API without scraping. Use the Copy page menu at the top of any page, or point your assistant at these files.",
   "For the best results, connect the <0>HextaUI MCP server</0>. Assistants search the docs, read each API and get install commands without leaving your editor.",
   "Install HextaUI with the shadcn CLI",

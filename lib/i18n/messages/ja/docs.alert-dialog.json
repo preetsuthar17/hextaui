@@ -28,7 +28,6 @@
   "Focus starts on <l0/>, the least destructive choice. Pass `initialFocus` to change it.": "フォーカスは最も破壊的でない選択肢である <l0/> から始まります。変更するには `initialFocus` を渡します。",
   "How many dialogs are open on top of this one.": "このダイアログの上で開いているダイアログの数。",
   "Keeps the dialog open on backdrop clicks.": "背景をクリックしてもダイアログを開いたままにします。",
-  "Media": "メディア",
   "Moves between the footer buttons and wraps around. Left and right follow the reading direction.": "フッターのボタン間を移動し、端で反対側に回り込みます。左右は読む方向に従います。",
   "Moves focus between controls. Focus stays inside.": "コントロール間でフォーカスを移動します。フォーカスはダイアログ内にとどまります。",
   "Not called for closes blocked by a pending action.": "保留中のアクションによって閉じるのがブロックされた場合は呼ばれません。",

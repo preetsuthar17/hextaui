@@ -5,7 +5,6 @@ import Link from "@/components/site/link"
 
 import { BlocksCatalog } from "@/components/site/blocks-catalog"
 import { CatalogBody, CatalogHeader } from "@/components/site/catalog-header"
-import { CatalogViewToggle } from "@/components/site/catalog-view"
 import { blockSections, proBlocks } from "@/lib/pro/catalog"
 import { T, t } from "@/lib/i18n/rich"
 import { metadataTitle, pageMetadata } from "@/lib/metadata"
@@ -36,7 +35,6 @@ export default function Page() {
         })}
       />
       <CatalogHeader
-        eyebrow={t("HextaUI Pro")}
         title={t("Blocks")}
         lede={
           <p>
@@ -62,10 +60,9 @@ export default function Page() {
             </T>
           </p>
         }
-        action={proBlocks.length > 0 ? <CatalogViewToggle /> : null}
       />
       {proBlocks.length > 0 ? (
-        <CatalogBody className="flex flex-col gap-10">
+        <CatalogBody className="flex flex-col gap-12">
           <BlocksCatalog
             sections={blockSections.map((section) => ({
               category: section.category,

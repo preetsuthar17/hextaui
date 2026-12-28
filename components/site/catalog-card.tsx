@@ -3,16 +3,13 @@
 import * as React from "react"
 import Link from "@/components/site/link"
 import { useRouter } from "next/navigation"
-import { IconArrowRight } from "@tabler/icons-react"
 import { cn } from "cn"
-
-import { NewDot } from "@/components/site/new-dot"
 
 function CatalogCard({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
       className={cn(
-        "relative flex min-w-0 flex-col gap-1 rounded-lg bg-muted p-1 [--catalog-inner-radius:calc(var(--catalog-radius)-var(--catalog-inset))] [--catalog-inset:calc(var(--spacing)*1)] [--catalog-radius:var(--radius-lg)] dark:bg-muted/50",
+        "relative flex min-w-0 flex-col rounded-2xl bg-panel p-1 hover:bg-control has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-focus-ring forced-colors:border",
         className
       )}
       {...props}
@@ -27,7 +24,7 @@ function CatalogCardPreview({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-(--catalog-inner-radius) bg-background after:pointer-events-none after:absolute after:inset-0 after:rounded-(--catalog-inner-radius) after:inset-ring-(length:--hairline) after:inset-ring-border",
+        "relative overflow-hidden rounded-xl bg-background shadow-raised",
         className
       )}
       {...props}
@@ -68,16 +65,12 @@ function CatalogCardLink({
   return (
     <IntentLink
       className={cn(
-        "group/link flex items-center justify-between gap-2 rounded-(--catalog-inner-radius) px-2.5 pt-1.5 pb-2 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden",
+        "flex items-center px-3 py-2.5 text-sm font-medium outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-hidden",
         className
       )}
       {...props}
     >
       {children}
-      <IconArrowRight
-        aria-hidden
-        className="size-4 text-muted-foreground transition duration-150 ease-out-cubic group-hover/link:translate-x-0.5 group-hover/link:text-foreground motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover/link:-translate-x-0.5"
-      />
     </IntentLink>
   )
 }
@@ -85,41 +78,10 @@ function CatalogCardLink({
 function CatalogGrid({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
-      className={cn(
-        "grid gap-4 in-data-[catalog-view=list]:hidden sm:grid-cols-2 sm:in-data-[catalog-view=single]:grid-cols-1 lg:grid-cols-3 lg:in-data-[catalog-view=single]:grid-cols-1",
-        className
-      )}
+      className={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-3", className)}
       {...props}
     />
   )
 }
 
-function CatalogList({
-  items,
-}: {
-  items: { href: string; title: string; newUntil?: string }[]
-}) {
-  return (
-    <ul className="hidden grid-cols-2 gap-2 in-data-[catalog-view=list]:grid sm:grid-cols-3 lg:grid-cols-4">
-      {items.map((item) => (
-        <li key={item.href}>
-          <IntentLink
-            href={item.href}
-            className="flex items-center gap-2 rounded-lg border px-4 py-3 text-sm font-medium transition-colors duration-150 outline-none hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden motion-reduce:transition-none"
-          >
-            {item.title}
-            <NewDot until={item.newUntil} />
-          </IntentLink>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-export {
-  CatalogCard,
-  CatalogCardLink,
-  CatalogCardPreview,
-  CatalogGrid,
-  CatalogList,
-}
+export { CatalogCard, CatalogCardLink, CatalogCardPreview, CatalogGrid }

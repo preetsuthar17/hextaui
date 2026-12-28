@@ -51,6 +51,7 @@
   "State, an API and named slots in one definition.": "Durum, bir API ve adlandırılmış slot’lar tek bir tanımda.",
   "Stays mounted until the exit finishes": "Çıkış bitene kadar sayfada kalır",
   "Style Vercel's UI SDK with Tailwind CSS": "Vercel’in UI SDK’sını Tailwind CSS ile stillendirin",
+  "Style Vercel's new UI SDK with Tailwind v4 and shadcn tokens: data-slot, state attributes, CSS variables and enter and exit animations on four components.": "Vercel’in yeni UI SDK’sını Tailwind v4 ve shadcn token’larıyla stillendirin: data-slot, durum öznitelikleri, CSS değişkenleri, giriş ve çıkış animasyonları.",
   "Style the state you animate from": "Animasyonun başladığı durumu stillendirin",
   "Styling by data-slot in plain CSS": "Düz CSS’te data-slot ile stil vermek",
   "Tailwind utilities or plain CSS that target those hooks.": "Bu kancaları hedefleyen Tailwind yardımcı sınıfları ya da düz CSS.",

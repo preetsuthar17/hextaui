@@ -19,7 +19,7 @@
   "Hide the line from screen readers.": "Oculta la línea para los lectores de pantalla.",
   "Icon-only segments need their own `aria-label`.": "Los segmentos solo con icono necesitan su propio `aria-label`.",
   "Joined corners, separators and nested clusters mirror in right-to-left layouts.": "Las esquinas unidas, los separadores y los clústeres anidados se reflejan en diseños de derecha a izquierda.",
-  "Moves through the segments in order. The focused segment rises so its ring and border are never covered.": "Recorre los segmentos en orden. El segmento con foco se eleva para que su anillo y su borde nunca queden cubiertos.",
+  "Moves through the segments in order. The focused segment rises so its focus ring is never covered.": "Recorre los segmentos en orden. El segmento con foco se eleva para que su anillo de foco nunca quede cubierto.",
   "Nested groups": "Grupos anidados",
   "Render a <label> to name an input in the group.": "Renderiza un <label> para nombrar un input del grupo.",
   "Separators": "Separadores",

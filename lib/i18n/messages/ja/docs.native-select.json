@@ -21,7 +21,7 @@
   "Present when a surrounding Field is invalid.": "周囲の Field が無効(invalid)なときに付きます。",
   "Set `aria-invalid` and link the message with `aria-describedby`.": "`aria-invalid` を設定し、`aria-describedby` でメッセージを関連付けます。",
   "Shake once when a form submit finds it invalid.": "フォーム送信で無効と判定されたときに一度揺れます。",
-  "Sizes, borders, focus rings and invalid styles match Input exactly, so the two line up in a row.": "サイズ、境界線、フォーカスリング、無効時のスタイルは Input と完全に一致するため、並べたときに揃います。",
+  "Sizes, fills, focus rings and invalid styles match Input exactly, so the two line up in a row.": "サイズ、塗り、フォーカスリング、無効時のスタイルは Input と完全に一致するため、並べたときに揃います。",
   "The chevron and padding move to the other side.": "シェブロンとパディングが反対側に移ります。",
   "The chevron. Darkens on hover and focus.": "シェブロン。ホバーとフォーカスで濃くなります。",
   "The native size attribute, renamed because size is the variant.": "ネイティブの size 属性。size は variant に使われているため、名前を変えています。",

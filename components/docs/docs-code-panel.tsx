@@ -143,7 +143,7 @@ function DocsCodePanel({
         dangerouslySetInnerHTML={{ __html: currentHtml }}
       />
       {collapsible ? (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-24 items-end justify-center bg-linear-to-t from-muted via-muted/80 to-transparent pb-3 transition-opacity duration-300 group-data-expanded/code:bg-none">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-24 items-end justify-center bg-linear-to-t from-stage via-stage/80 to-transparent pb-3 transition-opacity duration-300 group-data-expanded/code:bg-none">
           {failed && source ? (
             <Button
               variant="outline"
@@ -178,7 +178,7 @@ function DocsCodePanel({
         </div>
       ) : null}
       {copyable && !title ? (
-        <span className="absolute end-2 top-2 rounded-md bg-muted">
+        <span className="absolute end-2 top-2 rounded-md bg-stage">
           <DocsCopyButton value={readCode} />
         </span>
       ) : null}
@@ -191,12 +191,9 @@ function DocsCodePanel({
 
   return (
     <figure
-      className={cn(
-        "min-w-0 overflow-hidden rounded-xl border bg-muted",
-        className
-      )}
+      className={cn("min-w-0 overflow-hidden rounded-xl bg-stage", className)}
     >
-      <figcaption className="flex h-10 items-center justify-between gap-2 border-b ps-4 pe-1 font-mono text-xs text-muted-foreground">
+      <figcaption className="flex h-10 items-center justify-between gap-2 ps-4 pe-1 font-mono text-xs text-muted-foreground">
         <span className="flex min-w-0 items-center gap-2">
           <DocsFileIcon title={title} lang={lang} />
           <span className="truncate">{title}</span>

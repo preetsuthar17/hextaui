@@ -51,6 +51,7 @@
   "State, an API and named slots in one definition.",
   "Stays mounted until the exit finishes",
   "Style Vercel's UI SDK with Tailwind CSS",
+  "Style Vercel's new UI SDK with Tailwind v4 and shadcn tokens: data-slot, state attributes, CSS variables and enter and exit animations on four components.",
   "Style the state you animate from",
   "Styling by data-slot in plain CSS",
   "Tailwind utilities or plain CSS that target those hooks.",

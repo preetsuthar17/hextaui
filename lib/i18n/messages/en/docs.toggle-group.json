@@ -34,6 +34,6 @@
   "`multiple` lets any number of items be on, like text formatting.",
   "`orientation=\"vertical\"` stacks the items and moves focus with ↑ and ↓.",
   "`size` on the group sets every item: `sm`, `default` or `lg`.",
-  "`spacing` puts a gap between items on the spacing scale. Outline items with a gap keep their own borders and fills.",
-  "`variant=\"outline\"` joins the items into one bordered control."
+  "`spacing` puts a gap between items on the spacing scale. Outline items with a gap keep their own fills.",
+  "`variant=\"outline\"` joins the items into one filled control."
 ]

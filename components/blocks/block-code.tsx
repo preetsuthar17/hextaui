@@ -78,7 +78,7 @@ function LockedCode({
   const { guard, dialog } = useInAppBrowserGate()
 
   return (
-    <Empty variant="outline">
+    <Empty variant="muted">
       <EmptyHeader>
         <EmptyMedia variant="stack">
           <IconLock />

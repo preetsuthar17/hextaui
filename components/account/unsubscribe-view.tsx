@@ -63,10 +63,10 @@ function UnsubscribeView() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2" aria-live="polite">
-        <h1 className="text-xl font-semibold tracking-tight text-balance">
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-balance">
           {title}
         </h1>
-        <p className="text-sm text-pretty text-muted-foreground">
+        <p className="text-base/7 text-pretty text-muted-foreground">
           {description}
         </p>
       </div>

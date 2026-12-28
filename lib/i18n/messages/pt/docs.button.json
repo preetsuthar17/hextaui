@@ -17,7 +17,6 @@
   "Feedback on every variant": "Feedback em todas as variants",
   "Filled variants turn green or red when done. `ghost` and `link` only change their text color.": "As variants preenchidas ficam verdes ou vermelhas ao terminar. `ghost` e `link` só mudam a cor do texto.",
   "For submit buttons, call `track()` from `useButtonFeedback` in `onSubmit` and spread `buttonProps` on the button. Remove the @ to see the error.": "Para botões de envio, chame `track()` de `useButtonFeedback` em `onSubmit` e espalhe `buttonProps` no botão. Remova o @ para ver o erro.",
-  "Forms": "Formulários",
   "Icon buttons": "Botões de ícone",
   "Icon sizes swap only the icon for each state and keep their square shape. The aria-label stays the accessible name.": "Os tamanhos de ícone trocam apenas o ícone de cada estado e mantêm o formato quadrado. O aria-label continua sendo o nome acessível.",
   "Icons and state labels follow the reading direction.": "Os ícones e os rótulos de estado seguem a direção de leitura.",

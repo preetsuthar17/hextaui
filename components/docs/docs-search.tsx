@@ -129,7 +129,7 @@ function DocsSearchTrigger({ className }: { className?: string }) {
       onFocus={prefetchSearch}
       aria-keyshortcuts="Meta+K Control+K /"
       className={cn(
-        "flex h-8 w-full items-center gap-2 rounded-md bg-muted/60 ps-2 pe-1.5 text-sm text-muted-foreground transition-colors duration-150 outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden motion-reduce:transition-none",
+        "flex h-8 w-full items-center gap-2 rounded-md bg-control ps-2 pe-1.5 text-sm text-control-muted transition-colors duration-150 outline-none hover:bg-control-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden motion-reduce:transition-none",
         className
       )}
     >

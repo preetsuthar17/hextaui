@@ -10,6 +10,7 @@ const assetDirectories = new Set([
   "_next",
   "_not-found",
   "media",
+  "covers",
   "og",
   "preview",
 ])

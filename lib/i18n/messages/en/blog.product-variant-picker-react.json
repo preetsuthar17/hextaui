@@ -10,6 +10,7 @@
   "A color change that invalidates the size clears it and says why.",
   "A shirt in three colors and five sizes is fifteen products as far as your warehouse is concerned. Stock lives on each combination, not on \"Oat\" or \"Large\". Most variant pickers ignore that. They render colors and sizes as two independent lists, and the shopper finds out that Oat doesn't come in XL when Add to bag fails.",
   "Above the swatches, show the chosen value as text (\"Color: Oat\"). On hover, preview the hovered value's name there, so people don't have to guess a color from a 32px circle.",
+  "Colors and sizes look simple until stock lives on each combination. A React variant picker for sold-out sizes, missing combinations, photos, prices and the URL.",
   "Derive option states from variants: available, sold out, unavailable.",
   "Don't preselect the size",
   "Every value on screen gets one of three states, worked out from the variants and the rest of the current selection:",

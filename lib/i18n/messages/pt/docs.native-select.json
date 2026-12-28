@@ -21,7 +21,7 @@
   "Present when a surrounding Field is invalid.": "Presente quando um Field ao redor é inválido.",
   "Set `aria-invalid` and link the message with `aria-describedby`.": "Defina `aria-invalid` e vincule a mensagem com `aria-describedby`.",
   "Shake once when a form submit finds it invalid.": "Treme uma vez quando o envio do formulário o considera inválido.",
-  "Sizes, borders, focus rings and invalid styles match Input exactly, so the two line up in a row.": "Tamanhos, bordas, anéis de foco e estilos de inválido coincidem exatamente com o Input, então os dois se alinham em uma linha.",
+  "Sizes, fills, focus rings and invalid styles match Input exactly, so the two line up in a row.": "Tamanhos, preenchimentos, anéis de foco e estilos de inválido coincidem exatamente com o Input, então os dois se alinham em uma linha.",
   "The chevron and padding move to the other side.": "O chevron e o padding vão para o outro lado.",
   "The chevron. Darkens on hover and focus.": "O chevron. Escurece em hover e foco.",
   "The native size attribute, renamed because size is the variant.": "O atributo nativo size, renomeado porque size é a variant.",

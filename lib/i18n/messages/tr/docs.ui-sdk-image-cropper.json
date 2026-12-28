@@ -2,7 +2,6 @@
   "A disabled cropper can’t be focused or changed, and its zoom and buttons are disabled.": "Devre dışı bir kırpıcı odak almaz, değişmez; yakınlaştırması ve düğmeleri de devre dışıdır.",
   "A native range input from 1, the largest crop, to `maxZoom`.": "1’den (en büyük kırpma) `maxZoom` değerine kadar giden yerel bir range input.",
   "An image cropper on Vercel's UI SDK with a resizable selection, aspect ratios, a round avatar frame, zoom, rotate and flip.": "Vercel UI SDK üzerinde yeniden boyutlandırılabilir seçim, en-boy oranları, yuvarlak avatar çerçevesi, yakınlaştırma, döndürme ve çevirme sunan bir görsel kırpıcı.",
-  "Component": "Bileşen",
   "Crop a photo from a file input with an object URL. Give the cropper a `key` so a new photo starts a fresh crop.": "Dosya input’undan gelen bir fotoğrafı object URL ile kırpın. Yeni bir fotoğrafın sıfırdan başlaması için kırpıcıya bir `key` verin.",
   "Defaults to an icon with an English label.": "Varsayılan olarak İngilizce etiketli bir simge.",
   "Defaults to an icon with the label Rotate. With children it’s a small text button.": "Varsayılan olarak Rotate etiketli bir simge. Alt öğe verilirse küçük bir metin düğmesidir.",

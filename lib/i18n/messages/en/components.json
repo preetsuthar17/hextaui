@@ -41,7 +41,6 @@
   "Markdown rendering for AI answers. Handles streaming without half-typed syntax, tables you can copy and inline citations.",
   "Nested, expandable rows for files and hierarchies, with indent guides, connector lines, cascading checkboxes, typeahead and full keyboard support.",
   "One-time code slots that take typing, paste and SMS autofill, with an opt-in animation that cascades codes in and a status for verifying.",
-  "Open source",
   "Other categories",
   "Pick a value or a range by dragging, tapping the track or using the keys, with jumps that glide and an optional value bubble.",
   "Pick one option from a set, with a dot that hands off between choices and cards whose selection ring slides to the new pick.",

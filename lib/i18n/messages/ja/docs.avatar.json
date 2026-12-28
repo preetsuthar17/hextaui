@@ -21,7 +21,6 @@
   "Inherited from the group when omitted.": "省略すると、グループから継承されます。",
   "Initials": "イニシャル",
   "Initials show while the photo loads, then the photo fades in over them. A broken photo keeps the fallback. Pass `delay` to wait before showing initials, so fast photos never flash them.": "写真の読み込み中はイニシャルが表示され、その上に写真がフェードインします。写真が壊れている場合は、フォールバックが維持されます。`delay` を渡すとイニシャルの表示を待つため、速く読み込まれた写真でイニシャルが一瞬見えることはありません。",
-  "Layout": "レイアウト",
   "Linked group": "リンク付きグループ",
   "Load the image in place instead of preloading it, for loading=\"lazy\" or next/image.": "画像をプリロードせず、その場で読み込みます。loading=\"lazy\" や next/image 向けです。",
   "Milliseconds to wait before showing it.": "表示するまでの待機時間（ミリ秒）。",

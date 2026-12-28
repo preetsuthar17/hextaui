@@ -55,13 +55,13 @@ function useScrollEdges(container: HTMLDivElement | null) {
 }
 
 const tableVariants = cva(
-  "group/table relative w-full min-w-0 [--table-bg:var(--background)] [--table-hover:color-mix(in_oklab,var(--muted)_60%,var(--table-bg))] in-data-[slot=card]:[--table-bg:var(--card)] in-data-[slot=popover-content]:[--table-bg:var(--popover)]",
+  "group/table relative w-full min-w-0 [--table-bg:var(--table-surface,var(--background))] [--table-hover:color-mix(in_oklab,var(--muted)_60%,var(--table-bg))] in-data-[slot=card]:[--table-bg:var(--card-surface,color-mix(in_oklab,var(--foreground)_4%,var(--background)))] in-data-[slot=popover-content]:[--table-bg:var(--popover)] dark:in-data-[slot=card]:[--table-bg:var(--card-surface,color-mix(in_oklab,var(--foreground)_8%,var(--background)))]",
   {
     variants: {
       variant: {
         default: "",
         surface:
-          "isolate overflow-clip rounded-xl bg-(--table-bg) ring-(length:--hairline) ring-border [--table-bg:var(--card)] [--table-head-bg:color-mix(in_oklab,var(--muted)_85%,var(--table-bg))] in-data-[slot=card]:[--table-bg:var(--card)] forced-colors:border",
+          "isolate overflow-clip rounded-xl bg-(--table-bg) [--table-bg:var(--table-surface,var(--background))] [--table-head-bg:color-mix(in_oklab,var(--muted)_85%,var(--table-bg))] in-data-[slot=card]:[--table-bg:var(--card-surface,color-mix(in_oklab,var(--foreground)_4%,var(--background)))] dark:in-data-[slot=card]:[--table-bg:var(--card-surface,color-mix(in_oklab,var(--foreground)_8%,var(--background)))] forced-colors:border",
       },
       size: {
         sm: "[--table-cell-px:--spacing(2.5)] [--table-cell-py:--spacing(1.5)] [--table-head-h:--spacing(8)]",
@@ -234,9 +234,9 @@ function TableHead({
       data-pinned-edge={pinnedEdge ? "" : undefined}
       className={cn(
         cellClasses(pinned, pinnedEdge),
-        "h-(--table-head-h) bg-(--table-head-bg,var(--table-bg)) px-(--table-cell-px) text-start font-medium text-muted-foreground group-data-wrap/table:align-middle in-data-scrolled-top:shadow-[inset_0_calc(var(--hairline)*-1)_0_var(--border)] in-data-sticky-header:sticky in-data-sticky-header:top-0 in-data-sticky-header:z-2 in-[thead]:in-data-sticky-header:z-5! in-[tbody]:h-auto in-[tbody]:bg-transparent in-[tbody]:py-(--table-cell-py) in-[tbody]:text-foreground in-[tbody]:shadow-none in-[tbody]:group-data-wrap/table:align-top",
+        "h-(--table-head-h) bg-(--table-head-bg) px-(--table-cell-px) text-start font-medium text-muted-foreground group-data-wrap/table:align-middle in-data-scrolled-top:shadow-[inset_0_calc(var(--hairline)*-1)_0_var(--border)] in-data-sticky-header:sticky in-data-sticky-header:top-0 in-data-sticky-header:z-2 in-data-sticky-header:bg-(--table-head-bg,var(--table-bg)) in-[tbody]:h-auto in-[tbody]:bg-transparent in-[tbody]:py-(--table-cell-py) in-[tbody]:text-foreground in-[tbody]:shadow-none in-[tbody]:group-data-wrap/table:align-top in-[thead]:in-data-sticky-header:z-5!",
         pinned &&
-          "data-pinned:bg-(--table-head-bg,var(--table-bg)) in-data-sticky-header:data-pinned:z-3 in-[thead]:in-data-sticky-header:data-pinned:z-6! in-[tbody]:data-pinned:bg-(--table-bg) in-[tbody]:group-hover/table-row:data-pinned:bg-(--table-hover) in-[tbody]:group-data-[state=selected]/table-row:data-pinned:bg-muted",
+          "data-pinned:bg-(--table-head-bg,var(--table-bg)) in-data-sticky-header:data-pinned:z-3 in-[tbody]:data-pinned:bg-(--table-bg) in-[tbody]:group-hover/table-row:data-pinned:bg-(--table-hover) in-[tbody]:group-data-[state=selected]/table-row:data-pinned:bg-muted in-[thead]:in-data-sticky-header:data-pinned:z-6!",
         "[&:has([role=checkbox])]:pe-0",
         className
       )}

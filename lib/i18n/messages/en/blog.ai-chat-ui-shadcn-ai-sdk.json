@@ -12,6 +12,7 @@
   "<0>Should streaming text update a live region on every token?</0> No. Announce at completion or at sentence boundaries, or screen readers become unusable.",
   "<0>Stop</0> should leave the partial reply on screen, with a visible \"Stopped\" marker so the user knows it is incomplete. Do not delete it.",
   "<0>What happens to a stopped reply?</0> Keep the partial text and mark it as stopped. Never delete what the user has already read.",
+  "A streaming AI chat is easy to demo and hard to ship. The states a shadcn/ui and AI SDK chat has to handle, from stop and retry to tool approvals and CJK input.",
   "Accessibility you cannot skip",
   "Build an AI chat UI with shadcn/ui and the AI SDK",
   "Citations belong next to the claims they support, inline, not in a list at the bottom nobody reads.",

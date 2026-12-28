@@ -9,6 +9,7 @@
   "<0>Should I use first name and last name fields?</0> Use one full name field unless a carrier or payment provider requires the split.": "<0>Sollte ich Felder für Vor- und Nachname verwenden?</0> Nutz ein einziges Feld für den vollständigen Namen, es sei denn, ein Versanddienstleister oder Zahlungsanbieter verlangt die Aufteilung.",
   "<0>Should the country field come first?</0> Yes. It decides which fields exist and what order they go in, so it has to be chosen before the rest makes sense.": "<0>Sollte das Länderfeld zuerst kommen?</0> Ja. Es entscheidet, welche Felder es gibt und in welcher Reihenfolge, also muss es gewählt sein, bevor der Rest Sinn ergibt.",
   "<0>What input type should a postal code use?</0> A text input, with `inputMode=\"numeric\"` only for countries whose codes are all digits.": "<0>Welchen Input-Typ sollte eine Postleitzahl haben?</0> Ein Text-Input, mit `inputMode=\"numeric\"` nur für Länder, deren Codes ausschließlich aus Ziffern bestehen.",
+  "A US address form with a country dropdown is not international. Per-country fields, postal codes, autofill tokens, address search and errors in React.": "Ein US-Adressformular mit Länder-Dropdown ist nicht international. Felder pro Land, Postleitzahlen, Autofill-Tokens, Adresssuche und Fehler in React.",
   "A `name` and a `shipping` or `billing` autocomplete token on every input.": "Ein `name` und ein `shipping`- oder `billing`-Autocomplete-Token an jedem Input.",
   "A few rules for wiring it up:": "Ein paar Regeln für die Anbindung:",
   "Address search": "Adresssuche",

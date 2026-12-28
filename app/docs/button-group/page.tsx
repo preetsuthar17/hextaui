@@ -202,7 +202,7 @@ export default function Page() {
             {
               keys: ["Tab"],
               description:
-                "Moves through the segments in order. The focused segment rises so its ring and border are never covered.",
+                "Moves through the segments in order. The focused segment rises so its focus ring is never covered.",
             },
             {
               keys: ["Enter", "Space"],

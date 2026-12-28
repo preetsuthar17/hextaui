@@ -7,7 +7,6 @@
   "An icon in `TimelineMarker` turns it into a small circle. Put a spinner in the current step while an agent works, and a duration like `PT5S` in `dateTime`.": "`TimelineMarker` にアイコンを入れると小さな円になります。エージェントの作業中は現在の手順にスピナーを置き、`dateTime` には `PT5S` のような期間を入れます。",
   "An icon or image. Empty draws a dot.": "アイコンまたは画像です。空なら点を描きます。",
   "Custom markers": "カスタムの印",
-  "Details": "詳細",
   "Enters on the current event, else the first, then moves to the links and buttons inside it.": "現在のイベント、なければ最初のイベントに入り、次にその中のリンクやボタンへ移動します。",
   "Every part inside an item is optional. The marker sits in its own column and the connector runs from it to the next event, hidden after the last one. Anything else you put in an item, like a button or a collapsible, lines up with the title.": "項目内の部品はすべて任意です。印は専用の列に置かれ、コネクターはそこから次のイベントまで伸び、最後のイベントの後では隠れます。ボタンや折りたたみなど、項目に入れたほかの要素はタイトルにそろいます。",
   "Feed": "フィード",

@@ -6,7 +6,6 @@
   "Called on every status change.": "Her durum değişikliğinde çağrılır.",
   "Called with the rejection reason.": "Ret nedeniyle çağrılır.",
   "Calls to `track()` while a request is in flight are ignored, so a double click or a held Enter key never sends the request twice.": "Bir istek sürerken yapılan `track()` çağrıları yok sayılır; böylece çift tıklama veya basılı tutulan Enter tuşu isteği asla iki kez göndermez.",
-  "Forms": "Formlar",
   "Give each button its own hook. Two buttons sharing one `buttonProps` both show the same status.": "Her düğmeye kendi hook'unu verin. Tek bir `buttonProps`'u paylaşan iki düğme aynı durumu gösterir.",
   "Held for 2 seconds by default, then returns to idle.": "Varsayılan olarak 2 saniye tutulur, sonra idle'a döner.",
   "Held for 4 seconds by default. While the pointer is over the button, or it has keyboard focus, the reset waits until they leave, plus 600ms.": "Varsayılan olarak 4 saniye tutulur. İşaretçi düğmenin üzerindeyken veya düğme klavye odağındayken sıfırlama, onlar ayrılana kadar artı 600ms bekler.",

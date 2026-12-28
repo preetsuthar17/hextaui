@@ -75,7 +75,7 @@ function FavoriteToggle({
       aria-label={c("Favorite")}
       aria-pressed={pressed}
       onClick={() => onPressedChange(!pressed)}
-      className="absolute end-2.5 top-2.5 z-10 inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-background/90 text-muted-foreground inset-ring-(length:--hairline) inset-ring-border backdrop-blur-sm transition-colors duration-200 ease-out-quint outline-none select-none hover:bg-background hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring focus-visible:outline-hidden aria-pressed:text-foreground motion-reduce:transition-none dark:bg-background/80 dark:hover:bg-background forced-colors:border pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5 [&_svg]:size-4 [&_svg]:shrink-0"
+      className="absolute end-2.5 top-2.5 z-10 inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-muted text-muted-foreground inset-ring-(length:--hairline) inset-ring-control-edge transition-colors duration-200 ease-out-quint outline-none select-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring focus-visible:outline-hidden aria-pressed:text-foreground motion-reduce:transition-none forced-colors:border pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5 [&_svg]:size-4 [&_svg]:shrink-0"
     >
       {pressed ? (
         <IconHeartFilled className="motion-safe:animate-in motion-safe:duration-200 motion-safe:ease-out-quint motion-safe:zoom-in-75" />
@@ -113,10 +113,7 @@ function BlockCard({
           onPressedChange={onFavoriteChange}
         />
       ) : null}
-      <CatalogCardPreview
-        inert
-        className="aspect-4/3 in-data-[catalog-view=single]:aspect-16/10"
-      >
+      <CatalogCardPreview inert className="aspect-4/3">
         {granted ? (
           <iframe
             src={`/preview/blocks/${name}${tile ? "?tile" : ""}`}
@@ -128,14 +125,11 @@ function BlockCard({
               done()
             }}
             data-loaded={loaded ? "" : undefined}
-            className="pointer-events-none absolute top-0 left-0 size-[300%] origin-top-left scale-[calc(1/3)] opacity-0 transition-opacity duration-300 ease-out-cubic in-data-[catalog-view=single]:size-full in-data-[catalog-view=single]:scale-100 data-loaded:opacity-100 motion-reduce:transition-none"
+            className="pointer-events-none absolute top-0 left-0 size-[300%] origin-top-left scale-[calc(1/3)] opacity-0 transition-opacity duration-300 ease-out-cubic data-loaded:opacity-100 motion-reduce:transition-none"
           />
         ) : null}
       </CatalogCardPreview>
-      <CatalogCardLink
-        href={`/blocks/${name}`}
-        className="after:absolute after:inset-0 after:rounded-(--catalog-radius)"
-      >
+      <CatalogCardLink href={`/blocks/${name}`}>
         <span className="flex min-w-0 items-center gap-2">
           {title}
           <NewDot until={newUntil} />

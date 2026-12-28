@@ -10,7 +10,6 @@
   "Always takes its own row above the buttons. Hover shows the time under the pointer, and the lighter track shows what has loaded.": "Her zaman düğmelerin üstünde kendi satırını alır. Hover işaretçinin altındaki zamanı gösterir, daha açık iz ise nelerin yüklendiğini gösterir.",
   "Bar": "Çubuk",
   "Captions": "Altyazılar",
-  "Component": "Bileşen",
   "Custom controls": "Özel denetimler",
   "Enters or leaves full screen.": "Tam ekrana girer veya çıkar.",
   "Error": "Hata",

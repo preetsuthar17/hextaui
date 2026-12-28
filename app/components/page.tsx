@@ -1,19 +1,21 @@
 import type { Metadata } from "next"
+import { IconChevronRight } from "@tabler/icons-react"
 
 import Link from "@/components/site/link"
-import { CatalogGrid, CatalogList } from "@/components/site/catalog-card"
 import { CatalogBody, CatalogHeader } from "@/components/site/catalog-header"
-import { CatalogViewToggle } from "@/components/site/catalog-view"
-import { ComponentCard } from "@/components/site/component-card"
+import { ComponentCatalog } from "@/components/site/component-catalog"
 import { JsonLd } from "@/components/site/json-ld"
 import {
-  componentCategories,
+  getComponentCategory,
   getComponentCategoryHref,
 } from "@/lib/component-categories"
-import { docsComponents as components } from "@/lib/docs"
+import {
+  docsCategories,
+  docsCategoryNames,
+  docsComponents as components,
+} from "@/lib/docs"
 import { T, t } from "@/lib/i18n/rich"
 import { clampDescription, pageMetadata } from "@/lib/metadata"
-import { entryNewUntil } from "@/lib/new-entries"
 import { pageJsonLd } from "@/lib/structured-data"
 
 const title = "React UI components for shadcn/ui"
@@ -28,7 +30,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const categoryLinkClassName =
-  "inline-flex h-8 items-center rounded-full px-3 text-sm font-medium whitespace-nowrap text-muted-foreground inset-ring-(length:--hairline) inset-ring-border transition-colors duration-150 ease-out-cubic outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden motion-reduce:transition-none forced-colors:border"
+  "inline-flex h-8 items-center rounded-full px-3 text-sm font-medium whitespace-nowrap bg-control text-control-muted inset-ring-(length:--hairline) inset-ring-control-edge transition-colors duration-150 ease-out-cubic outline-none hover:bg-control-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:ring-inset focus-visible:outline-hidden motion-reduce:transition-none forced-colors:border"
 
 export default function Page() {
   return (
@@ -47,7 +49,6 @@ export default function Page() {
         })}
       />
       <CatalogHeader
-        eyebrow={t("Open source")}
         title={t("Components")}
         lede={
           <p>
@@ -56,44 +57,51 @@ export default function Page() {
             </T>
           </p>
         }
-        action={<CatalogViewToggle />}
       >
-        <nav aria-labelledby="component-categories" className="mt-8">
-          <h2 id="component-categories" className="sr-only">
-            {t("Browse by category")}
-          </h2>
-          <ul className="flex flex-wrap gap-2">
-            {componentCategories.map((category) => (
-              <li key={category.slug}>
-                <Link
-                  href={getComponentCategoryHref(category.slug)}
-                  className={categoryLinkClassName}
-                >
-                  {t(category.name)}
-                </Link>
+        <nav
+          aria-label={t("Browse by category")}
+          className="mt-8 no-scrollbar scroll-fade-x overflow-x-auto"
+        >
+          <ul className="flex gap-1.5">
+            {docsCategories.map((category) => (
+              <li key={category}>
+                <a href={`#${category}`} className={categoryLinkClassName}>
+                  {t(docsCategoryNames[category])}
+                </a>
               </li>
             ))}
           </ul>
         </nav>
       </CatalogHeader>
-      <CatalogBody className="flex flex-col gap-10">
-        <CatalogGrid className="in-data-[catalog-view=single]:mx-auto in-data-[catalog-view=single]:w-full in-data-[catalog-view=single]:max-w-3xl">
-          {components.map((component) => (
-            <ComponentCard
-              key={component.slug}
-              slug={component.slug}
-              name={component.name}
-              newUntil={entryNewUntil(component.slug)}
+      <CatalogBody className="flex flex-col gap-16">
+        {docsCategories.map((category) => (
+          <section key={category} aria-labelledby={category}>
+            <h2
+              id={category}
+              className="mb-5 scroll-mt-20 font-display text-xl font-semibold tracking-tight"
+            >
+              {getComponentCategory(category) ? (
+                <Link
+                  href={getComponentCategoryHref(category)}
+                  className="group/category inline-flex items-center gap-1 rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden"
+                >
+                  {t(docsCategoryNames[category])}
+                  <IconChevronRight
+                    aria-hidden="true"
+                    className="size-5 text-muted-foreground group-hover/category:text-foreground rtl:-scale-x-100"
+                  />
+                </Link>
+              ) : (
+                t(docsCategoryNames[category])
+              )}
+            </h2>
+            <ComponentCatalog
+              components={components.filter(
+                (component) => component.category === category
+              )}
             />
-          ))}
-        </CatalogGrid>
-        <CatalogList
-          items={components.map((component) => ({
-            href: `/docs/${component.slug}`,
-            title: component.name,
-            newUntil: entryNewUntil(component.slug),
-          }))}
-        />
+          </section>
+        ))}
       </CatalogBody>
     </main>
   )

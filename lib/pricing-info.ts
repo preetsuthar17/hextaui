@@ -1,6 +1,6 @@
 import { docsComponents, docsHooks, docsUtilities } from "@/lib/docs"
 import { frontmatter } from "@/lib/frontmatter"
-import { blockSections, proBlocks } from "@/lib/pro/catalog"
+import { proBlocks } from "@/lib/pro/catalog"
 import {
   formatIndiaPrice,
   formatPrice,
@@ -15,7 +15,7 @@ import {
 } from "@/lib/pro/pricing"
 import { absoluteUrl, siteContactEmail, siteName } from "@/lib/site"
 
-const pricingUpdated = "2026-12-30"
+const pricingUpdated = "2026-12-28"
 const pricingCurrency = "USD"
 const indiaPrice = `In India, Solo is ${formatIndiaPrice("solo")} and Team is ${formatIndiaPrice("team")}, including GST, when you pay by UPI, until ${indiaOffer.lastDay}.`
 
@@ -44,7 +44,7 @@ const proSummary = `Ship your AI app’s chat UI in days, not weeks: chat that s
 
 const proIncludes = [
   "Every Pro block, plus every future category, installed with the shadcn CLI from a private registry",
-  "A working Vercel AI SDK example, keyboard support and screen-reader labels in every block",
+  "Vercel AI SDK examples for chat and agent blocks, with keyboard support and screen-reader labels in every block",
   "Unlimited personal and commercial projects, including client work and products you sell",
   "API tokens for the CLI and scripts",
   `${refundDays}-day refund, no questions asked`,
@@ -101,55 +101,24 @@ const pricingQuestions = [
       "Yes, in an open-source end product, as long as it isn't a UI library, kit or template collection.",
   },
   {
-    question: "What happens after a refund?",
+    question: "How do I install the blocks?",
     answer:
-      "Pro access, team seats, API tokens for Pro blocks and the Pro License end.",
-  },
-]
-
-const pricingSteps = [
-  {
-    title: "Pay once",
-    body: "Checkout runs on Dodo Payments. You don't need an account to pay.",
+      "Create a token on your account page, add the @hextaui-pro registry to components.json, then install any block with the shadcn CLI, for example npx shadcn add @hextaui-pro/chat-thread. You can also copy the code from any block page.",
   },
   {
-    title: "Unlock Pro on your account",
-    body: "Sign in with GitHub or Google using the email you paid with and Pro unlocks on its own. With any other account, the page you return to and your purchase email have a link that moves it there.",
+    question: "How do refunds work?",
+    answer: `You get a full refund within ${refundDays} days of buying, no questions asked. Email ${siteContactEmail} from, or mentioning, the email you paid with, and the money goes back to your original payment method, usually within 5 to 10 business days. Pro access, team seats, API tokens for Pro blocks and the Pro License then end.`,
   },
-  {
-    title: "Install with the shadcn CLI",
-    body: "Create a token on your account page, add the @hextaui-pro registry to components.json, then install any block, for example npx shadcn add @hextaui-pro/chat-thread. You can also copy the code from any block page.",
-  },
-  {
-    title: "Add your team",
-    body: `On Team, add teammates by email on your account page, up to ${proPlans.team.seats} developers including you, and keep one shared token in CI.`,
-  },
-]
-
-const refundTerms = [
-  `Full refund within ${refundDays} days of buying, no questions asked.`,
-  `Email ${siteContactEmail} from, or mentioning, the email you paid with. The refund goes back to your original payment method, usually within 5 to 10 business days.`,
-  "After a refund, Pro access, team seats, API tokens for Pro blocks and the Pro License end.",
 ]
 
 const featuredBlockNames = ["chat-thread", "tool-calls", "checkout", "settings"]
 
-function getPricingBlockSections() {
-  return blockSections.map((section) => ({
-    category: section.category,
-    title: section.title,
-    blocks: section.blocks.map((block) => ({
-      name: block.name,
-      title: block.title,
-      free: Boolean(block.free),
-    })),
-  }))
-}
-
 function getFeaturedBlocks() {
   return featuredBlockNames.flatMap((name) => {
     const block = proBlocks.find((item) => item.name === name)
-    return block ? [{ name: block.name, title: block.title }] : []
+    return block
+      ? [{ name: block.name, title: block.title, free: Boolean(block.free) }]
+      : []
   })
 }
 
@@ -213,13 +182,7 @@ function getPricingMarkdown() {
       `### ${item.question}`,
       item.answer,
     ]),
-    "## After you pay",
-    pricingSteps
-      .map((step, index) => `${index + 1}. **${step.title}.** ${step.body}`)
-      .join("\n"),
     `Your account page is ${absoluteUrl("/account")}. Checkout needs a person in a browser; agents cannot buy on a user's behalf through the API.`,
-    "## Refunds",
-    bullets(refundTerms),
     "## Terms",
     bullets([
       `[Pro License](${absoluteUrl("/legal/license")})`,
@@ -265,17 +228,14 @@ export {
   freePlan,
   getFeaturedBlocks,
   getPricingBlocks,
-  getPricingBlockSections,
   getProProductJsonLd,
   getPricingMarkdown,
   indiaPrice,
   priceLabel,
   pricingCurrency,
   pricingQuestions,
-  pricingSteps,
   pricingUpdated,
   proIncludes,
   proPlanInfo,
   proSummary,
-  refundTerms,
 }

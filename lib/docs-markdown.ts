@@ -34,6 +34,7 @@ import {
   LegalSection,
 } from "@/components/legal/legal-page"
 import {
+  CompareCards,
   CompareLinkGrid,
   CompareLinks,
   CompareTable,
@@ -210,6 +211,7 @@ const markdownElementTypes = new Set<unknown>([
   LegalLink,
   ContactEmail,
   CompareTable,
+  CompareCards,
   CompareLinks,
   CompareLinkGrid,
   MoreComparisons,
@@ -323,6 +325,7 @@ async function element(
       heading(1, String(props.title)),
       `> ${String(props.lead)}`,
       ...(await blocks(children, options)),
+      ...(await blocks(props.footer as React.ReactNode, options)),
     ]
   }
 
@@ -371,7 +374,11 @@ async function element(
     return [table([String(props.rowHeader ?? ""), ...columns], rows)]
   }
 
-  if (node.type === CompareLinks || node.type === CompareLinkGrid) {
+  if (
+    node.type === CompareCards ||
+    node.type === CompareLinks ||
+    node.type === CompareLinkGrid
+  ) {
     return [linkList(props.items as CompareLinkItem[])]
   }
 

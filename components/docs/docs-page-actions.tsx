@@ -1,14 +1,9 @@
 "use client"
 
 import * as React from "react"
-import {
-  IconBrandOpenai,
-  IconChevronDown,
-  IconCopy,
-} from "@tabler/icons-react"
+import { IconBrandOpenai, IconChevronDown } from "@tabler/icons-react"
 
-import { Button } from "@/components/ui/button"
-import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
+import { Button, type ButtonStatus } from "@/components/ui/button"
 import { track } from "@/lib/track"
 import { useChrome } from "@/lib/i18n/chrome"
 
@@ -130,32 +125,26 @@ function DocsPageActions({
   const [mounted, setMounted] = React.useState(false)
   const triggerRef = React.useRef<HTMLButtonElement>(null)
   const openOnPointerDown = React.useRef(false)
+  const [status, setStatus] = React.useState<ButtonStatus>("idle")
+
+  const copy = () => {
+    track("Copy page")
+    copyMarkdown(markdownHref).then(
+      () => setStatus("success"),
+      () => setStatus("error")
+    )
+  }
 
   return (
-    <ButtonGroup aria-label={c("Page actions")} className={className}>
-      <Button
-        variant="secondary"
-        size="sm"
-        feedback
-        successLabel={c("Copied")}
-        errorLabel={c("Couldn’t copy")}
-        onPointerEnter={() => {
-          void loadMarkdown(markdownHref).catch(() => {})
-        }}
-        onClick={() => {
-          track("Copy page")
-          return copyMarkdown(markdownHref)
-        }}
-      >
-        <IconCopy />
-        {c("Copy page")}
-      </Button>
-      <ButtonGroupSeparator />
+    <div className={className}>
       <Button
         ref={triggerRef}
         variant="secondary"
-        size="icon-sm"
-        aria-label={c("More page actions")}
+        size="sm"
+        status={status}
+        onStatusChange={setStatus}
+        successLabel={c("Copied")}
+        errorLabel={c("Couldn’t copy")}
         aria-haspopup="menu"
         aria-expanded={open}
         onPointerEnter={prefetchMenu}
@@ -168,23 +157,33 @@ function DocsPageActions({
           openOnPointerDown.current = false
           setMounted(true)
           setOpen(!wasOpen && !open)
+          void loadMarkdown(markdownHref).catch(() => {})
         }}
       >
-        <IconChevronDown />
+        {c("Copy page")}
+        <IconChevronDown data-icon="inline-end" />
       </Button>
       {mounted ? (
         <React.Suspense fallback={null}>
           <DocsPageActionsMenu
             open={open}
             onOpenChange={setOpen}
+            onCopy={copy}
             anchor={triggerRef}
             markdownHref={markdownHref}
             registryHref={registryHref}
           />
         </React.Suspense>
       ) : null}
-    </ButtonGroup>
+    </div>
   )
 }
 
-export { assistants, DocsPageActions, IconV0, copyMarkdown, loadMarkdown }
+export {
+  assistants,
+  DocsPageActions,
+  IconClaude,
+  IconV0,
+  copyMarkdown,
+  loadMarkdown,
+}

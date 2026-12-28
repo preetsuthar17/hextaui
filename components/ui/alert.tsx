@@ -12,7 +12,7 @@ import { easeOut, easeSpring } from "@/lib/motion"
 import { Button } from "@/components/ui/button"
 
 const alertVariants = cva(
-  "grid w-full grid-cols-[auto_minmax(0,1fr)_fit-content(50%)_auto] items-center rounded-lg px-4 py-3 text-sm text-card-foreground inset-ring-(length:--hairline) inset-ring-border has-[>[data-slot=alert-description]]:items-start forced-colors:border [&>svg]:col-start-1 [&>svg]:row-start-1 [&>svg]:me-3 [&>svg]:shrink-0 has-[>[data-slot=alert-description]]:[&>svg]:mt-0.5 [&>svg:not([class*='size-'])]:size-4",
+  "grid w-full grid-cols-[auto_minmax(0,1fr)_fit-content(50%)_auto] items-center rounded-lg px-4 py-3 text-sm text-card-foreground inset-ring-(length:--hairline) inset-ring-control-edge has-[>[data-slot=alert-description]]:items-start forced-colors:border [&>svg]:col-start-1 [&>svg]:row-start-1 [&>svg]:me-3 [&>svg]:shrink-0 has-[>[data-slot=alert-description]]:[&>svg]:mt-0.5 [&>svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -23,12 +23,12 @@ const alertVariants = cva(
         warning: "[&>svg]:text-warning",
       },
       appearance: {
-        outline: "bg-card",
-        soft: "inset-ring-transparent [&>[data-slot=alert-close]]:hover:bg-foreground/5 [&>[data-slot=alert-description]]:text-foreground/75",
+        outline: "bg-panel",
+        soft: "[&>[data-slot=alert-close]]:hover:bg-foreground/5 [&>[data-slot=alert-description]]:text-foreground/75",
       },
     },
     compoundVariants: [
-      { appearance: "soft", variant: "default", className: "bg-muted" },
+      { appearance: "soft", variant: "default", className: "bg-panel" },
       {
         appearance: "soft",
         variant: "destructive",

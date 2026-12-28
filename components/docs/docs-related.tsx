@@ -9,7 +9,7 @@ import type { RelatedLink } from "@/lib/docs-related"
 import { t } from "@/lib/i18n/rich"
 
 const linkClassName =
-  "transition-colors duration-150 ease-out-cubic outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden motion-reduce:transition-none"
+  "transition-colors duration-150 ease-out-cubic outline-none hover:bg-control focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden motion-reduce:transition-none"
 
 type RelatedEvent = { name: string; from: string }
 
@@ -55,7 +55,7 @@ function DocsRelatedCards({
             link={link}
             event={event}
             className={cn(
-              "flex min-w-0 flex-1 flex-col gap-1 rounded-lg border px-4 py-3",
+              "flex min-w-0 flex-1 flex-col gap-1 rounded-lg bg-panel px-4 py-3",
               linkClassName
             )}
           >
@@ -78,7 +78,7 @@ function DocsRelatedNames({ links }: { links: RelatedLink[] }) {
           <Link
             href={link.href}
             className={cn(
-              "inline-flex rounded-md border px-2.5 py-1 text-sm",
+              "inline-flex rounded-md bg-panel px-2.5 py-1 text-sm",
               linkClassName
             )}
           >

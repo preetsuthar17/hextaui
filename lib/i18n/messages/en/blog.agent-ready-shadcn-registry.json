@@ -13,6 +13,7 @@
   "<0>Should the MCP server require an API key?</0> Not for public docs. Every key you require is an agent that gives up. Keep auth for private items and use bearer tokens through `components.json` headers.",
   "<0>What goes in llms.txt?</0> A description, when to use and when not to, the install command, the namespace snippet, and one line per docs page linking to its `.md`.",
   "<0>`registryDependencies` with full URLs.</0> When your Dialog depends on your Button, point to `https://your-site.com/r/button.json`, not `button`, or the CLI pulls the shadcn/ui Button instead.",
+  "A shadcn registry is half the job in 2026. Namespaces, Markdown docs at .md URLs, llms.txt, an MCP server and private registries, so AI agents install it right.",
   "A shadcn/ui registry Claude Code and Cursor can use",
   "Agents fetch HTML badly. They fetch Markdown well. Make every docs URL answer at `.md` with the same content: description, install command, full source, usage, examples, keyboard support and the API table.",
   "An agent that gets a 404 with a hint recovers. An agent that gets an HTML error page writes the component from memory.",

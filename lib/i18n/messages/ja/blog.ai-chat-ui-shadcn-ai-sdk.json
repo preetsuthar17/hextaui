@@ -12,6 +12,7 @@
   "<0>Should streaming text update a live region on every token?</0> No. Announce at completion or at sentence boundaries, or screen readers become unusable.": "<0>ストリーミング中のテキストはトークンごとにライブリージョンを更新すべきですか?</0> いいえ。完了時か文の区切りで読み上げてください。さもないとスクリーンリーダーが使いものにならなくなります。",
   "<0>Stop</0> should leave the partial reply on screen, with a visible \"Stopped\" marker so the user knows it is incomplete. Do not delete it.": "<0>停止</0>したら途中までの返信を画面に残し、未完了だとわかるように「Stopped」のマーカーを見えるように付けます。削除してはいけません。",
   "<0>What happens to a stopped reply?</0> Keep the partial text and mark it as stopped. Never delete what the user has already read.": "<0>停止した返信はどうなりますか?</0> 途中までのテキストを残し、停止済みと印を付けます。ユーザーがすでに読んだものを削除してはいけません。",
+  "A streaming AI chat is easy to demo and hard to ship. The states a shadcn/ui and AI SDK chat has to handle, from stop and retry to tool approvals and CJK input.": "ストリーミングする AI チャットは、デモは簡単でも出荷は難しい。停止と再試行からツールの承認、CJK 入力まで、shadcn/ui と AI SDK のチャットが扱うべき状態。",
   "Accessibility you cannot skip": "省略できないアクセシビリティ",
   "Build an AI chat UI with shadcn/ui and the AI SDK": "shadcn/ui と AI SDK で AI チャット UI を作る",
   "Citations belong next to the claims they support, inline, not in a list at the bottom nobody reads.": "引用は、誰も読まない末尾のリストではなく、裏付ける主張のすぐ隣にインラインで置きます。",

@@ -23,6 +23,7 @@ import { CardNested } from "@/components/examples/card/nested"
 import { CardRtl } from "@/components/examples/card/rtl"
 import { CardSemantics } from "@/components/examples/card/semantics"
 import { CardSizes } from "@/components/examples/card/sizes"
+import { CardTray } from "@/components/examples/card/tray"
 import { CardVariants } from "@/components/examples/card/variants"
 import { getDocsComponentMetadata } from "@/lib/docs-metadata"
 
@@ -97,14 +98,29 @@ export default function Page() {
           title="Variants"
           description={
             <>
-              <DocsCode>default</DocsCode> sits on a hairline ring with a soft
-              shadow, <DocsCode>outline</DocsCode> drops the fill and shadow,
-              and <DocsCode>muted</DocsCode> uses a filled surface for quieter
-              sections.
+              <DocsCode>default</DocsCode> raises the content inside a soft
+              tray, <DocsCode>plain</DocsCode> keeps everything on one
+              see-through fill, and <DocsCode>muted</DocsCode> uses a solid
+              fill. <DocsCode>outline</DocsCode> looks like{" "}
+              <DocsCode>plain</DocsCode> and stays for older code.
             </>
           }
         >
           <CardVariants />
+        </DocsExample>
+        <DocsExample
+          file="card/tray"
+          title="Tray"
+          description={
+            <>
+              Content sits on its own raised surface and the header and actions
+              stay around it. A card with a single part stays flat. Set{" "}
+              <DocsCode>variant=&quot;plain&quot;</DocsCode> to turn the tray
+              off, and keep trays one level deep.
+            </>
+          }
+        >
+          <CardTray />
         </DocsExample>
         <DocsExample
           file="card/sizes"
@@ -156,7 +172,8 @@ export default function Page() {
             <>
               Add <DocsCode>border-b</DocsCode> to the header or{" "}
               <DocsCode>border-t</DocsCode> to the footer and the card adds
-              matching padding on the inner side.
+              matching padding on the inner side. Use it with{" "}
+              <DocsCode>variant=&quot;plain&quot;</DocsCode>.
             </>
           }
         >
@@ -248,7 +265,7 @@ export default function Page() {
             props={[
               {
                 name: "variant",
-                type: '"default" | "outline" | "muted"',
+                type: '"default" | "plain" | "outline" | "muted"',
                 default: '"default"',
               },
               {

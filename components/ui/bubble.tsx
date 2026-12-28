@@ -56,7 +56,7 @@ const bubbleVariants = cva(
         tinted:
           "[--bubble-bg:oklch(from_var(--color-primary)_0.94_calc(c*0.4)_h)] [--bubble-fg:var(--color-foreground)] dark:[--bubble-bg:oklch(from_var(--color-primary)_0.3_calc(c*0.4)_h)]",
         outline:
-          "[--bubble-bg:var(--color-background)] [--bubble-border:var(--color-border)] [--bubble-fg:var(--color-foreground)] dark:[--bubble-border:var(--color-input)]",
+          "[--bubble-bg:var(--color-control)] [--bubble-border:var(--control-edge)] [--bubble-fg:var(--color-foreground)]",
         ghost:
           "max-w-full [--bubble-radius:var(--radius-md)] *:data-[slot=bubble-content]:p-0",
         destructive:

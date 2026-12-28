@@ -4,7 +4,6 @@ const markdownRoutePatterns = [
   "/about",
   "/contact",
   "/changelog",
-  "/sponsor",
   "/components",
   "/components/:category",
   "/blocks",
@@ -18,10 +17,6 @@ const markdownRoutePatterns = [
   "/compare/:slug",
   "/compare/shadcn-ui/:component",
   "/legal/:page",
-  "/research",
-  "/research/:topic",
-  "/tools",
-  "/tools/:slug",
 ] as const
 
 const markdownSkippedRoutes: Record<string, string> = {

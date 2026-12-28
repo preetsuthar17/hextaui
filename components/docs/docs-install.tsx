@@ -1,10 +1,10 @@
 import * as React from "react"
-import Link from "@/components/site/link"
+import { IconChevronRight } from "@tabler/icons-react"
 
+import Link from "@/components/site/link"
 import { DocsCodePanel } from "@/components/docs/docs-code-panel"
 import { DocsCommand } from "@/components/docs/docs-command"
 import { DocsSection } from "@/components/docs/docs-content"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { t, translateNode } from "@/lib/i18n/rich"
 import {
   getRegistryItemUrl,
@@ -29,7 +29,7 @@ function DocsStep({
   return (
     <li className="group/step grid min-w-0 grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3">
       <div aria-hidden="true" className="flex flex-col items-center">
-        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted font-mono text-xs text-muted-foreground">
+        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-control font-mono text-xs text-control-muted">
           {step}
         </span>
         <span className="my-2 w-px flex-1 bg-border group-last/step:hidden" />
@@ -116,42 +116,39 @@ async function DocsInstall({
 
   return (
     <DocsSection title="Installation">
-      <Tabs defaultValue="cli">
-        <TabsList variant="line" aria-label={t("Installation method")}>
-          <TabsTrigger value="cli">CLI</TabsTrigger>
-          <TabsTrigger value="manual">{t("Manual")}</TabsTrigger>
-        </TabsList>
-        <TabsContent value="cli">
-          <div className="flex flex-col gap-3">
-            <DocsCommand
-              mode="dlx"
-              packages={["shadcn@latest", "add", registryUrl]}
-            />
-            <p className="text-sm/6 text-pretty text-muted-foreground">
-              {kind === "component"
-                ? t(
-                    "Adds the component, the HextaUI theme tokens and any HextaUI components it depends on."
-                  )
-                : kind === "hook"
-                  ? t(
-                      "Adds the hook and anything it depends on to your project."
-                    )
-                  : t(
-                      "Adds the utility and anything it depends on to your project."
-                    )}
-            </p>
-          </div>
-        </TabsContent>
-        <TabsContent value="manual" keepMounted>
-          <ol className="flex flex-col">
-            {steps.map((step, index) => (
-              <DocsStep key={step.key} step={index + 1} title={step.title}>
-                {step.children}
-              </DocsStep>
-            ))}
-          </ol>
-        </TabsContent>
-      </Tabs>
+      <div className="flex flex-col gap-3">
+        <DocsCommand
+          mode="dlx"
+          packages={["shadcn@latest", "add", registryUrl]}
+        />
+        <p className="text-sm/6 text-pretty text-muted-foreground">
+          {kind === "component"
+            ? t(
+                "Adds the component, the HextaUI theme tokens and any HextaUI components it depends on."
+              )
+            : kind === "hook"
+              ? t("Adds the hook and anything it depends on to your project.")
+              : t(
+                  "Adds the utility and anything it depends on to your project."
+                )}
+        </p>
+      </div>
+      <details className="group/manual min-w-0">
+        <summary className="-ms-1.5 flex h-7 w-fit cursor-pointer list-none items-center gap-1 rounded-md ps-1.5 pe-2.5 text-sm font-medium text-muted-foreground transition-colors duration-150 outline-none select-none hover:bg-control hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden motion-reduce:transition-none pointer-coarse:h-9 [&::-webkit-details-marker]:hidden">
+          <IconChevronRight
+            aria-hidden="true"
+            className="size-4 transition-transform duration-150 ease-out-quint group-open/manual:rotate-90 motion-reduce:transition-none rtl:-scale-x-100"
+          />
+          {t("Install by hand")}
+        </summary>
+        <ol className="mt-4 flex flex-col">
+          {steps.map((step, index) => (
+            <DocsStep key={step.key} step={index + 1} title={step.title}>
+              {step.children}
+            </DocsStep>
+          ))}
+        </ol>
+      </details>
     </DocsSection>
   )
 }

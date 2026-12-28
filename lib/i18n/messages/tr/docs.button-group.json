@@ -19,7 +19,7 @@
   "Hide the line from screen readers.": "Çizgiyi ekran okuyuculardan gizleyin.",
   "Icon-only segments need their own `aria-label`.": "Yalnızca simgeli segmentlerin kendi `aria-label` değeri olmalıdır.",
   "Joined corners, separators and nested clusters mirror in right-to-left layouts.": "Birleşik köşeler, ayırıcılar ve iç içe kümeler sağdan sola düzenlerde yansıtılır.",
-  "Moves through the segments in order. The focused segment rises so its ring and border are never covered.": "Segmentler arasında sırayla gezinir. Odaktaki segment yükselir; böylece halkası ve kenarlığı asla örtülmez.",
+  "Moves through the segments in order. The focused segment rises so its focus ring is never covered.": "Segmentler arasında sırayla gezinir. Odaktaki segment yükselir; böylece odak halkası asla örtülmez.",
   "Nested groups": "İç içe gruplar",
   "Render a <label> to name an input in the group.": "Gruptaki bir girdiyi adlandırmak için bir <label> oluşturun.",
   "Separators": "Ayırıcılar",

@@ -46,5 +46,6 @@
   "Two reasons were given. Base UI had reached a stable 1.6.0 with over six million weekly downloads, and projects created through `shadcn/create` were already choosing Base UI over Radix about two to one. The default followed what people were picking.",
   "What I would not do",
   "What changed, in one paragraph",
-  "Why the default moved"
+  "Why the default moved",
+  "shadcn/ui now defaults to Base UI instead of Radix. Every API change you will hit, the -b radix escape hatch and a migration order that does not hurt."
 ]

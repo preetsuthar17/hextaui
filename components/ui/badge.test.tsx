@@ -21,12 +21,12 @@ describe("Badge", () => {
     expect(badge.getAttribute("data-variant")).toBe("default")
     expect(badge.getAttribute("data-appearance")).toBe("outline")
     expect(badge.getAttribute("data-size")).toBe("default")
-    expect(badge.className).toContain("inset-ring-border")
+    expect(badge.className).toContain("bg-control")
   })
 
   it.each([
     ["solid", "success", "bg-success"],
-    ["outline", "warning", "inset-ring-border"],
+    ["outline", "warning", "bg-control"],
     ["solid", "default", "bg-primary"],
   ] as const)("renders %s %s", (appearance, variant, expected) => {
     const { container } = render(
@@ -48,7 +48,7 @@ describe("Badge", () => {
 
     expect(badge.getAttribute("data-appearance")).toBe("muted")
     expect(badge.getAttribute("data-shape")).toBe("pill")
-    expect(badge.className).toContain("bg-muted")
+    expect(badge.className).toContain("text-control-muted")
     expect(badge.className).toContain("rounded-full")
     expect(badge.className).not.toContain("rounded-(--badge-radius)")
   })

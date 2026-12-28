@@ -19,7 +19,7 @@
   "Hide the line from screen readers.": "Die Linie vor Screenreadern verbergen.",
   "Icon-only segments need their own `aria-label`.": "Segmente nur mit Icon brauchen ein eigenes `aria-label`.",
   "Joined corners, separators and nested clusters mirror in right-to-left layouts.": "Verbundene Ecken, Trennzeichen und verschachtelte Cluster werden in Rechts-nach-links-Layouts gespiegelt.",
-  "Moves through the segments in order. The focused segment rises so its ring and border are never covered.": "Geht die Segmente der Reihe nach durch. Das fokussierte Segment hebt sich an, damit sein Ring und sein Rand nie verdeckt werden.",
+  "Moves through the segments in order. The focused segment rises so its focus ring is never covered.": "Geht die Segmente der Reihe nach durch. Das fokussierte Segment hebt sich an, damit sein Fokusring nie verdeckt wird.",
   "Nested groups": "Verschachtelte Gruppen",
   "Render a <label> to name an input in the group.": "Rendere ein <label>, um ein Input in der Gruppe zu benennen.",
   "Separators": "Trennzeichen",

@@ -34,6 +34,6 @@
   "`multiple` lets any number of items be on, like text formatting.": "`multiple` permite que qualquer número de itens esteja ligado, como na formatação de texto.",
   "`orientation=\"vertical\"` stacks the items and moves focus with ↑ and ↓.": "`orientation=\"vertical\"` empilha os itens e move o foco com ↑ e ↓.",
   "`size` on the group sets every item: `sm`, `default` or `lg`.": "`size` no grupo define todos os itens: `sm`, `default` ou `lg`.",
-  "`spacing` puts a gap between items on the spacing scale. Outline items with a gap keep their own borders and fills.": "`spacing` coloca um espaço entre os itens na escala de espaçamento. Itens outline com espaço mantêm suas próprias bordas e preenchimentos.",
-  "`variant=\"outline\"` joins the items into one bordered control.": "`variant=\"outline\"` une os itens em um único controle com borda."
+  "`spacing` puts a gap between items on the spacing scale. Outline items with a gap keep their own fills.": "`spacing` coloca um espaço entre os itens na escala de espaçamento. Itens outline com espaço mantêm seus próprios preenchimentos.",
+  "`variant=\"outline\"` joins the items into one filled control.": "`variant=\"outline\"` une os itens em um único controle preenchido."
 }

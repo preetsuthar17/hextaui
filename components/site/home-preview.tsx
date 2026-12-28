@@ -1,184 +1,31 @@
 "use client"
 
 import * as React from "react"
-import Link from "@/components/site/link"
 import { cn } from "cn"
 
+import { type AgentResultLabels } from "@/components/site/home-agent-result"
 import { useLoadSlot } from "@/components/site/block-card"
 import { TrackedLink } from "@/components/site/tracked-link"
 import { useInViewOnce } from "@/components/site/use-in-view-once"
 import { useChrome } from "@/lib/i18n/chrome"
 
-const tiles = [
-  {
-    slug: "questionnaire",
-    name: "Questionnaire",
-    Demo: React.lazy(() =>
-      import("@/components/examples/questionnaire/demo").then((mod) => ({
-        default: mod.QuestionnaireDemo,
-      }))
-    ),
-    className: "lg:row-span-2",
-    size: "h-124 lg:h-auto lg:flex-1",
-  },
-  {
-    slug: "number-flow",
-    name: "Number flow",
-    Demo: React.lazy(() =>
-      import("@/components/examples/number-flow/demo").then((mod) => ({
-        default: mod.NumberFlowDemo,
-      }))
-    ),
-    className: "",
-    size: "h-56",
-  },
-  {
-    slug: "switch",
-    name: "Switch",
-    Demo: React.lazy(() =>
-      import("@/components/examples/switch/async").then((mod) => ({
-        default: mod.SwitchAsync,
-      }))
-    ),
-    className: "lg:col-span-1",
-    size: "h-56",
-  },
-  {
-    slug: "toast",
-    name: "Toast",
-    Demo: React.lazy(() =>
-      import("@/components/examples/toast/demo").then((mod) => ({
-        default: mod.ToastDemo,
-      }))
-    ),
-    className: "lg:col-span-1",
-    size: "h-56",
-  },
-  {
-    slug: "input-otp",
-    name: "Input OTP",
-    Demo: React.lazy(() =>
-      import("@/components/examples/input-otp/demo").then((mod) => ({
-        default: mod.InputOTPDemo,
-      }))
-    ),
-    className: "",
-    size: "h-56",
-  },
-  {
-    slug: "button",
-    name: "Button",
-    Demo: React.lazy(() =>
-      import("@/components/examples/button/demo").then((mod) => ({
-        default: mod.ButtonDemo,
-      }))
-    ),
-    className: "",
-    size: "h-56",
-  },
-]
+const AgentResult = React.lazy(() =>
+  import("@/components/site/home-agent-result").then((mod) => ({
+    default: mod.AgentResult,
+  }))
+)
 
-function BlockTile({
-  name,
-  title,
-  free,
-  className,
-  panelClassName = "aspect-square",
-}: {
-  name: string
-  title: string
-  free: boolean
-  className?: string
-  panelClassName?: string
-}) {
-  const [ref, inView] = useInViewOnce<HTMLLIElement>()
-  const [granted, done] = useLoadSlot(inView)
-  const [loaded, setLoaded] = React.useState(false)
+function HomeAgentResult({ labels }: { labels: AgentResultLabels }) {
+  const [ref, inView] = useInViewOnce<HTMLDivElement>()
 
   return (
-    <li ref={ref} className={cn("preview-tile col-span-2", className)}>
-      <div inert className={cn("preview-panel", panelClassName)}>
-        {granted ? (
-          <iframe
-            src={`/preview/blocks/${name}?tile`}
-            title={`${title} preview`}
-            tabIndex={-1}
-            aria-hidden
-            onLoad={() => {
-              setLoaded(true)
-              done()
-            }}
-            data-loaded={loaded ? "" : undefined}
-            className="pointer-events-none absolute top-0 left-0 size-[125%] origin-top-left scale-80 opacity-0 transition-opacity duration-300 ease-out-cubic data-loaded:opacity-100 motion-reduce:transition-none"
-          />
-        ) : null}
-      </div>
-      <TrackedLink
-        href={`/blocks/${name}`}
-        event="Pro link clicked"
-        eventProps={{ from: "home-pro-grid", to: `/blocks/${name}` }}
-        className="preview-caption after:absolute after:inset-0 after:rounded-(--tile-radius)"
-      >
-        {title}
-        <span className="text-xs font-normal">{free ? "Free" : "Pro"}</span>
-      </TrackedLink>
-    </li>
-  )
-}
-
-function DemoTile({
-  slug,
-  name,
-  Demo,
-  className,
-  size,
-}: (typeof tiles)[number]) {
-  const [ref, inView] = useInViewOnce<HTMLLIElement>()
-
-  return (
-    <li ref={ref} className={cn("preview-tile col-span-2", className)}>
-      <div className={cn("preview-panel grid place-items-center p-6", size)}>
-        {inView ? (
-          <React.Suspense fallback={null}>
-            <div className="flex w-full items-center justify-center motion-safe:animate-in motion-safe:animation-duration-300 motion-safe:fade-in-0">
-              <Demo />
-            </div>
-          </React.Suspense>
-        ) : null}
-      </div>
-      <Link href={`/docs/${slug}`} className="preview-caption">
-        {name}
-      </Link>
-    </li>
-  )
-}
-
-function HomeBlocks({
-  blocks,
-}: {
-  blocks: { name: string; title: string; free: boolean }[]
-}) {
-  return (
-    <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-      {blocks.map((block) => (
-        <BlockTile
-          key={block.name}
-          name={block.name}
-          title={block.title}
-          free={block.free}
-        />
-      ))}
-    </ul>
-  )
-}
-
-function HomeDemos() {
-  return (
-    <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {tiles.map((tile) => (
-        <DemoTile key={tile.slug} {...tile} />
-      ))}
-    </ul>
+    <div ref={ref} className="flex h-8 items-center pointer-coarse:h-11">
+      {inView ? (
+        <React.Suspense fallback={null}>
+          <AgentResult labels={labels} />
+        </React.Suspense>
+      ) : null}
+    </div>
   )
 }
 
@@ -187,23 +34,35 @@ type StageBlock = { name: string; title: string; free: boolean }
 function StagePanel({
   block,
   visible,
+  onReady,
+  className = "h-108 sm:h-150",
+  frameClassName = "sm:size-full sm:scale-100",
 }: {
   block: StageBlock
   visible: boolean
+  onReady?: () => void
+  className?: string
+  frameClassName?: string
 }) {
   const c = useChrome()
   const [loaded, setLoaded] = React.useState(false)
   const [engaged, setEngaged] = React.useState(false)
 
   return (
-    <div className="preview-panel h-108 sm:h-150">
+    <div className={cn("preview-panel", className)}>
       {visible ? (
         <iframe
           src={`/preview/blocks/${block.name}?tile`}
           title={`${block.title} preview`}
-          onLoad={() => setLoaded(true)}
+          onLoad={() => {
+            setLoaded(true)
+            onReady?.()
+          }}
           data-loaded={loaded ? "" : undefined}
-          className="absolute top-0 left-0 size-[125%] origin-top-left scale-80 opacity-0 transition-opacity duration-300 ease-out-cubic data-loaded:opacity-100 motion-reduce:transition-none sm:size-full sm:scale-100"
+          className={cn(
+            "absolute top-0 left-0 size-[125%] origin-top-left scale-80 opacity-0 transition-opacity duration-300 ease-out-cubic data-loaded:opacity-100 motion-reduce:transition-none",
+            frameClassName
+          )}
         />
       ) : null}
       {engaged ? null : (
@@ -219,7 +78,13 @@ function StagePanel({
   )
 }
 
-function HomeStage({ blocks }: { blocks: StageBlock[] }) {
+function HomeStage({
+  blocks,
+  from = "home-stage",
+}: {
+  blocks: StageBlock[]
+  from?: string
+}) {
   const c = useChrome()
   const [ref, inView] = useInViewOnce<HTMLDivElement>()
   const listRef = React.useRef<HTMLDivElement>(null)
@@ -309,7 +174,7 @@ function HomeStage({ blocks }: { blocks: StageBlock[] }) {
         <TrackedLink
           href={`/blocks/${current.name}`}
           event="Pro link clicked"
-          eventProps={{ from: "home-stage", to: `/blocks/${current.name}` }}
+          eventProps={{ from, to: `/blocks/${current.name}` }}
           className="preview-caption justify-between"
         >
           <span className="flex items-center gap-2">
@@ -325,4 +190,4 @@ function HomeStage({ blocks }: { blocks: StageBlock[] }) {
   )
 }
 
-export { HomeBlocks, HomeDemos, HomeStage }
+export { HomeAgentResult, HomeStage, StagePanel, type StageBlock }

@@ -21,7 +21,7 @@
   "Present when a surrounding Field is invalid.",
   "Set `aria-invalid` and link the message with `aria-describedby`.",
   "Shake once when a form submit finds it invalid.",
-  "Sizes, borders, focus rings and invalid styles match Input exactly, so the two line up in a row.",
+  "Sizes, fills, focus rings and invalid styles match Input exactly, so the two line up in a row.",
   "The chevron and padding move to the other side.",
   "The chevron. Darkens on hover and focus.",
   "The native size attribute, renamed because size is the variant.",

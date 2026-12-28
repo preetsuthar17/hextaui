@@ -27,7 +27,7 @@ function clampInt(value: unknown, fallback: number, min: number, max: number) {
 }
 
 const linkClassName =
-  "h-9 min-w-[max(--spacing(9),calc(var(--pagination-digits,1)*1ch+--spacing(4)))] px-2 tabular-nums pointer-coarse:h-11 pointer-coarse:min-w-11 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-[current=page]:text-foreground aria-[current=page]:inset-ring-border aria-[current=page]:bg-background dark:aria-[current=page]:bg-input/30 dark:aria-[current=page]:inset-ring-input group-has-[>[data-slot=pagination-indicator][data-visible]]/pagination:aria-[current=page]:bg-transparent group-has-[>[data-slot=pagination-indicator][data-visible]]/pagination:aria-[current=page]:inset-ring-transparent group-has-[>[data-slot=pagination-indicator][data-visible]]/pagination:aria-[current=page]:hover:bg-transparent"
+  "h-(--control-h) min-w-[max(var(--control-h),calc(var(--pagination-digits,1)*1ch+--spacing(4)))] px-2 tabular-nums pointer-coarse:h-11 pointer-coarse:min-w-11 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-[current=page]:text-foreground aria-[current=page]:inset-ring-control-edge aria-[current=page]:bg-control group-has-[>[data-slot=pagination-indicator][data-visible]]/pagination:aria-[current=page]:bg-transparent group-has-[>[data-slot=pagination-indicator][data-visible]]/pagination:aria-[current=page]:inset-ring-transparent group-has-[>[data-slot=pagination-indicator][data-visible]]/pagination:aria-[current=page]:hover:bg-transparent"
 
 type PaginationProps = React.ComponentProps<"nav"> & {
   page?: number
@@ -42,7 +42,7 @@ type PaginationProps = React.ComponentProps<"nav"> & {
 }
 
 const indicatorClassName =
-  "pointer-events-none absolute top-0 -z-1 rounded-md bg-background opacity-0 inset-ring-(length:--hairline) forced-colors:border inset-ring-border transition-[transform,width,height,opacity] duration-300 ease-out-quint data-instant:transition-opacity data-visible:opacity-100 motion-reduce:transition-opacity dark:bg-input/30 dark:inset-ring-input"
+  "pointer-events-none absolute top-0 -z-1 rounded-md bg-control opacity-0 inset-ring-(length:--hairline) forced-colors:border inset-ring-control-edge transition-[transform,width,height,opacity] duration-300 ease-out-quint data-instant:transition-opacity data-visible:opacity-100 motion-reduce:transition-opacity"
 
 const linkSelector = "[data-slot=pagination-link][aria-current=page]"
 
@@ -336,7 +336,7 @@ function PaginationAuto({
         ) : (
           <span
             data-slot="pagination-status"
-            className="flex h-9 items-center px-2 text-sm whitespace-nowrap tabular-nums pointer-coarse:h-11"
+            className="flex h-(--control-h) items-center px-2 text-sm whitespace-nowrap tabular-nums pointer-coarse:h-11"
           >
             {label}
           </span>
@@ -616,7 +616,7 @@ function PaginationJump({
         style={
           { "--pagination-jump-width": `${width}px` } as React.CSSProperties
         }
-        className="flex h-9 min-w-(--pagination-jump-width) items-center justify-center gap-1.5 text-sm whitespace-nowrap tabular-nums pointer-coarse:h-11"
+        className="flex h-(--control-h) min-w-(--pagination-jump-width) items-center justify-center gap-1.5 text-sm whitespace-nowrap tabular-nums pointer-coarse:h-11"
       >
         <input
           ref={inputRef}
@@ -629,7 +629,7 @@ function PaginationJump({
           aria-invalid={invalid || undefined}
           value={value}
           style={{ "--pagination-digits": digits } as React.CSSProperties}
-          className="h-full w-[max(--spacing(9),calc(var(--pagination-digits)*1ch+--spacing(4)))] rounded-md bg-background text-center text-sm tabular-nums ring-3 inset-ring-(length:--hairline) ring-focus-ring inset-ring-ring outline-none placeholder:text-muted-foreground focus-visible:outline-hidden aria-invalid:ring-destructive/20 aria-invalid:inset-ring-destructive motion-safe:animate-in motion-safe:animation-duration-150 motion-safe:fade-in-0 motion-safe:zoom-in-95 data-shake:motion-safe:animate-button-shake dark:bg-input/30 forced-colors:border pointer-coarse:text-[max(16px,1rem)]"
+          className="h-full w-[max(var(--control-h),calc(var(--pagination-digits)*1ch+--spacing(4)))] rounded-md bg-control text-center text-sm tabular-nums ring-3 inset-ring-(length:--hairline) ring-focus-ring inset-ring-ring outline-none placeholder:text-control-muted focus-visible:outline-hidden aria-invalid:ring-destructive/20 aria-invalid:inset-ring-destructive motion-safe:animate-in motion-safe:animation-duration-150 motion-safe:fade-in-0 motion-safe:zoom-in-95 data-shake:motion-safe:animate-button-shake forced-colors:border pointer-coarse:text-[max(16px,1rem)]"
           onChange={(event) => {
             setValue(event.target.value)
             setInvalid(false)
@@ -670,7 +670,7 @@ function PaginationJump({
       data-slot="pagination-jump"
       className={cn(
         buttonVariants({ variant: "ghost" }),
-        "h-9 min-w-[max(--spacing(9),calc(var(--pagination-digits,1)*1ch+--spacing(4)))] px-0 tabular-nums pointer-coarse:h-11 pointer-coarse:min-w-11",
+        "h-(--control-h) min-w-[max(var(--control-h),calc(var(--pagination-digits,1)*1ch+--spacing(4)))] px-0 tabular-nums pointer-coarse:h-11 pointer-coarse:min-w-11",
         className
       )}
       onClick={(event) => {
@@ -712,7 +712,7 @@ function PaginationEllipsis({
     <span
       data-slot="pagination-ellipsis"
       className={cn(
-        "flex h-9 min-w-[max(--spacing(9),calc(var(--pagination-digits,1)*1ch+--spacing(4)))] items-center justify-center text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
+        "flex h-(--control-h) min-w-[max(var(--control-h),calc(var(--pagination-digits,1)*1ch+--spacing(4)))] items-center justify-center text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

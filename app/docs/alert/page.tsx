@@ -100,8 +100,8 @@ export default function Page() {
           title="Soft"
           description={
             <>
-              <DocsCode>{'appearance="soft"'}</DocsCode> drops the border and
-              tints the whole surface with the variant color.
+              <DocsCode>{'appearance="soft"'}</DocsCode> tints the whole surface
+              with the variant color.
             </>
           }
         >

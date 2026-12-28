@@ -388,7 +388,11 @@ function MessageScrollerButton({
           <Button
             variant={variant}
             size={label ? "sm" : "icon-sm"}
-            className={label ? "ps-2.5 pe-3" : undefined}
+            className={cn(
+              label && "ps-2.5 pe-3",
+              (variant === "outline" || variant === "secondary") &&
+                "bg-popover hover:bg-[color-mix(in_oklab,var(--popover),var(--foreground)_6%)] active:bg-[color-mix(in_oklab,var(--popover),var(--foreground)_10%)]"
+            )}
           />
         )
       }

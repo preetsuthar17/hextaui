@@ -11,7 +11,6 @@ import { componentCategories } from "@/lib/component-categories"
 import { ogImagePath } from "@/lib/metadata"
 import { getOgPages } from "@/lib/og-pages"
 import { proBlocks } from "@/lib/pro/catalog"
-import { getStudies, getStudyHref } from "@/lib/research"
 import { getShadcnComparisons } from "@/lib/shadcn-compare"
 import { absoluteUrl, isNoindexPath, isUnlistedPath } from "@/lib/site"
 
@@ -27,7 +26,6 @@ const dynamicRoutes: Record<string, string[]> = {
   "/components/[category]": componentCategories.map(
     (category) => category.slug
   ),
-  "/research/[topic]": getStudies().map((study) => study.slug),
 }
 
 const ogPaths = new Set(getOgPages().map((page) => page.path))
@@ -100,19 +98,7 @@ function sourcesFor(route: string, file: string) {
   ].filter((source) => existsSync(path.resolve(process.cwd(), source)))
 }
 
-function researchDate(route: string) {
-  const studies = getStudies().filter(
-    (study) => route === "/research" || getStudyHref(study.slug) === route
-  )
-  const latest = studies.map((study) => study.updated).sort().at(-1)
-  return latest ? new Date(`${latest}T00:00:00Z`) : undefined
-}
-
 function lastModified(route: string, file: string, history: boolean) {
-  if (route === "/research" || route.startsWith("/research/")) {
-    return researchDate(route)
-  }
-
   if (!history) {
     return undefined
   }

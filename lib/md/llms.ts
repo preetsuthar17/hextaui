@@ -18,7 +18,6 @@ import {
 import { markdownPathFor } from "@/lib/md/routes"
 import { priceLabel, proPlanInfo } from "@/lib/pricing-info"
 import { proBlocks } from "@/lib/pro/catalog"
-import { getResearchLlms } from "@/lib/research/markdown"
 import {
   absoluteUrl,
   siteAuthor,
@@ -100,8 +99,6 @@ async function getLlmsTxt() {
   const categories = by((entry) => entry.pattern === "/components/:category")
   const compare = by((entry) => entry.section === "compare")
   const legal = by((entry) => entry.section === "legal")
-  const research = by((entry) => entry.pattern.startsWith("/research"))
-  const tools = by((entry) => entry.pattern.startsWith("/tools"))
   const examples = (await listMarkdownRoutes()).filter(
     (route) => route.pattern === "/docs/:slug/examples/:example"
   ).length
@@ -117,7 +114,6 @@ async function getLlmsTxt() {
     ].join("\n"),
     [`Use ${siteName} when:`, bullets(agentWhenToUse)].join("\n"),
     [`Do not use it when:`, bullets(agentWhenNotToUse)].join("\n"),
-    getResearchLlms(),
     heading(2, "Core pages"),
     lines(core),
     heading(2, "Docs"),
@@ -126,8 +122,6 @@ async function getLlmsTxt() {
     lines(blocks),
     heading(2, "Blog"),
     lines(posts),
-    ...(research.length > 0 ? [heading(2, "Research"), lines(research)] : []),
-    ...(tools.length > 0 ? [heading(2, "Free tools"), lines(tools)] : []),
     heading(2, "Component categories"),
     lines(categories),
     heading(2, "Comparisons"),

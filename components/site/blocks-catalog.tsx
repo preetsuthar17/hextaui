@@ -5,7 +5,7 @@ import { IconHeart, IconSearch } from "@tabler/icons-react"
 import { cn } from "cn"
 
 import { BlockCard } from "@/components/site/block-card"
-import { CatalogGrid, CatalogList } from "@/components/site/catalog-card"
+import { CatalogGrid } from "@/components/site/catalog-card"
 import { Button } from "@/components/ui/button"
 import {
   InputGroup,
@@ -41,7 +41,7 @@ function Chip({
       aria-pressed={pressed}
       onClick={() => onPressedChange(!pressed)}
       className={cn(
-        "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-medium whitespace-nowrap text-muted-foreground inset-ring-(length:--hairline) inset-ring-border transition-colors duration-200 ease-out-quint outline-none select-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring focus-visible:outline-hidden aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:inset-ring-transparent motion-reduce:transition-none forced-colors:border [&_svg]:size-4 [&_svg]:shrink-0",
+        "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-control px-3 text-sm font-medium whitespace-nowrap text-control-muted inset-ring-(length:--hairline) inset-ring-control-edge transition-colors duration-200 ease-out-quint outline-none select-none hover:bg-control-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden focus-visible:ring-inset aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:inset-ring-transparent motion-reduce:transition-none forced-colors:border [&_svg]:size-4 [&_svg]:shrink-0",
         className
       )}
       {...props}
@@ -101,7 +101,7 @@ function BlocksCatalog({ sections }: { sections: CatalogSection[] }) {
         <div
           role="group"
           aria-label={c("Filter blocks")}
-          className="flex flex-wrap items-center gap-1.5"
+          className="no-scrollbar flex scroll-fade-x items-center gap-1.5 overflow-x-auto"
         >
           <Chip
             pressed={category === null}
@@ -143,7 +143,7 @@ function BlocksCatalog({ sections }: { sections: CatalogSection[] }) {
       {filtered.length === 0 ? (
         <div
           role="status"
-          className="flex flex-col items-center gap-3 rounded-lg border border-dashed px-4 py-12 text-center text-sm text-muted-foreground"
+          className="flex flex-col items-center gap-3 rounded-xl bg-panel px-4 py-12 text-center text-sm text-muted-foreground"
         >
           <p className="max-w-xs text-pretty">
             {favoritesOnly && favorites.length === 0
@@ -158,8 +158,8 @@ function BlocksCatalog({ sections }: { sections: CatalogSection[] }) {
         </div>
       ) : (
         filtered.map((section) => (
-          <section key={section.category} className="flex flex-col gap-3">
-            <h2 className="text-sm font-medium text-muted-foreground">
+          <section key={section.category} className="flex flex-col gap-5">
+            <h2 className="font-display text-xl font-semibold tracking-tight">
               {section.title}
             </h2>
             <CatalogGrid>
@@ -177,13 +177,6 @@ function BlocksCatalog({ sections }: { sections: CatalogSection[] }) {
                 />
               ))}
             </CatalogGrid>
-            <CatalogList
-              items={section.blocks.map((block) => ({
-                href: `/blocks/${block.name}`,
-                title: block.title,
-                newUntil: block.newUntil,
-              }))}
-            />
           </section>
         ))
       )}

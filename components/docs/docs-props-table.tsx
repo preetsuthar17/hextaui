@@ -21,7 +21,7 @@ type DocsProp = {
 
 function DocsPropsTable({ props }: { props: DocsProp[] }) {
   return (
-    <Table variant="surface" wrap className="min-w-lg table-fixed">
+    <Table wrap className="min-w-lg table-fixed">
       <TableHeader>
         <TableRow>
           <TableHead className="w-[42%]">{t("Prop")}</TableHead>
@@ -70,7 +70,7 @@ function DocsKbd({ children }: { children: React.ReactNode }) {
 
 function DocsKeyboardTable({ keys }: { keys: DocsKey[] }) {
   return (
-    <Table variant="surface" wrap className="min-w-md table-fixed">
+    <Table wrap className="min-w-md table-fixed">
       <TableHeader>
         <TableRow>
           <TableHead className="w-[38%]">{t("Key")}</TableHead>
@@ -112,7 +112,7 @@ function DocsAttributesTable({
   label?: string
 }) {
   return (
-    <Table variant="surface" wrap className="min-w-md table-fixed">
+    <Table wrap className="min-w-md table-fixed">
       <TableHeader>
         <TableRow>
           <TableHead className="w-[42%]">{t(label)}</TableHead>

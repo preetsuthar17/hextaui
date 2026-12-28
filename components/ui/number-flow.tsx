@@ -472,7 +472,7 @@ function NumberFlow({
             data-number-flow-key={item.key}
             data-slot="number-flow-digit"
             aria-hidden
-            className="relative -my-(--number-flow-pad) inline-block overflow-clip align-top leading-[round(1lh,1px)] [mask-image:linear-gradient(to_bottom,transparent,black_0.2em,black_calc(100%-0.2em),transparent)] py-(--number-flow-pad)"
+            className="relative -my-(--number-flow-pad) inline-block overflow-clip [mask-image:linear-gradient(to_bottom,transparent,black_0.2em,black_calc(100%-0.2em),transparent)] py-(--number-flow-pad) align-top leading-[round(1lh,1px)]"
           >
             <span className="opacity-0">{item.value}</span>
             <span

@@ -41,7 +41,6 @@
   "Markdown rendering for AI answers. Handles streaming without half-typed syntax, tables you can copy and inline citations.": "Renderizado de Markdown para respuestas de IA. Cubre streaming sin sintaxis a medio escribir, tablas que puedes copiar y citas en línea.",
   "Nested, expandable rows for files and hierarchies, with indent guides, connector lines, cascading checkboxes, typeahead and full keyboard support.": "Filas anidadas y expandibles para archivos y jerarquías, con guías de sangría, líneas conectoras, checkboxes en cascada, typeahead y soporte completo de teclado.",
   "One-time code slots that take typing, paste and SMS autofill, with an opt-in animation that cascades codes in and a status for verifying.": "Slots de código de un solo uso que admiten escritura, pegado y autocompletado de SMS, con una animación opcional que encadena los códigos en cascada y un estado para la verificación.",
-  "Open source": "Código abierto",
   "Other categories": "Otras categorías",
   "Pick a value or a range by dragging, tapping the track or using the keys, with jumps that glide and an optional value bubble.": "Elige un valor o un rango arrastrando, tocando la pista o usando las teclas, con saltos que se deslizan y una burbuja de valor opcional.",
   "Pick one option from a set, with a dot that hands off between choices and cards whose selection ring slides to the new pick.": "Elige una opción de un conjunto, con un punto que pasa de una opción a otra y tarjetas cuyo anillo de selección se desliza hasta la nueva elección.",

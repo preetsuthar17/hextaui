@@ -118,7 +118,7 @@ function Prompt({
   return (
     <section
       aria-labelledby={titleId}
-      className="fixed inset-x-2 top-16 z-50 flex flex-col gap-2.5 rounded-xl bg-popover p-3 text-sm text-popover-foreground shadow-lg ring-(length:--hairline) ring-foreground/10 motion-safe:animate-in motion-safe:animation-duration-300 motion-safe:fade-in-0 motion-safe:slide-in-from-top-2 sm:right-4 sm:left-auto sm:w-[22.5rem] forced-colors:border"
+      className="fixed inset-x-2 top-16 z-50 flex flex-col gap-2.5 rounded-xl bg-popover p-3 text-sm text-popover-foreground shadow-lg ring-(length:--hairline) ring-popover-edge motion-safe:animate-in motion-safe:animation-duration-300 motion-safe:fade-in-0 motion-safe:slide-in-from-top-2 sm:right-4 sm:left-auto sm:w-[22.5rem] forced-colors:border"
     >
       <div className="flex items-start gap-2">
         <div className="flex min-w-0 flex-1 flex-col gap-1">

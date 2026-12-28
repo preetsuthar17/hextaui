@@ -6,7 +6,6 @@
   "Called on every status change.": "Se llama en cada cambio de estado.",
   "Called with the rejection reason.": "Se llama con el motivo del rechazo.",
   "Calls to `track()` while a request is in flight are ignored, so a double click or a held Enter key never sends the request twice.": "Las llamadas a `track()` mientras hay una petición en curso se ignoran, así que un doble clic o una tecla Enter mantenida nunca envían la petición dos veces.",
-  "Forms": "Formularios",
   "Give each button its own hook. Two buttons sharing one `buttonProps` both show the same status.": "Dale a cada botón su propio hook. Dos botones que compartan un `buttonProps` muestran el mismo estado.",
   "Held for 2 seconds by default, then returns to idle.": "Se mantiene 2 segundos por defecto y luego vuelve a idle.",
   "Held for 4 seconds by default. While the pointer is over the button, or it has keyboard focus, the reset waits until they leave, plus 600ms.": "Se mantiene 4 segundos por defecto. Mientras el puntero está sobre el botón, o este tiene el foco del teclado, el reinicio espera a que se vayan, más 600ms.",

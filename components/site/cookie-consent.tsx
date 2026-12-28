@@ -117,7 +117,7 @@ function CookieConsent() {
         <section
           aria-label={c("Cookie consent")}
           data-chrome={chrome}
-          className="fixed inset-x-2 bottom-2 z-100 flex flex-col gap-2 rounded-xl bg-popover p-3 text-xs/5 sm:inset-x-4 sm:bottom-4 sm:gap-3 sm:p-4 sm:text-sm text-popover-foreground shadow-lg ring-(length:--hairline) ring-foreground/10 motion-safe:animate-in motion-safe:animation-duration-300 motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 sm:right-auto sm:w-[22.5rem] data-[chrome=app]:top-14 data-[chrome=app]:bottom-auto data-[chrome=app]:motion-safe:slide-in-from-top-2 sm:data-[chrome=app]:right-4 sm:data-[chrome=app]:left-auto forced-colors:border"
+          className="fixed inset-x-2 bottom-2 z-100 flex flex-col gap-2 rounded-xl bg-popover p-3 text-xs/5 text-popover-foreground shadow-lg ring-(length:--hairline) ring-popover-edge data-[chrome=app]:top-14 data-[chrome=app]:bottom-auto motion-safe:animate-in motion-safe:animation-duration-300 motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 data-[chrome=app]:motion-safe:slide-in-from-top-2 sm:inset-x-4 sm:right-auto sm:bottom-4 sm:w-[22.5rem] sm:gap-3 sm:p-4 sm:text-sm sm:data-[chrome=app]:right-4 sm:data-[chrome=app]:left-auto forced-colors:border"
         >
           <p className="text-pretty text-muted-foreground">
             {c(

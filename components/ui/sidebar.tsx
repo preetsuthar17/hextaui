@@ -496,7 +496,7 @@ function Sidebar({
           <div
             data-slot="sidebar-inner"
             data-sidebar="sidebar"
-            className="flex size-full min-w-0 flex-col bg-sidebar transition-[visibility] duration-250 group-data-[collapsible=offcanvas]:invisible group-data-[variant=floating]:rounded-xl group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-(length:--hairline) group-data-[variant=floating]:ring-sidebar-border group-data-[variant=plain]:bg-transparent motion-reduce:transition-none"
+            className="flex size-full min-w-0 flex-col bg-sidebar transition-[visibility] duration-250 group-data-[collapsible=offcanvas]:invisible group-data-[variant=floating]:rounded-xl group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-(length:--hairline) group-data-[variant=floating]:ring-popover-edge group-data-[variant=plain]:bg-transparent motion-reduce:transition-none"
           >
             {children}
           </div>
@@ -777,8 +777,7 @@ const sidebarMenuButtonVariants = cva(
     variants: {
       variant: {
         default: "",
-        outline:
-          "bg-background inset-ring-sidebar-border hover:inset-ring-sidebar-accent dark:bg-input/30",
+        outline: "bg-control inset-ring-control-edge hover:bg-control-hover",
       },
       size: {
         default: "h-8 text-sm pointer-coarse:h-10",
@@ -941,14 +940,14 @@ function SidebarMenuBadge({
       data-dot={dot ? "" : undefined}
       data-tone={tone}
       className={cn(
-        "pointer-events-none absolute end-1 top-1.5 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-3.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground group-has-data-[sidebar=menu-collapsible-trigger]/menu-item:end-7 pointer-coarse:peer-data-[size=default]/menu-button:top-2.5 pointer-coarse:peer-data-[size=sm]/menu-button:top-2",
+        "pointer-events-none absolute end-1 top-1.5 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-has-data-[sidebar=menu-collapsible-trigger]/menu-item:end-7 peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-3.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground pointer-coarse:peer-data-[size=default]/menu-button:top-2.5 pointer-coarse:peer-data-[size=sm]/menu-button:top-2",
         "data-[tone=destructive]:text-destructive data-[tone=success]:text-success data-[tone=warning]:text-warning",
-        "transition-opacity duration-100 pointer-fine:group-focus-within/menu-item:group-has-data-replaces-badge/menu-item:opacity-0 pointer-fine:group-hover/menu-item:group-has-data-replaces-badge/menu-item:opacity-0 motion-reduce:transition-none",
+        "transition-opacity duration-100 motion-reduce:transition-none pointer-fine:group-focus-within/menu-item:group-has-data-replaces-badge/menu-item:opacity-0 pointer-fine:group-hover/menu-item:group-has-data-replaces-badge/menu-item:opacity-0",
         dot
           ? "group-data-[collapsible=icon]:end-1.5 group-data-[collapsible=icon]:top-1.5 group-data-[collapsible=icon]:size-1.5 group-data-[collapsible=icon]:min-w-0 group-data-[collapsible=icon]:p-0"
           : counted
-          ? "group-data-[collapsible=icon]:end-1.5 group-data-[collapsible=icon]:top-1.5 group-data-[collapsible=icon]:size-1.5 group-data-[collapsible=icon]:min-w-0 group-data-[collapsible=icon]:overflow-hidden group-data-[collapsible=icon]:rounded-full group-data-[collapsible=icon]:bg-sidebar-foreground group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:text-transparent forced-colors:group-data-[collapsible=icon]:bg-canvas-text"
-          : iconCollapseFade,
+            ? "group-data-[collapsible=icon]:end-1.5 group-data-[collapsible=icon]:top-1.5 group-data-[collapsible=icon]:size-1.5 group-data-[collapsible=icon]:min-w-0 group-data-[collapsible=icon]:overflow-hidden group-data-[collapsible=icon]:rounded-full group-data-[collapsible=icon]:bg-sidebar-foreground group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:text-transparent forced-colors:group-data-[collapsible=icon]:bg-canvas-text"
+            : iconCollapseFade,
         className
       )}
       {...props}
@@ -1120,10 +1119,7 @@ function SidebarMenuCollapsibleTrigger({
     <CollapsibleTrigger
       data-sidebar="menu-collapsible-trigger"
       render={<SidebarMenuAction />}
-      className={mergeClassName(
-        "group/menu-collapsible-trigger",
-        className
-      )}
+      className={mergeClassName("group/menu-collapsible-trigger", className)}
       {...props}
     >
       {children ?? (
@@ -1244,7 +1240,7 @@ function SidebarCard({
           data-slot="sidebar-card"
           data-sidebar="card"
           className={cn(
-            "relative flex flex-col gap-2 rounded-lg bg-background p-1.5 text-sm ring-(length:--hairline) ring-sidebar-border forced-colors:border motion-safe:animate-in motion-safe:fade-in-0 motion-safe:animation-duration-200",
+            "relative flex flex-col gap-2 rounded-lg bg-panel p-1.5 text-sm motion-safe:animate-in motion-safe:animation-duration-200 motion-safe:fade-in-0 forced-colors:border",
             className
           )}
           {...props}

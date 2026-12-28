@@ -28,7 +28,6 @@
   "Focus starts on <l0/>, the least destructive choice. Pass `initialFocus` to change it.",
   "How many dialogs are open on top of this one.",
   "Keeps the dialog open on backdrop clicks.",
-  "Media",
   "Moves between the footer buttons and wraps around. Left and right follow the reading direction.",
   "Moves focus between controls. Focus stays inside.",
   "Not called for closes blocked by a pending action.",

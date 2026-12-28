@@ -19,7 +19,7 @@
   "Hide the line from screen readers.": "Masque la ligne aux lecteurs d’écran.",
   "Icon-only segments need their own `aria-label`.": "Les segments réduits à une icône ont besoin de leur propre `aria-label`.",
   "Joined corners, separators and nested clusters mirror in right-to-left layouts.": "Les coins joints, les séparateurs et les ensembles imbriqués s’inversent dans les mises en page de droite à gauche.",
-  "Moves through the segments in order. The focused segment rises so its ring and border are never covered.": "Parcourt les segments dans l’ordre. Le segment ayant le focus passe au-dessus pour que son anneau et sa bordure ne soient jamais recouverts.",
+  "Moves through the segments in order. The focused segment rises so its focus ring is never covered.": "Parcourt les segments dans l’ordre. Le segment ayant le focus passe au-dessus pour que son anneau de focus ne soit jamais recouvert.",
   "Nested groups": "Groupes imbriqués",
   "Render a <label> to name an input in the group.": "Rendez un <label> pour nommer un champ du groupe.",
   "Separators": "Séparateurs",

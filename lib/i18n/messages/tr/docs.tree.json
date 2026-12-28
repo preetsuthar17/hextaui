@@ -25,7 +25,6 @@
   "Moves focus to the previous visible row.": "Odağı önceki görünen satıra taşır.",
   "Multiple selection": "Çoklu seçim",
   "Names cut off with an ellipsis and `meta` stays visible. Pass `title` to show the full name on hover.": "Adlar üç noktayla kesilir ve `meta` görünür kalır. Tam adı hover'da göstermek için `title` verin.",
-  "Navigation": "Gezinti",
   "Nested, expandable rows for files and hierarchies, with indent guides, connector lines, cascading checkboxes, typeahead and full keyboard support.": "Dosyalar ve hiyerarşiler için girinti kılavuzları, bağlayıcı çizgiler, basamaklı onay kutuları, typeahead ve tam klavye desteğiyle iç içe, genişletilebilir satırlar.",
   "Opens a closed branch. On an open branch, moves focus to its first child.": "Kapalı bir dalı açar. Açık bir dalda odağı ilk alt öğesine taşır.",
   "Opens every branch at the focused row’s level.": "Odaktaki satırın seviyesindeki her dalı açar.",

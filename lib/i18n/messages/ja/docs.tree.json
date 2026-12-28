@@ -25,7 +25,6 @@
   "Moves focus to the previous visible row.": "フォーカスを前に見える行に移します。",
   "Multiple selection": "複数選択",
   "Names cut off with an ellipsis and `meta` stays visible. Pass `title` to show the full name on hover.": "名前は省略記号で切り詰められ、`meta` は表示されたままです。ホバー時に完全な名前を表示するには `title` を渡します。",
-  "Navigation": "ナビゲーション",
   "Nested, expandable rows for files and hierarchies, with indent guides, connector lines, cascading checkboxes, typeahead and full keyboard support.": "ファイルや階層向けの、ネストされた展開可能な行。インデントガイド、コネクター線、連動するチェックボックス、先頭文字検索、完全なキーボード操作に対応しています。",
   "Opens a closed branch. On an open branch, moves focus to its first child.": "閉じているブランチを開きます。開いているブランチでは、フォーカスを最初の子要素に移します。",
   "Opens every branch at the focused row’s level.": "フォーカスされている行と同じ階層のすべてのブランチを開きます。",

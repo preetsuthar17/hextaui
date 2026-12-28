@@ -23,7 +23,7 @@ const thumbClassName =
   "absolute z-10 size-4 -translate-1/2 cursor-grab rounded-full border-2 border-white bg-(--color-picker-color) ring-(length:--hairline) ring-black/40 transition-[scale,box-shadow] duration-150 ease-out-quint outline-none select-none focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden data-disabled:cursor-not-allowed data-readonly:cursor-default motion-reduce:transition-none forced-colors:border-[CanvasText] forced-colors:bg-[Canvas] pointer-coarse:size-5"
 
 const fieldClassName =
-  "h-9 w-full min-w-0 rounded-md bg-transparent px-3 font-mono text-sm text-foreground tabular-nums inset-ring-(length:--hairline) inset-ring-input transition-[color,background-color,box-shadow] duration-150 ease-out-cubic outline-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring focus-visible:outline-hidden disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:inset-ring-destructive data-readonly:bg-muted/40 motion-reduce:transition-none dark:bg-input/30 dark:data-readonly:bg-input/20 forced-colors:border pointer-coarse:text-[max(16px,1rem)] [@media(hover:hover)]:hover:not-focus-visible:not-disabled:not-data-readonly:inset-ring-ring/70"
+  "h-(--control-h) w-full min-w-0 rounded-md bg-control px-2.5 font-mono text-sm text-foreground tabular-nums inset-ring-(length:--hairline) inset-ring-control-edge transition-[color,background-color,box-shadow] duration-150 ease-out-cubic outline-none selection:bg-primary selection:text-primary-foreground placeholder:text-control-muted focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring focus-visible:outline-hidden disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:inset-ring-destructive data-readonly:bg-control/50 motion-reduce:transition-none forced-colors:border pointer-coarse:text-[max(16px,1rem)] [@media(hover:hover)]:hover:not-focus-visible:not-disabled:not-data-readonly:bg-control-hover"
 
 type ColorPickerProps = React.ComponentProps<
   typeof ColorPickerPrimitive.ColorPicker
@@ -143,7 +143,7 @@ function ColorPickerSwatch({
   return (
     <ColorPickerPrimitive.ColorPickerSwatch
       className={mergeClassName(
-        "relative size-9 shrink-0 overflow-hidden rounded-md inset-ring-(length:--hairline) inset-ring-black/10 [background:linear-gradient(var(--color-picker-color),var(--color-picker-color)),repeating-conic-gradient(var(--color-muted)_0_25%,var(--color-background)_0_50%)_0_0/0.5rem_0.5rem] dark:inset-ring-white/15 forced-colors:border",
+        "relative size-(--control-h) shrink-0 overflow-hidden rounded-md inset-ring-(length:--hairline) inset-ring-black/10 [background:linear-gradient(var(--color-picker-color),var(--color-picker-color)),repeating-conic-gradient(var(--color-muted)_0_25%,var(--color-background)_0_50%)_0_0/0.5rem_0.5rem] dark:inset-ring-white/15 forced-colors:border",
         className
       )}
       {...props}
@@ -190,7 +190,7 @@ function ColorPickerEyeDropper({
   return (
     <ColorPickerPrimitive.ColorPickerEyeDropper
       className={mergeClassName(
-        "inline-flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground inset-ring-(length:--hairline) inset-ring-input transition-[color,background-color,box-shadow,scale] duration-150 ease-out-cubic outline-none focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring focus-visible:outline-hidden active:not-disabled:text-foreground disabled:pointer-events-none disabled:opacity-50 data-unsupported:hidden motion-safe:active:not-disabled:scale-96 motion-reduce:transition-none dark:bg-input/30 forced-colors:border [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [@media(hover:hover)]:hover:not-disabled:bg-muted [@media(hover:hover)]:hover:not-disabled:text-foreground",
+        "inline-flex size-(--control-h) shrink-0 items-center justify-center rounded-md bg-control text-control-muted inset-ring-(length:--hairline) inset-ring-control-edge transition-[color,background-color,box-shadow,scale] duration-150 ease-out-cubic outline-none focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring focus-visible:outline-hidden active:not-disabled:text-foreground disabled:pointer-events-none disabled:opacity-50 data-unsupported:hidden motion-safe:active:not-disabled:scale-96 motion-reduce:transition-none forced-colors:border [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [@media(hover:hover)]:hover:not-disabled:bg-control-hover [@media(hover:hover)]:hover:not-disabled:text-foreground",
         className
       )}
       {...props}
@@ -244,7 +244,7 @@ function ColorPickerTrigger({ className, ...props }: ColorPickerTriggerProps) {
   return (
     <PopoverTriggerPrimitive
       className={mergeClassName(
-        "inline-flex h-9 max-w-full min-w-0 shrink-0 items-center gap-2 rounded-md bg-transparent ps-1.5 pe-3 text-sm text-foreground inset-ring-(length:--hairline) inset-ring-input transition-[color,background-color,box-shadow,scale] duration-150 ease-out-cubic outline-none focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50 motion-safe:active:not-disabled:scale-98 motion-reduce:transition-none dark:bg-input/30 forced-colors:border data-open:inset-ring-ring [&>[data-slot=color-picker-swatch]]:size-6 [&>[data-slot=color-picker-swatch]]:rounded-[max(calc(var(--radius-sm)*0.5),calc(var(--radius-md)-var(--spacing)*1.5))] [@media(hover:hover)]:hover:not-disabled:bg-muted/60",
+        "inline-flex h-(--control-h) max-w-full min-w-0 shrink-0 items-center gap-2 rounded-md bg-control ps-1.5 pe-2.5 text-sm text-foreground inset-ring-(length:--hairline) inset-ring-control-edge transition-[color,background-color,box-shadow,scale] duration-150 ease-out-cubic outline-none focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50 motion-safe:active:not-disabled:scale-98 motion-reduce:transition-none forced-colors:border data-open:bg-control-hover [&>[data-slot=color-picker-swatch]]:size-5 [&>[data-slot=color-picker-swatch]]:rounded-[max(calc(var(--radius-sm)*0.5),calc(var(--radius-md)-var(--spacing)*1.5))] [@media(hover:hover)]:hover:not-disabled:bg-control-hover",
         className
       )}
       {...props}
@@ -263,7 +263,7 @@ function ColorPickerContent({
       sideOffset={sideOffset}
       align={align}
       className={mergeClassName(
-        "m-0 flex max-h-(--available-height) w-64 max-w-(--available-width) origin-(--transform-origin) flex-col gap-3 overflow-y-auto overscroll-contain rounded-xl border-0 bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-(length:--hairline) ring-foreground/10 transition-[opacity,scale] duration-150 ease-out-quint outline-none [--color-picker-radius:calc(var(--radius-xl)-var(--spacing)*2.5)] data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-96 motion-safe:data-starting-style:scale-96 motion-reduce:transition-opacity forced-colors:border",
+        "m-0 flex max-h-(--available-height) w-64 max-w-(--available-width) origin-(--transform-origin) flex-col gap-3 overflow-y-auto overscroll-contain rounded-xl border-0 bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-(length:--hairline) ring-popover-edge transition-[opacity,scale] duration-150 ease-out-quint outline-none [--color-picker-radius:calc(var(--radius-xl)-var(--spacing)*2.5)] data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-96 motion-safe:data-starting-style:scale-96 motion-reduce:transition-opacity forced-colors:border",
         className
       )}
       {...props}

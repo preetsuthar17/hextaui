@@ -9,6 +9,7 @@
   "<0>Should I use first name and last name fields?</0> Use one full name field unless a carrier or payment provider requires the split.",
   "<0>Should the country field come first?</0> Yes. It decides which fields exist and what order they go in, so it has to be chosen before the rest makes sense.",
   "<0>What input type should a postal code use?</0> A text input, with `inputMode=\"numeric\"` only for countries whose codes are all digits.",
+  "A US address form with a country dropdown is not international. Per-country fields, postal codes, autofill tokens, address search and errors in React.",
   "A `name` and a `shipping` or `billing` autocomplete token on every input.",
   "A few rules for wiring it up:",
   "Address search",

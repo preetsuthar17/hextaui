@@ -7,6 +7,7 @@ type DocsNavItem = {
 type DocsNavSection = {
   title: string
   badge?: string
+  collapsed?: boolean
   items: DocsNavItem[]
 }
 
@@ -245,7 +246,7 @@ const docsComponents: DocsComponent[] = [
     name: "Input group",
     slug: "input-group",
     description:
-      "An input with icons, text, buttons or a keyboard hint attached, sharing one border and focus ring.",
+      "An input with icons, text, buttons or a keyboard hint attached, sharing one fill and focus ring.",
     category: "forms",
   },
   {
@@ -1020,9 +1021,37 @@ const docsNav: DocsNavSection[] = [
   },
 ]
 
+const docsCategoryNames: Record<DocsCategory, string> = {
+  actions: "Actions",
+  forms: "Forms",
+  overlays: "Overlays",
+  navigation: "Navigation",
+  feedback: "Feedback",
+  "data-display": "Data display",
+  layout: "Layout",
+  chat: "Chat",
+  media: "Media",
+}
+
+const docsSidebar = docsNav
+  .flatMap((section): DocsNavSection[] => {
+    if (section.title === "Components") {
+      return docsCategories.map((category) => ({
+        title: docsCategoryNames[category],
+        items: section.items.filter(
+          (_, index) => docsComponents[index].category === category
+        ),
+      }))
+    }
+    return section.title === "Getting started"
+      ? [section]
+      : [{ ...section, collapsed: true }]
+  })
+  .sort((a, b) => Number(a.collapsed ?? false) - Number(b.collapsed ?? false))
+
 function getDocsPager(
   href: string,
-  items: DocsNavItem[] = docsNav.flatMap((section) => section.items)
+  items: DocsNavItem[] = docsSidebar.flatMap((section) => section.items)
 ) {
   const index = items.findIndex((item) => item.href === href)
 
@@ -1074,6 +1103,7 @@ function getDocsSlug(value: string) {
 
 export {
   docsCategories,
+  docsCategoryNames,
   docsComponents,
   docsEntries,
   docsGuides,
@@ -1082,6 +1112,7 @@ export {
   docsUiSdk,
   docsUtilities,
   docsNav,
+  docsSidebar,
   docsTitles,
   getDocsComponent,
   getDocsExampleHref,

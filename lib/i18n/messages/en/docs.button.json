@@ -17,7 +17,6 @@
   "Feedback on every variant",
   "Filled variants turn green or red when done. `ghost` and `link` only change their text color.",
   "For submit buttons, call `track()` from `useButtonFeedback` in `onSubmit` and spread `buttonProps` on the button. Remove the @ to see the error.",
-  "Forms",
   "Icon buttons",
   "Icon sizes swap only the icon for each state and keep their square shape. The aria-label stays the accessible name.",
   "Icons and state labels follow the reading direction.",

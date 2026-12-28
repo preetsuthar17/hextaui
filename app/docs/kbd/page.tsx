@@ -72,8 +72,8 @@ export default function Page() {
           title="Variants"
           description={
             <>
-              <DocsCode>keycap</DocsCode> has a hairline edge and a 1px lip so
-              it reads as a physical key. <DocsCode>flat</DocsCode> is a quiet
+              <DocsCode>keycap</DocsCode> has a soft fill and dips by 1px while
+              pressed, like a physical key. <DocsCode>flat</DocsCode> is a quiet
               fill for dense places like menus.
             </>
           }

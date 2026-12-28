@@ -8,7 +8,6 @@
   "A grouped list of people. Separators start where the text starts, whatever sits in the media slot, so they line up under the names.": "Eine gruppierte Liste von Personen. Trennlinien beginnen dort, wo der Text beginnt, egal was im Media-Slot sitzt, sodass sie unter den Namen fluchten.",
   "A hairline with role=\"separator\".": "Eine Haarlinie mit role=\"separator\".",
   "A trailing chevron that nudges toward the reading direction when its item is hovered. Accepts every Tabler icon prop.": "Ein nachgestellter Chevron, der sich beim Hovern seines Eintrags in Leserichtung schiebt. Akzeptiert jede Tabler-Icon-Prop.",
-  "Actions": "Aktionen",
   "Clamped to one line.": "Auf eine Zeile begrenzt.",
   "Clamped to two lines.": "Auf zwei Zeilen begrenzt.",
   "Corner radius of a grouped surface. The first and last items follow it.": "Eckenradius einer gruppierten Fläche. Der erste und der letzte Eintrag folgen ihm.",

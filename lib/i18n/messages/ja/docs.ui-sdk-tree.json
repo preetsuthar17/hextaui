@@ -24,7 +24,6 @@
   "Moves to the first or last visible item.": "最初または最後の表示中の項目に移動します。",
   "Moves to the next or previous visible item.": "次または前の表示中の項目に移動します。",
   "Multiple selection": "複数選択",
-  "Navigation": "ナビゲーション",
   "Opens a branch and everything inside it.": "枝とその中身をすべて開きます。",
   "Opens a branch, or moves to its first child.": "枝を開くか、最初の子に移動します。",
   "Opens every branch beside the focused one.": "フォーカス中の枝と同じ階層の枝をすべて開きます。",

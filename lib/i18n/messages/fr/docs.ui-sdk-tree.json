@@ -24,7 +24,6 @@
   "Moves to the first or last visible item.": "Passe au premier ou dernier élément visible.",
   "Moves to the next or previous visible item.": "Passe à l’élément visible suivant ou précédent.",
   "Multiple selection": "Sélection multiple",
-  "Navigation": "Navigation",
   "Opens a branch and everything inside it.": "Ouvre une branche et tout ce qu’elle contient.",
   "Opens a branch, or moves to its first child.": "Ouvre une branche ou passe à son premier enfant.",
   "Opens every branch beside the focused one.": "Ouvre toutes les branches voisines de celle ciblée.",

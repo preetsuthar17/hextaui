@@ -2,7 +2,6 @@
   "A disabled cropper can’t be focused or changed, and its zoom and buttons are disabled.": "無効なクロッパーはフォーカスも変更もできず、ズームとボタンも無効になります。",
   "A native range input from 1, the largest crop, to `maxZoom`.": "1（最大のクロップ）から `maxZoom` までのネイティブの range input。",
   "An image cropper on Vercel's UI SDK with a resizable selection, aspect ratios, a round avatar frame, zoom, rotate and flip.": "Vercel の UI SDK 上の画像クロッパー。サイズ変更できる選択範囲、縦横比、丸いアバター枠、ズーム、回転、反転に対応します。",
-  "Component": "コンポーネント",
   "Crop a photo from a file input with an object URL. Give the cropper a `key` so a new photo starts a fresh crop.": "ファイル入力の写真をオブジェクト URL でクロップします。新しい写真で最初からやり直せるよう、クロッパーに `key` を付けます。",
   "Defaults to an icon with an English label.": "既定は英語ラベル付きのアイコンです。",
   "Defaults to an icon with the label Rotate. With children it’s a small text button.": "既定は Rotate というラベルのアイコンです。子を渡すと小さなテキストボタンになります。",

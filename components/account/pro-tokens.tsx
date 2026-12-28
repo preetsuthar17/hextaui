@@ -6,6 +6,13 @@ import { IconKey } from "@tabler/icons-react"
 import { DocsCopyButton } from "@/components/docs/docs-copy-button"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -31,12 +38,14 @@ const registrySnippet = `"registries": {
 
 function Snippet({ label, value }: { label: string; value: string }) {
   return (
-    <figure className="min-w-0 overflow-hidden rounded-xl border bg-muted">
-      <figcaption className="flex h-10 items-center justify-between gap-2 border-b ps-4 pe-1 font-mono text-xs text-muted-foreground">
+    <figure className="min-w-0 overflow-hidden rounded-xl bg-stage">
+      <figcaption className="flex h-10 items-center justify-between gap-2 ps-4 pe-1 font-mono text-xs text-muted-foreground">
         <span className="truncate">{label}</span>
         <DocsCopyButton value={value} label={`Copy ${label}`} />
       </figcaption>
-      <pre className="overflow-x-auto p-4 font-mono text-sm">{value}</pre>
+      <pre className="no-scrollbar scroll-fade-x overflow-x-auto px-4 pt-1 pb-4 font-mono text-sm">
+        {value}
+      </pre>
     </figure>
   )
 }
@@ -83,86 +92,93 @@ function ProTokens() {
   }
 
   return (
-    <section className="flex flex-col gap-5">
-      <div className="flex flex-col gap-1">
-        <h2 className="font-medium">Install with the shadcn CLI</h2>
-        <p className="text-sm text-muted-foreground">
+    <Card render={<section />}>
+      <CardHeader>
+        <CardTitle render={<h2 />}>Install with the shadcn CLI</CardTitle>
+        <CardDescription>
           Add the Pro registry to your <code>components.json</code>, put a token
           in <code>.env.local</code> as <code>HEXTAUI_PRO_TOKEN</code>, then run{" "}
           <code>npx shadcn add @hextaui-pro/&lt;block&gt;</code>.
-        </p>
-      </div>
-      <Snippet label="components.json" value={registrySnippet} />
-      {created ? (
-        <Alert>
-          <IconKey />
-          <AlertTitle>Copy your token now</AlertTitle>
-          <AlertDescription>
-            It won’t be shown again. Keep it out of version control.
-          </AlertDescription>
-        </Alert>
-      ) : null}
-      {created ? (
-        <Snippet label=".env.local" value={`HEXTAUI_PRO_TOKEN=${created}`} />
-      ) : null}
-      <form
-        className="flex items-end gap-2"
-        onSubmit={(event) => event.preventDefault()}
-      >
-        <Field className="flex-1">
-          <FieldLabel>Token name</FieldLabel>
-          <Input
-            value={name}
-            maxLength={60}
-            placeholder="Work laptop"
-            onChange={(event) => setName(event.target.value)}
-          />
-        </Field>
-        <Button
-          type="submit"
-          variant="outline"
-          feedback
-          successLabel="Created"
-          errorLabel={(error) =>
-            error instanceof Error ? error.message : "Failed"
-          }
-          onClick={create}
-        >
-          Create token
-        </Button>
-      </form>
-      {tokens === null ? (
-        <Skeleton className="h-12 w-full" />
-      ) : tokens.length > 0 ? (
-        <ul className="flex flex-col divide-y rounded-xl border">
-          {tokens.map((token) => (
-            <li
-              key={token.id}
-              className="flex items-center justify-between gap-4 px-4 py-3 text-sm"
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-col gap-5">
+          <Snippet label="components.json" value={registrySnippet} />
+          {created ? (
+            <Alert>
+              <IconKey />
+              <AlertTitle>Copy your token now</AlertTitle>
+              <AlertDescription>
+                It won’t be shown again. Keep it out of version control.
+              </AlertDescription>
+            </Alert>
+          ) : null}
+          {created ? (
+            <Snippet
+              label=".env.local"
+              value={`HEXTAUI_PRO_TOKEN=${created}`}
+            />
+          ) : null}
+          <form
+            className="flex items-end gap-2"
+            onSubmit={(event) => event.preventDefault()}
+          >
+            <Field className="flex-1">
+              <FieldLabel>Token name</FieldLabel>
+              <Input
+                value={name}
+                maxLength={60}
+                placeholder="Work laptop"
+                onChange={(event) => setName(event.target.value)}
+              />
+            </Field>
+            <Button
+              type="submit"
+              variant="outline"
+              feedback
+              successLabel="Created"
+              errorLabel={(error) =>
+                error instanceof Error ? error.message : "Failed"
+              }
+              onClick={create}
             >
-              <div className="flex min-w-0 flex-col gap-0.5">
-                <span className="truncate font-medium">{token.name}</span>
-                <span className="truncate font-mono text-xs text-muted-foreground">
-                  {token.hint} · created{" "}
-                  {dateFormat.format(new Date(token.createdAt))}
-                  {token.lastUsedAt
-                    ? ` · last used ${dateFormat.format(new Date(token.lastUsedAt))}`
-                    : " · never used"}
-                </span>
-              </div>
-              <Button
-                variant="ghost"
-                size="sm"
-                feedback
-                onClick={() => revoke(token.id)}
-              >
-                Revoke
-              </Button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </section>
+              Create token
+            </Button>
+          </form>
+          {tokens === null ? (
+            <Skeleton className="h-12 w-full" />
+          ) : tokens.length > 0 ? (
+            <ul className="flex flex-col divide-y">
+              {tokens.map((token) => (
+                <li
+                  key={token.id}
+                  className="flex items-center justify-between gap-4 py-3 text-sm first:pt-0 last:pb-0"
+                >
+                  <div className="flex min-w-0 flex-col gap-0.5">
+                    <span className="truncate font-medium">{token.name}</span>
+                    <span className="truncate font-mono text-xs text-muted-foreground">
+                      {token.hint} · created{" "}
+                      {dateFormat.format(new Date(token.createdAt))}
+                      {token.lastUsedAt
+                        ? ` · last used ${dateFormat.format(new Date(token.lastUsedAt))}`
+                        : " · never used"}
+                    </span>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    feedback
+                    onClick={() => revoke(token.id)}
+                  >
+                    Revoke
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 

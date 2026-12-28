@@ -1,30 +1,25 @@
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
 export function CardVariants() {
   return (
     <div className="grid w-full gap-4 sm:grid-cols-3">
-      <Card>
+      <Card size="sm">
         <CardHeader>
           <CardTitle>Default</CardTitle>
-          <CardDescription>Hairline ring and a soft shadow.</CardDescription>
         </CardHeader>
+        <CardContent>Content is raised inside a tray.</CardContent>
       </Card>
-      <Card variant="outline">
+      <Card variant="plain" size="sm">
         <CardHeader>
-          <CardTitle>Outline</CardTitle>
-          <CardDescription>Ring only, no fill, no shadow.</CardDescription>
+          <CardTitle>Plain</CardTitle>
         </CardHeader>
+        <CardContent>One soft fill for everything.</CardContent>
       </Card>
-      <Card variant="muted">
+      <Card variant="muted" size="sm">
         <CardHeader>
           <CardTitle>Muted</CardTitle>
-          <CardDescription>Filled surface for quiet sections.</CardDescription>
         </CardHeader>
+        <CardContent>A solid fill for quiet sections.</CardContent>
       </Card>
     </div>
   )

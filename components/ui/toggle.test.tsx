@@ -121,8 +121,8 @@ describe("Toggle", () => {
     const toggle = screen.getByRole("button", { name: "Bold" })
     expect(toggle.getAttribute("data-variant")).toBe("outline")
     expect(toggle.getAttribute("data-size")).toBe("sm")
-    expect(toggle.className).toContain("inset-ring-border")
-    expect(toggle.className).toContain("h-8")
+    expect(toggle.className).toContain("inset-ring-control-edge")
+    expect(toggle.className).toContain("h-[calc(var(--control-h)-0.25rem)]")
   })
 
   it("defaults variant and size", () => {
@@ -130,14 +130,14 @@ describe("Toggle", () => {
     const toggle = screen.getByRole("button", { name: "Bold" })
     expect(toggle.getAttribute("data-variant")).toBe("default")
     expect(toggle.getAttribute("data-size")).toBe("default")
-    expect(toggle.className).toContain("h-9")
+    expect(toggle.className).toContain("h-(--control-h)")
   })
 
   it("lets className override base classes", () => {
     render(<Toggle aria-label="Bold" className="h-12" />)
     const toggle = screen.getByRole("button", { name: "Bold" })
     expect(toggle.className).toContain("h-12")
-    expect(toggle.className).not.toContain("h-9")
+    expect(toggle.className).not.toContain("h-(--control-h)")
   })
 
   it("supports a function className that sees the state", () => {
@@ -149,7 +149,7 @@ describe("Toggle", () => {
     )
     const toggle = screen.getByRole("button", { name: "Bold" })
     expect(toggle.className).toContain("is-off")
-    expect(toggle.className).toContain("h-9")
+    expect(toggle.className).toContain("h-(--control-h)")
     fireEvent.click(toggle)
     expect(toggle.className).toContain("is-on")
   })
@@ -217,7 +217,9 @@ describe("Toggle", () => {
   })
 
   it("exports toggleVariants for composition", () => {
-    expect(toggleVariants()).toContain("h-9")
-    expect(toggleVariants({ variant: "outline", size: "lg" })).toContain("h-10")
+    expect(toggleVariants()).toContain("h-(--control-h)")
+    expect(toggleVariants({ variant: "outline", size: "lg" })).toContain(
+      "h-[calc(var(--control-h)+0.25rem)]"
+    )
   })
 })

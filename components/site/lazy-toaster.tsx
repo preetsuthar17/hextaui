@@ -5,9 +5,7 @@ import * as React from "react"
 type ToastModule = typeof import("@/components/ui/toast")
 
 function LazyToaster() {
-  const [toastModule, setToastModule] = React.useState<ToastModule | null>(
-    null
-  )
+  const [toastModule, setToastModule] = React.useState<ToastModule | null>(null)
 
   React.useEffect(() => {
     let live = true

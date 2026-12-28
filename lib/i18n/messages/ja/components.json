@@ -41,7 +41,6 @@
   "Markdown rendering for AI answers. Handles streaming without half-typed syntax, tables you can copy and inline citations.": "AI の回答向けの Markdown レンダリング。書きかけの記法を見せないストリーミング、コピーできる表、インライン引用に対応します。",
   "Nested, expandable rows for files and hierarchies, with indent guides, connector lines, cascading checkboxes, typeahead and full keyboard support.": "ファイルや階層向けの、ネストされた展開可能な行。インデントガイド、コネクター線、連動するチェックボックス、先頭文字検索、完全なキーボード操作に対応しています。",
   "One-time code slots that take typing, paste and SMS autofill, with an opt-in animation that cascades codes in and a status for verifying.": "入力、貼り付け、SMS のオートフィルに対応したワンタイムコードのスロット。コードが連鎖して入るオプトインのアニメーションと、検証中のステータスを備えています。",
-  "Open source": "オープンソース",
   "Other categories": "ほかのカテゴリ",
   "Pick a value or a range by dragging, tapping the track or using the keys, with jumps that glide and an optional value bubble.": "ドラッグ、トラックのタップ、キー操作で値や範囲を選びます。ジャンプは滑らかに動き、値のバブルは任意で表示できます。",
   "Pick one option from a set, with a dot that hands off between choices and cards whose selection ring slides to the new pick.": "一組の中から1つの選択肢を選びます。ドットは選択肢間で受け渡され、カードでは選択リングが新しい選択先へスライドします。",

@@ -62,8 +62,8 @@ export default function Page() {
           title="Outline"
           description={
             <>
-              <DocsCode>{'variant="outline"'}</DocsCode> adds a border and a
-              surface, for toggles that sit on their own.
+              <DocsCode>{'variant="outline"'}</DocsCode> adds a soft fill, for
+              toggles that sit on their own.
             </>
           }
         >

@@ -1,10 +1,10 @@
 import Image from "next/image"
 import Link from "@/components/site/link"
 import { IconBrandX } from "@tabler/icons-react"
-import { cn } from "cn"
 
 import { legalPages } from "@/components/legal/legal-page"
 import { CookieSettingsButton } from "@/components/site/cookie-consent"
+import { FooterReveal } from "@/components/site/footer-reveal"
 import { GithubLogo } from "@/components/site/github-logo"
 import { LocaleSwitcher } from "@/components/site/locale-switcher"
 import { Chrome } from "@/lib/i18n/chrome"
@@ -28,11 +28,8 @@ const groups = [
     title: "Resources",
     pages: [
       { href: "/blog", title: "Blog" },
-      { href: "/tools", title: "Tools" },
       { href: "/compare", title: "Compare" },
-      { href: "/research", title: "Research" },
       { href: "/docs/mcp", title: "MCP server" },
-      { href: "/sponsor", title: "Sponsor" },
     ],
   },
   {
@@ -41,7 +38,6 @@ const groups = [
     pages: [
       { href: "/about", title: "About" },
       { href: "/contact", title: "Contact" },
-      ...legalPages,
     ],
   },
 ]
@@ -51,70 +47,26 @@ const socials = [
   { href: siteRepository, label: "GitHub", icon: GithubLogo },
 ]
 
-const linkClassName = "site-footer-link"
-
-function SiteFooter({ className }: { className?: string }) {
+function SiteFooter() {
   return (
-    <footer className={cn("border-t", className)}>
-      <div className="frame-width px-4 pt-16 pb-12 sm:px-8 sm:pt-20 sm:pb-10">
-        <div className="mx-auto flex w-full max-w-252 flex-col gap-12 lg:flex-row lg:justify-between lg:gap-16">
-          <div className="flex shrink-0 flex-col items-start gap-6 lg:w-53">
+    <FooterReveal>
+      <div className="frame-width pt-16 sm:pt-24">
+        <div className="mx-auto flex w-full max-w-252 flex-col gap-12 lg:flex-row lg:justify-between">
+          <div className="flex flex-col items-start gap-5">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-md font-display text-lg font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden"
+              className="inline-flex items-center gap-2 self-start rounded-md font-display text-xl font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden"
             >
               <Image
                 src="/hextaui-logo.svg"
                 alt=""
-                width={22}
-                height={22}
+                width={24}
+                height={24}
                 unoptimized
-                className="size-5.5"
+                className="size-6"
               />
               {siteName}
             </Link>
-            <p className="marketing-small text-sm/[1.375rem] font-medium text-foreground/75">
-              <Chrome>Ship your AI app’s chat UI in days, not weeks.</Chrome>
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 sm:gap-x-18 lg:w-188">
-            {groups.map((group) => (
-              <nav
-                key={group.id}
-                aria-labelledby={group.id}
-                className="flex flex-col gap-5"
-              >
-                <p
-                  id={group.id}
-                  className="text-xs/[1.125rem] font-medium text-muted-foreground"
-                >
-                  <Chrome>{group.title}</Chrome>
-                </p>
-                <ul className="flex flex-col items-start gap-2">
-                  {group.pages.map((page) => (
-                    <li key={page.href}>
-                      <Link href={page.href} className={linkClassName}>
-                        <Chrome>{page.title}</Chrome>
-                      </Link>
-                    </li>
-                  ))}
-                  {group.id === "footer-company" ? (
-                    <li>
-                      <CookieSettingsButton
-                        className={cn(
-                          linkClassName,
-                          "cursor-pointer disabled:cursor-default"
-                        )}
-                      />
-                    </li>
-                  ) : null}
-                </ul>
-              </nav>
-            ))}
-          </div>
-        </div>
-        <div className="mx-auto mt-16 flex w-full max-w-252 flex-col gap-6 border-t pt-8 sm:mt-20 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-col gap-4">
             <p className="text-xs/[1.125rem] text-muted-foreground">
               © {new Date().getFullYear()} {siteName}.{" "}
               <Chrome>Open source under the MIT license.</Chrome>
@@ -135,13 +87,49 @@ function SiteFooter({ className }: { className?: string }) {
               ))}
             </ul>
           </div>
-          <LocaleSwitcher
-            className="flex flex-wrap gap-x-4 gap-y-1 text-xs/[1.125rem]"
-            linkClassName="site-footer-link site-footer-meta"
-          />
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:w-120">
+            {groups.map((group) => (
+              <nav
+                key={group.id}
+                aria-labelledby={group.id}
+                className="flex flex-col gap-4"
+              >
+                <p id={group.id} className="text-sm text-muted-foreground">
+                  <Chrome>{group.title}</Chrome>
+                </p>
+                <ul className="flex flex-col items-start gap-2.5">
+                  {group.pages.map((page) => (
+                    <li key={page.href}>
+                      <Link href={page.href} className="site-footer-link">
+                        <Chrome>{page.title}</Chrome>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+        </div>
+        <div className="mx-auto mt-16 flex w-full max-w-252 flex-wrap items-center justify-between gap-x-4 gap-y-6 text-xs/[1.125rem] sm:mt-24">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+            {legalPages.map((page) => (
+              <Link
+                key={page.href}
+                href={page.href}
+                className="site-footer-link site-footer-meta"
+              >
+                <Chrome>{page.title}</Chrome>
+              </Link>
+            ))}
+            <CookieSettingsButton className="site-footer-link site-footer-meta cursor-pointer disabled:cursor-default" />
+          </div>
+          <LocaleSwitcher />
         </div>
       </div>
-    </footer>
+      <div aria-hidden="true" className="footer-wordmark">
+        {siteName}
+      </div>
+    </FooterReveal>
   )
 }
 

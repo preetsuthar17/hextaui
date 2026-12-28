@@ -5,6 +5,7 @@ import { DocsSection } from "@/components/docs/docs-content"
 import { DocsPage } from "@/components/docs/docs-page"
 import { pageMetadata } from "@/lib/metadata"
 
+import { ControlStates } from "./control-states"
 import { StressDemos } from "./stress-demos"
 
 const columnsCode = `"use client"
@@ -52,6 +53,7 @@ export default function Page() {
       title="Stress"
       description="Every component with worst-case data: unbroken strings, long emails and URLs, emoji, RTL, CJK, empty labels and huge lists."
     >
+      <ControlStates />
       <StressDemos />
       <DocsSection title="Code block">
         <DocsCodeBlock

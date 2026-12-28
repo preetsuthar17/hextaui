@@ -119,10 +119,10 @@ export default async function Page() {
 
       <DocsHeading id="theme">Theme</DocsHeading>
       <DocsParagraph>
-        Components use a few tokens on top of shadcn/ui: status colors, easing
-        curves, a hairline border width and the keyframes they animate with. The
-        CLI adds them for you. When copying files by hand, add this to your
-        global CSS once.
+        Components use a few tokens on top of shadcn/ui: status colors, control
+        fills, easing curves, a hairline border width and the keyframes they
+        animate with. The CLI adds them for you. When copying files by hand, add
+        this to your global CSS once.
       </DocsParagraph>
       <DocsCodeBlock
         className="mt-4"

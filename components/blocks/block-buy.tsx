@@ -131,7 +131,7 @@ function BlockBuyBar({
         </p>
       }
     >
-      <div className="flex flex-col gap-3 rounded-xl border px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <div className="flex flex-col gap-3 rounded-xl bg-panel px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <p className="min-w-0 text-sm text-pretty text-muted-foreground">
           <span className="font-medium text-foreground">
             {free ? c("Free to install") : c("Part of HextaUI Pro")}

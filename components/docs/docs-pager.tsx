@@ -19,7 +19,7 @@ function DocsPagerLink({
     <Link
       href={item.href}
       className={cn(
-        "group/pager flex min-w-0 flex-1 flex-col gap-1 rounded-lg border px-4 py-3 transition-colors duration-150 ease-out-cubic outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden motion-reduce:transition-none",
+        "group/pager flex min-w-0 flex-1 flex-col gap-1 rounded-lg bg-panel px-4 py-3 transition-colors duration-150 ease-out-cubic outline-none hover:bg-control focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden motion-reduce:transition-none",
         next && "items-end text-end"
       )}
     >

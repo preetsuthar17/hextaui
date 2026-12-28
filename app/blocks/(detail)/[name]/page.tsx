@@ -74,7 +74,6 @@ export default async function Page({ params }: PageProps<"/blocks/[name]">) {
       title={block.title}
       description={block.description}
       navItems={blocksNavItems}
-      note={<BlockGlance block={block} />}
       actions={
         block.free ? null : (
           <UnlessPro>
@@ -120,14 +119,6 @@ export default async function Page({ params }: PageProps<"/blocks/[name]">) {
           free={block.free}
         />
       </div>
-
-      {overview?.length ? (
-        <DocsSection title="Overview">
-          {overview.map((paragraph) => (
-            <DocsParagraph key={paragraph}>{paragraph}</DocsParagraph>
-          ))}
-        </DocsSection>
-      ) : null}
 
       {block.free ? (
         <DocsSection title="Installation">
@@ -249,6 +240,14 @@ export default async function Page({ params }: PageProps<"/blocks/[name]">) {
         </DocsRelated>
       ) : null}
 
+      {overview?.length ? (
+        <DocsSection title="Overview">
+          {overview.map((paragraph) => (
+            <DocsParagraph key={paragraph}>{paragraph}</DocsParagraph>
+          ))}
+        </DocsSection>
+      ) : null}
+
       {block.usage.length > 0 ? (
         <DocsSection title="Usage">
           {block.usage.map((example) => (
@@ -304,16 +303,6 @@ export default async function Page({ params }: PageProps<"/blocks/[name]">) {
         </DocsSection>
       ) : null}
 
-      <DocsRelated
-        title="Built with"
-        description={t(
-          "The free HextaUI components {title} is made from. Each one installs on its own.",
-          { title: block.title }
-        )}
-        links={getBlockComponents(block.name)}
-        variant="names"
-      />
-
       <DocsSection
         title="Code"
         description={t(
@@ -332,6 +321,18 @@ export default async function Page({ params }: PageProps<"/blocks/[name]">) {
           count={proBlocks.length}
         />
       </DocsSection>
+
+      <BlockGlance block={block} />
+
+      <DocsRelated
+        title="Built with"
+        description={t(
+          "The free HextaUI components {title} is made from. Each one installs on its own.",
+          { title: block.title }
+        )}
+        links={getBlockComponents(block.name)}
+        variant="names"
+      />
     </DocsPage>
   )
 }

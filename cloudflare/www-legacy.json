@@ -213,8 +213,41 @@
       "status_code": 301,
       "preserve_query_string": true,
       "include_subdomains": false,
+      "source_url": "www.hextaui.com/sponsor",
+      "target_url": "https://hextaui.com/",
+      "subpath_matching": false,
+      "preserve_path_suffix": false
+    }
+  },
+  {
+    "redirect": {
+      "status_code": 301,
+      "preserve_query_string": true,
+      "include_subdomains": false,
       "source_url": "www.hextaui.com/sponsors",
-      "target_url": "https://hextaui.com/sponsor",
+      "target_url": "https://hextaui.com/",
+      "subpath_matching": false,
+      "preserve_path_suffix": false
+    }
+  },
+  {
+    "redirect": {
+      "status_code": 301,
+      "preserve_query_string": true,
+      "include_subdomains": false,
+      "source_url": "www.hextaui.com/tools",
+      "target_url": "https://hextaui.com/components",
+      "subpath_matching": false,
+      "preserve_path_suffix": false
+    }
+  },
+  {
+    "redirect": {
+      "status_code": 301,
+      "preserve_query_string": true,
+      "include_subdomains": false,
+      "source_url": "www.hextaui.com/research",
+      "target_url": "https://hextaui.com/components",
       "subpath_matching": false,
       "preserve_path_suffix": false
     }

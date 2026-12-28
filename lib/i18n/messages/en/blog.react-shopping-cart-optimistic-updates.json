@@ -7,6 +7,7 @@
   "<0>Should cart updates be optimistic?</0> Yes for quantity and remove, as long as the server's cart replaces yours after every change and failures roll back with a reason.",
   "<0>Undo or a confirmation dialog when removing an item?</0> Undo. It is faster when people mean it and just as safe when they don't.",
   "<0>Use the same subtotal as the server.</0> If free shipping is calculated after discounts, the bar must be too, or the bar says you qualify and checkout charges shipping.",
+  "A React cart that feels instant and stays correct: money in minor units, optimistic quantities with rollback, merged requests, undo and free shipping progress.",
   "A cart can sit in a tab for days. When it is loaded again, the server should mark lines whose price changed since they were added (\"Price dropped to $58\") and lines that sold out. A sold-out line blocks checkout until it is removed, and the reason sits on the line itself, not in a toast.",
   "A confirm dialog on remove adds a step to every removal to protect against the rare mistake. Undo protects against the same mistake and costs nothing when there isn't one.",
   "A free shipping bar that tells the truth",

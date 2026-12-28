@@ -85,6 +85,24 @@ FONTS = [
         "core_categories": set(),
     },
     {
+        "name": "open-runde",
+        "export": "fontDisplay",
+        "source": "OpenRunde-Semibold.woff2",
+        "family": "OpenRunde",
+        "variable": "--font-open-runde",
+        "fallback": ["Open Runde Fallback"],
+        "features": ["kern", "locl"],
+        "minimum": {},
+        "hinting": True,
+        "coverage": parse_ranges("U+20-AC,U+AE-200A,U+200C-2FFF"),
+        "core": parse_ranges(
+            "U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+304,U+308,U+2002,U+2009,"
+            "U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,"
+            "U+20AC,U+20B9,U+2122,U+2190-2193,U+2212"
+        ),
+        "core_categories": set(),
+    },
+    {
         "name": "paper-mono",
         "export": "fontMono",
         "source": "PaperMono.woff2",
@@ -187,8 +205,10 @@ def build(config, codepoints):
         table.cmap = {c: glyph for c, glyph in table.cmap.items() if c in codepoints}
     for axis, minimum in config["minimum"].items():
         font = clip_minimum(font, axis, minimum)
-    font["fvar"].instances = []
-    axis_names = {axis.axisNameID for axis in font["fvar"].axes}
+    axis_names = set()
+    if "fvar" in font:
+        font["fvar"].instances = []
+        axis_names = {axis.axisNameID for axis in font["fvar"].axes}
     font["name"].names = [n for n in font["name"].names if n.nameID < 256 or n.nameID in axis_names]
     font["head"].modified = modified
     for field, value in bounds.items():
@@ -266,9 +286,12 @@ def verify(config, name, data, codepoints, source_data):
             problems.append(f"still has {table.strip()}")
     if config["hinting"] and ("prep" in source) != ("prep" in font):
         problems.append("lost the prep program")
-    if font["fvar"].instances:
+    if ("fvar" in font) != ("fvar" in source):
+        problems.append("lost its axes")
+    font_axes = font["fvar"].axes if "fvar" in font else []
+    if "fvar" in font and font["fvar"].instances:
         problems.append("still has named instances")
-    for axis in font["fvar"].axes:
+    for axis in font_axes:
         original = next(a for a in source["fvar"].axes if a.axisTag == axis.axisTag)
         expected = (config["minimum"].get(axis.axisTag, original.minValue), original.defaultValue, original.maxValue)
         if (axis.minValue, axis.defaultValue, axis.maxValue) != expected:
@@ -293,7 +316,7 @@ def verify(config, name, data, codepoints, source_data):
             problems.append("glyphs still carry instructions")
     subset_font = harfbuzz_font(data)
     source_font = harfbuzz_font(source_data)
-    axes = {a.axisTag: a for a in font["fvar"].axes}
+    axes = {a.axisTag: a for a in font_axes}
     grid = [{}]
     for tag, axis in axes.items():
         values = sorted({axis.minValue, axis.defaultValue, (axis.minValue + axis.maxValue) / 2, axis.maxValue})
@@ -390,8 +413,11 @@ def main():
             needed = sum(1 for chars in pages.values() if chars & codepoints)
             print(f"{file}: {len(data):,} bytes, {len(codepoints)} characters, {needed} of {len(pages)} pages contain one")
         source = TTFont(io.BytesIO(source_data))
-        weight = next(a for a in source["fvar"].axes if a.axisTag == "wght")
-        entry["weight"] = f"{int(config['minimum'].get('wght', weight.minValue))} {int(weight.maxValue)}"
+        if "fvar" in source:
+            weight = next(a for a in source["fvar"].axes if a.axisTag == "wght")
+            entry["weight"] = f"{int(config['minimum'].get('wght', weight.minValue))} {int(weight.maxValue)}"
+        else:
+            entry["weight"] = str(source["OS/2"].usWeightClass)
         entries.append(entry)
     module = module_source(entries)
     if args.check:

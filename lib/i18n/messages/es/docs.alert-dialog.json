@@ -28,7 +28,6 @@
   "Focus starts on <l0/>, the least destructive choice. Pass `initialFocus` to change it.": "El foco empieza en <l0/>, la opción menos destructiva. Pasa `initialFocus` para cambiarlo.",
   "How many dialogs are open on top of this one.": "Cuántos diálogos están abiertos encima de este.",
   "Keeps the dialog open on backdrop clicks.": "Mantiene el diálogo abierto al hacer clic en el fondo.",
-  "Media": "Media",
   "Moves between the footer buttons and wraps around. Left and right follow the reading direction.": "Se mueve entre los botones del pie y da la vuelta al llegar al final. Izquierda y derecha siguen la dirección de lectura.",
   "Moves focus between controls. Focus stays inside.": "Mueve el foco entre los controles. El foco permanece dentro.",
   "Not called for closes blocked by a pending action.": "No se llama en los cierres bloqueados por una acción pendiente.",

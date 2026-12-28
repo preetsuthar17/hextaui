@@ -138,7 +138,7 @@ export default function Page() {
         <DocsExample
           file="input-group/icon"
           title="Icon"
-          description="Icons sit inside the border on either side. Clicking an icon focuses the input, so the whole group feels like one field."
+          description="Icons sit inside the field on either side. Clicking an icon focuses the input, so the whole group feels like one field."
         >
           <InputGroupIcon />
         </DocsExample>

@@ -81,7 +81,7 @@ function DocsCode({ className, ...props }: React.ComponentProps<"code">) {
   return (
     <code
       className={cn(
-        "rounded-sm bg-muted px-1 py-0.5 font-mono text-sm text-foreground",
+        "rounded-sm bg-control px-1 py-0.5 font-mono text-sm text-foreground",
         className
       )}
       {...props}

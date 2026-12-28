@@ -81,7 +81,7 @@ export default function Page() {
         <DocsExample
           file="accordion/outline"
           title="Outline"
-          description="Items share one bordered surface, with the outer corners rounded."
+          description="Items share one filled surface, with the outer corners rounded."
         >
           <AccordionOutline />
         </DocsExample>
@@ -95,7 +95,7 @@ export default function Page() {
         <DocsExample
           file="accordion/ghost"
           title="Ghost"
-          description="No borders. Triggers get a soft fill on hover and when open."
+          description="No fill at rest. Triggers get a soft fill on hover and when open."
         >
           <AccordionGhost />
         </DocsExample>

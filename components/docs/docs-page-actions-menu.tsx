@@ -2,13 +2,14 @@
 
 import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
-import { IconMarkdown } from "@tabler/icons-react"
+import { IconCopy, IconMarkdown } from "@tabler/icons-react"
 
 import { assistants, IconV0 } from "@/components/docs/docs-page-actions"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
+  DropdownMenuItem,
   DropdownMenuSeparator,
   dropdownMenuItemVariants,
 } from "@/components/ui/dropdown-menu"
@@ -18,12 +19,14 @@ import { absoluteUrl } from "@/lib/site"
 function DocsPageActionsMenu({
   open,
   onOpenChange,
+  onCopy,
   anchor,
   markdownHref,
   registryHref,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
+  onCopy: () => void
   anchor: React.RefObject<HTMLButtonElement | null>
   markdownHref: string
   registryHref?: string
@@ -43,6 +46,10 @@ function DocsPageActionsMenu({
         className="min-w-48"
       >
         <DropdownMenuGroup>
+          <DropdownMenuItem onClick={onCopy}>
+            <IconCopy />
+            {c("Copy as Markdown")}
+          </DropdownMenuItem>
           <MenuPrimitive.LinkItem
             href={markdownHref}
             target="_blank"

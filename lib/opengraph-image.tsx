@@ -43,14 +43,14 @@ let assets: ReturnType<typeof loadAssets> | undefined
 async function loadAssets() {
   const [medium, semibold, logo, hero] = await Promise.all([
     asset("InterDisplay-Medium.ttf"),
-    asset("InterDisplay-SemiBold.ttf"),
+    asset("OpenRunde-SemiBold.otf"),
     asset("logo.png"),
     asset("hero-background.jpg"),
   ])
   return {
     fonts: [
       { name: "Inter Display", data: medium, weight: 500 as const },
-      { name: "Inter Display", data: semibold, weight: 600 as const },
+      { name: "Open Runde", data: semibold, weight: 600 as const },
     ],
     logo: dataUrl(logo, "image/png"),
     hero: dataUrl(hero, "image/jpeg"),
@@ -134,8 +134,9 @@ function Hero({
           width: "100%",
           marginTop: 30,
           fontSize: size,
+          fontFamily: "Open Runde",
           fontWeight: 600,
-          letterSpacing: "-0.045em",
+          letterSpacing: "-0.035em",
           lineHeight: 1.02,
         }}
       >
@@ -192,6 +193,7 @@ function Hero({
           gap: 12,
           color: colors.ink,
           fontSize: 24,
+          fontFamily: "Open Runde",
           fontWeight: 600,
           letterSpacing: "-0.02em",
         }}
@@ -225,6 +227,7 @@ function Slab({ image, logo }: { image: OgImage; logo: string }) {
           alignItems: "center",
           justifyContent: "space-between",
           fontSize: 32,
+          fontFamily: "Open Runde",
           fontWeight: 600,
           letterSpacing: "-0.03em",
         }}
@@ -252,8 +255,9 @@ function Slab({ image, logo }: { image: OgImage; logo: string }) {
         <div
           style={{
             fontSize: slabTitleSize(title),
+            fontFamily: "Open Runde",
             fontWeight: 600,
-            letterSpacing: "-0.05em",
+            letterSpacing: "-0.035em",
             lineHeight: 0.98,
             maxWidth: 1040,
             textWrap: "balance",

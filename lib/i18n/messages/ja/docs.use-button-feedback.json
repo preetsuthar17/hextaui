@@ -6,7 +6,6 @@
   "Called on every status change.": "ステータスが変わるたびに呼ばれます。",
   "Called with the rejection reason.": "拒否の理由とともに呼ばれます。",
   "Calls to `track()` while a request is in flight are ignored, so a double click or a held Enter key never sends the request twice.": "リクエストの実行中に `track()` を呼んでも無視されるため、ダブルクリックや Enter キーの押しっぱなしでリクエストが2回送信されることはありません。",
-  "Forms": "フォーム",
   "Give each button its own hook. Two buttons sharing one `buttonProps` both show the same status.": "各ボタンに専用のフックを用意してください。1つの `buttonProps` を2つのボタンで共有すると、どちらも同じステータスを表示します。",
   "Held for 2 seconds by default, then returns to idle.": "デフォルトでは2秒間保持され、その後 idle に戻ります。",
   "Held for 4 seconds by default. While the pointer is over the button, or it has keyboard focus, the reset waits until they leave, plus 600ms.": "デフォルトでは4秒間保持されます。ポインターがボタン上にある間、またはキーボードフォーカスがある間は、それらが離れてから600ms後までリセットを待ちます。",

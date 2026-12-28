@@ -137,7 +137,7 @@ function keyframes(body) {
 }
 
 const siteOnly =
-  /^(brand(-|$)|color-brand|frame-x$|font-display$|ease-hero$|ease-in-out-quad$)/
+  /^(brand(-|$)|color-brand|stage$|color-stage$|frame-x$|font-display$|ease-hero$|ease-in-out-quad$)/
 
 function isSiteOnly(name) {
   return siteOnly.test(name)

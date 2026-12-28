@@ -16,6 +16,29 @@ const changelogGroups = [
 
 const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-28",
+    title: "Borderless, smaller controls and a new site",
+    body: [
+      "Components now stand apart from the page with a soft fill instead of an outline, and controls are one size smaller. The website is redesigned to match.",
+      "Components you already copied don't change. If you update one, update the theme too, because the new styles read new theme tokens.",
+    ],
+    added: [
+      "Theme tokens for fills: `control`, `control-hover`, `control-active`, `control-off`, `control-muted`, `control-edge`, `panel`, `raised` and `popover-edge`.",
+      "Card: content that comes with its own header or actions sits in a raised inner box.",
+      "Homepage: a headline you can play with, a weekend timeline, a live agent demo, and block picks by what you're building.",
+    ],
+    changed: [
+      "Controls are 32px tall instead of 36px, and 40px on touch screens. Set `--control-h: 2.25rem` to get the old height back.",
+      "Inputs, selects, cards, alerts and neutral buttons have no outline. Set `--control-edge: var(--input)` to bring outlines back on controls. They also appear when the system asks for more contrast.",
+      "Neutral buttons read `--control` instead of `--secondary`. If you tinted `--secondary`, set `--control` as well.",
+      "Docs and block pages show the demo first, and the sidebar groups components by category.",
+      "New pricing page. Prices are the same.",
+    ],
+    removed: [
+      "The free tools (Theme Editor, Page Builder and Testimonial Wall), the research pages and the sponsor page. Their old links now go to a related page.",
+    ],
+  },
+  {
     date: "2026-12-25",
     title: "Every Pro block, polished",
     body: [
@@ -59,6 +82,11 @@ const changelog: ChangelogEntry[] = [
     body: [
       "Pro can now be paid by UPI in India at a lower price until January 28. The Integrations and Tool Calls docs move to the AI SDK's current approval setting, and the chat template comparison is rewritten.",
     ],
+    highlights: [
+      "Pay for Pro by UPI in India: Solo is ₹2,999 and Team is ₹14,999 until January 28.",
+      "Integrations and Tool Calls use the AI SDK’s current approval setting.",
+      "Turn What’s new announcements off from your account page.",
+    ],
     added: [
       "UPI checkout in India: Solo is ₹2,999 and Team is ₹14,999, including GST, until January 28.",
       "Account: a What's new switch turns off announcements on the site.",
@@ -74,6 +102,11 @@ const changelog: ChangelogEntry[] = [
     title: "A calmer Cart and Address Form",
     body: [
       "Two Pro blocks got a full polish pass, with fixes for checkout, undo and address search. The Storefront and Checkout blocks share these parts, so they get the same changes.",
+    ],
+    highlights: [
+      "Cart: remove every sold-out item at once, and undo any of them.",
+      "Address Form: each error shows once, under its field.",
+      "Checkout waits for pending cart changes and says why when one is refused.",
     ],
     added: [
       "Cart: a truck rides the free shipping bar, then turns into a check when you reach the threshold.",
@@ -98,6 +131,10 @@ const changelog: ChangelogEntry[] = [
     body: [
       "The UI SDK set grows from six components to thirteen, with the form inputs HextaUI didn't have before, a Segmented Control and a Timeline. All thirteen now run on `@ui-sdk/react` 0.1.0-beta.2.",
     ],
+    highlights: [
+      "Seven new components: File, Password, Number, Time and Date Input, Segmented Control and Timeline.",
+      "All thirteen UI SDK components run on `@ui-sdk/react` 0.1.0-beta.2.",
+    ],
     added: [
       "File Input: a drop zone and file list with type and size checks, reasons for rejected files, image previews and a compact variant for chat composers.",
       "Password Input: show and hide, a Caps Lock hint and an optional strength meter.",
@@ -115,6 +152,11 @@ const changelog: ChangelogEntry[] = [
     title: "Styled components for Vercel's UI SDK",
     body: [
       "Vercel's UI SDK came out this week with unstyled components. HextaUI now has six of them styled and ready to copy in, as a beta set beside the Base UI components, plus three hands-on guides on the blog. The components also document Base UI 1.9, and Solo owners can move to Team in one click.",
+    ],
+    highlights: [
+      "Six styled UI SDK components: Color Picker, Token Input, Rating, Tree, Image Cropper and Date Picker.",
+      "Three hands-on UI SDK guides on the blog.",
+      "Move from Solo to Team in one click and pay only the difference.",
     ],
     added: [
       "UI SDK (beta): six components built on `@ui-sdk/react` 0.1.0-beta.1, pinned to that version and installed from the registry like any other component.",
@@ -142,6 +184,11 @@ const changelog: ChangelogEntry[] = [
     body: [
       "Six new Pro blocks for AI apps, from a node canvas that runs your workflow step by step to the page where people edit what the assistant remembers. Pro was $49 once at the time.",
     ],
+    highlights: [
+      "Six new Pro blocks: Workflow, Model Compare, Prompt Library, Memory, Integrations and Image Studio.",
+      "Free tools: a theme editor, a page builder and a testimonial wall.",
+      "Pages load 41–61% less JavaScript.",
+    ],
     added: [
       "Workflow: a node canvas for chaining steps into an AI workflow and watching it run.",
       "Model Compare: send one prompt to two to four models and compare answers, speed and cost side by side, with diffs, blind voting and follow-ups.",
@@ -161,6 +208,11 @@ const changelog: ChangelogEntry[] = [
     title: "E-commerce blocks",
     body: [
       "23 new Pro blocks for online stores, from the product page to the merchant admin, plus a complete Storefront and Commerce Dashboard built from them. Every demo now keeps its scenarios and test data in a floating panel instead of the page.",
+    ],
+    highlights: [
+      "23 new Pro blocks for online stores, from the product page to the merchant admin.",
+      "Complete Storefront and Commerce Dashboard templates built from them.",
+      "Pro blocks are in the ⌘K search.",
     ],
     added: [
       "Storefront blocks: Price, Variant Picker, Product Gallery, Product Card, Product Filters, Product Search and Reviews, sharing one product model with per-combination stock, sold-out sizes that still take back-in-stock emails, and prices for any currency.",
@@ -182,6 +234,11 @@ const changelog: ChangelogEntry[] = [
     body: [
       "Three new Pro blocks for what coding agents run into: crashes, test runs and work handed to other agents. Chat Thread gets restore points, and Code Block's terminal speaks ANSI.",
     ],
+    highlights: [
+      "Three new Pro blocks: Stack Trace, Test Results and Subagents.",
+      "Chat Thread: restore an earlier point in a chat, and undo it.",
+      "Code Block: the terminal shows ANSI colors, live progress and real links.",
+    ],
     added: [
       "Stack Trace: an error view for failed commands, tool calls and tests. It parses Node, browser, Bun, Deno and Python stacks, folds framework frames, shows the failing line, follows the cause chain, and adds open in editor and Ask to fix.",
       "Test Results: an agent's test run that streams tests into their files, then folds into a summary such as “118 passed, 2 failed in 4.2s”, with word-level Expected/Received diffs, stacks, filters, Rerun failed and Ask to fix, plus Vitest, Jest, Playwright and JUnit adapters.",
@@ -200,6 +257,11 @@ const changelog: ChangelogEntry[] = [
     title: "Settings blocks, Diff Review and Artifact",
     body: [
       "11 new Pro blocks, a Team plan, a free Prompt Input, and a round of touch and focus fixes across the components.",
+    ],
+    highlights: [
+      "11 new Pro blocks: nine settings pages, Diff Review and Artifact.",
+      "A Team plan for up to 10 developers.",
+      "Prompt Input is free, with no account needed.",
     ],
     added: [
       "Settings blocks for AI products: a Settings shell plus Profile, Appearance, Models, Notifications, API keys, Billing, Security and Team pages.",
@@ -229,6 +291,11 @@ const changelog: ChangelogEntry[] = [
     body: [
       "Prompt Input learned to drive coding agents, the homepage went live, and the whole site became readable by AI agents.",
     ],
+    highlights: [
+      "Prompt Input can drive coding agents, with pickers for mode, folder and model.",
+      "Agents can read every page as Markdown.",
+      "The homepage runs four Pro blocks live.",
+    ],
     added: [
       "Prompt Input: an inset footer for agent harnesses, with pickers for the mode, where it runs and which folder it works in, plus one control for the model and effort.",
       "Grid, one-per-row and list views on Components and Blocks.",
@@ -246,6 +313,11 @@ const changelog: ChangelogEntry[] = [
     title: "HextaUI Pro",
     body: [
       "The first Pro blocks, accounts to unlock them, and a batch of new component options.",
+    ],
+    highlights: [
+      "The first 11 Pro blocks, from Chat Thread to the full Hexta AI assistant.",
+      "Accounts with GitHub or Google sign-in.",
+      "New shapes and sizes for Badge, Button, Toggle and Card.",
     ],
     added: [
       "11 Pro blocks: Chat Thread, Chat Sidebar, Prompt Input, Streaming Text, Thinking, Tool Calls, Agent Todos, Code Block, Markdown, Voice Mode and the full Hexta AI assistant.",
@@ -266,6 +338,11 @@ const changelog: ChangelogEntry[] = [
     date: "2026-10-05",
     title: "HextaUI v2",
     body: ["The component library, rebuilt on Base UI and Tailwind CSS v4."],
+    highlights: [
+      "Every component rebuilt on Base UI and Tailwind CSS v4.",
+      "The @hextaui shadcn registry, and docs with live examples for every state.",
+      "A hosted MCP server and Markdown docs for AI coding agents.",
+    ],
     added: [
       "Tests for every component, and docs with live examples for every state.",
       "The @hextaui shadcn registry.",

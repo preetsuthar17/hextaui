@@ -16,6 +16,11 @@
   Cache-Control: public, max-age=86400
   X-Robots-Tag: noindex
 
+/covers/*
+  Content-Type: image/webp
+  Cache-Control: public, max-age=86400
+  X-Robots-Tag: noindex
+
 /media/*
   Cache-Control: public, max-age=86400
 

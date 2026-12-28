@@ -25,7 +25,6 @@
   "Moves focus to the previous visible row.",
   "Multiple selection",
   "Names cut off with an ellipsis and `meta` stays visible. Pass `title` to show the full name on hover.",
-  "Navigation",
   "Nested, expandable rows for files and hierarchies, with indent guides, connector lines, cascading checkboxes, typeahead and full keyboard support.",
   "Opens a closed branch. On an open branch, moves focus to its first child.",
   "Opens every branch at the focused row’s level.",

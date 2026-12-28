@@ -19,7 +19,7 @@
   "Hide the line from screen readers.",
   "Icon-only segments need their own `aria-label`.",
   "Joined corners, separators and nested clusters mirror in right-to-left layouts.",
-  "Moves through the segments in order. The focused segment rises so its ring and border are never covered.",
+  "Moves through the segments in order. The focused segment rises so its focus ring is never covered.",
   "Nested groups",
   "Render a <label> to name an input in the group.",
   "Separators",

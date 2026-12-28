@@ -18,7 +18,6 @@ export default function Page() {
     <InfoPage
       breadcrumbs={[{ name: "Contact", path: "/contact" }]}
       pageType="ContactPage"
-      eyebrow="Contact"
       title="Contact HextaUI"
       lead="HextaUI is run by Preet Suthar, an independent developer based in India."
     >

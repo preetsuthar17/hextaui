@@ -2,7 +2,6 @@
   "A disabled cropper can’t be focused or changed, and its zoom and buttons are disabled.": "Ein deaktivierter Cropper lässt sich weder fokussieren noch ändern, und Zoom und Buttons sind deaktiviert.",
   "A native range input from 1, the largest crop, to `maxZoom`.": "Ein natives Range-Input von 1, dem größten Ausschnitt, bis `maxZoom`.",
   "An image cropper on Vercel's UI SDK with a resizable selection, aspect ratios, a round avatar frame, zoom, rotate and flip.": "Ein Bild-Cropper auf Vercels UI SDK mit skalierbarer Auswahl, Seitenverhältnissen, rundem Avatar-Rahmen, Zoom, Drehen und Spiegeln.",
-  "Component": "Komponente",
   "Crop a photo from a file input with an object URL. Give the cropper a `key` so a new photo starts a fresh crop.": "Schneide ein Foto aus einem Datei-Input per Object-URL zu. Gib dem Cropper einen `key`, damit ein neues Foto neu beginnt.",
   "Defaults to an icon with an English label.": "Standard ist ein Symbol mit englischem Label.",
   "Defaults to an icon with the label Rotate. With children it’s a small text button.": "Standard ist ein Symbol mit dem Label Rotate. Mit Kindern ist es ein kleiner Text-Button.",

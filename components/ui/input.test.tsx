@@ -23,7 +23,7 @@ describe("Input", () => {
     expect(input.tagName).toBe("INPUT")
     expect(input.getAttribute("data-slot")).toBe("input")
     expect(input.getAttribute("data-size")).toBe("default")
-    expect(input.className).toContain("h-9")
+    expect(input.className).toContain("h-(--control-h)")
   })
 
   it("applies each size and keeps the native size attribute separate", () => {
@@ -31,11 +31,11 @@ describe("Input", () => {
     const input = screen.getByRole("textbox")
 
     expect(input.getAttribute("data-size")).toBe("sm")
-    expect(input.className).toContain("h-8")
+    expect(input.className).toContain("h-[calc(var(--control-h)-0.25rem)]")
     expect(input.hasAttribute("size")).toBe(false)
 
     rerender(<Input aria-label="Name" size="lg" htmlSize={12} />)
-    expect(input.className).toContain("h-10")
+    expect(input.className).toContain("h-[calc(var(--control-h)+0.25rem)]")
     expect(input.getAttribute("size")).toBe("12")
   })
 
@@ -62,7 +62,7 @@ describe("Input", () => {
       />
     )
     expect(input.className).toContain("is-off")
-    expect(input.className).toContain("h-9")
+    expect(input.className).toContain("h-(--control-h)")
   })
 
   it("reports the new value as a string and still calls onChange", () => {
@@ -172,11 +172,11 @@ describe("Input", () => {
     expect(textarea.getAttribute("data-slot")).toBe("input")
   })
 
-  it("keeps the hover edge off invalid, disabled and read-only inputs", () => {
+  it("keeps the hover fill off invalid, disabled and read-only inputs", () => {
     const classes = inputVariants()
 
     expect(classes).toContain(
-      "not-aria-invalid:not-data-invalid:not-user-invalid:inset-ring-ring/70"
+      "not-aria-invalid:not-data-invalid:not-user-invalid:bg-control-hover"
     )
     expect(classes).toContain("not-disabled")
     expect(classes).toContain("not-[[readonly]]")

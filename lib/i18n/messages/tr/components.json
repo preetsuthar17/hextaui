@@ -41,7 +41,6 @@
   "Markdown rendering for AI answers. Handles streaming without half-typed syntax, tables you can copy and inline citations.": "Yapay zeka yanıtları için Markdown işleme. Yarım kalmış söz dizimi olmadan akışı, kopyalanabilir tabloları ve satır içi alıntıları ele alır.",
   "Nested, expandable rows for files and hierarchies, with indent guides, connector lines, cascading checkboxes, typeahead and full keyboard support.": "Dosyalar ve hiyerarşiler için girinti kılavuzları, bağlayıcı çizgiler, basamaklı onay kutuları, typeahead ve tam klavye desteğiyle iç içe, genişletilebilir satırlar.",
   "One-time code slots that take typing, paste and SMS autofill, with an opt-in animation that cascades codes in and a status for verifying.": "Yazmayı, yapıştırmayı ve SMS otomatik doldurmayı kabul eden tek kullanımlık kod slotları; kodları basamaklayarak getiren isteğe bağlı bir animasyon ve doğrulama için bir durum içerir.",
-  "Open source": "Açık kaynak",
   "Other categories": "Diğer kategoriler",
   "Pick a value or a range by dragging, tapping the track or using the keys, with jumps that glide and an optional value bubble.": "Sürükleyerek, ize dokunarak veya tuşlarla bir değer ya da aralık seçin; süzülen atlamalar ve isteğe bağlı bir değer balonuyla.",
   "Pick one option from a set, with a dot that hands off between choices and cards whose selection ring slides to the new pick.": "Bir kümeden tek seçenek seçin; seçimler arasında devredilen bir nokta ve seçim halkası yeni seçime kayan kartlarla.",

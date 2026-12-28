@@ -5,7 +5,7 @@
   "Add `.md` to any docs URL for that page, like `https://hextaui.com/docs/button.md`.": "任意のドキュメントの URL に `.md` を付けると、そのページを取得できます。例: `https://hextaui.com/docs/button.md`。",
   "Add components": "コンポーネントを追加する",
   "Add every component at once with:": "次のコマンドで、すべてのコンポーネントを一度に追加します。",
-  "Components use a few tokens on top of shadcn/ui: status colors, easing curves, a hairline border width and the keyframes they animate with. The CLI adds them for you. When copying files by hand, add this to your global CSS once.": "コンポーネントは、shadcn/ui に加えて、ステータスカラー、イージングカーブ、ヘアラインの枠線の幅、アニメーションに使うキーフレームといったいくつかのトークンを使います。CLI がそれらを追加します。ファイルを手動でコピーする場合は、グローバル CSS に一度だけ次を追加してください。",
+  "Components use a few tokens on top of shadcn/ui: status colors, control fills, easing curves, a hairline border width and the keyframes they animate with. The CLI adds them for you. When copying files by hand, add this to your global CSS once.": "コンポーネントは、shadcn/ui に加えて、ステータスカラー、コントロールの塗り、イージングカーブ、ヘアラインの枠線の幅、アニメーションに使うキーフレームといったいくつかのトークンを使います。CLI がそれらを追加します。ファイルを手動でコピーする場合は、グローバル CSS に一度だけ次を追加してください。",
   "Every page is available as Markdown, so assistants get the full source, examples and API without scraping. Use the Copy page menu at the top of any page, or point your assistant at these files.": "すべてのページが Markdown として利用できるため、アシスタントはスクレイピングなしで、完全なソース、例、API を取得できます。各ページ上部の Copy page メニューを使うか、アシスタントにこれらのファイルを案内してください。",
   "For the best results, connect the <0>HextaUI MCP server</0>. Assistants search the docs, read each API and get install commands without leaving your editor.": "最良の結果を得るには、<0>HextaUI MCP server</0> に接続してください。アシスタントは、エディタを離れることなく、ドキュメントの検索、各 API の閲覧、インストールコマンドの取得ができます。",
   "Install HextaUI with the shadcn CLI": "shadcn CLI で HextaUI をインストールする",

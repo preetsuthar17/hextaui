@@ -33,7 +33,11 @@ type NumberInputProps = React.ComponentProps<
   invalid?: boolean
 }
 
-function NumberInput({ className, invalid = false, ...props }: NumberInputProps) {
+function NumberInput({
+  className,
+  invalid = false,
+  ...props
+}: NumberInputProps) {
   return (
     <NumberInputInvalidContext.Provider value={invalid}>
       <NumberInputPrimitive.NumberInput
@@ -49,7 +53,7 @@ function NumberInput({ className, invalid = false, ...props }: NumberInputProps)
 }
 
 const numberInputGroupVariants = cva(
-  "group/number-input-group relative flex h-9 w-full min-w-0 items-center rounded-md bg-transparent text-sm text-foreground inset-ring-(length:--hairline) inset-ring-input transition-[background-color,box-shadow] duration-150 ease-out-cubic group-data-disabled/number-input:cursor-not-allowed group-data-disabled/number-input:opacity-50 group-data-invalid/number-input:inset-ring-destructive group-data-readonly/number-input:bg-muted/40 has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-focus-ring has-[input:focus-visible]:inset-ring-ring has-[input:user-invalid]:inset-ring-destructive group-data-invalid/number-input:has-[input:focus-visible]:ring-destructive/20 group-data-invalid/number-input:has-[input:focus-visible]:inset-ring-destructive data-scrubbing:inset-ring-ring motion-reduce:transition-none dark:bg-input/30 dark:group-data-readonly/number-input:bg-input/20 forced-colors:border pointer-coarse:h-10 [@media(hover:hover)]:hover:not-has-[input:focus-visible]:not-group-data-disabled/number-input:not-group-data-invalid/number-input:inset-ring-ring/70",
+  "group/number-input-group relative flex h-(--control-h) w-full min-w-0 items-center rounded-md bg-control text-sm text-foreground inset-ring-(length:--hairline) inset-ring-control-edge transition-[background-color,box-shadow] duration-150 ease-out-cubic [--muted-foreground:var(--control-muted)] group-data-invalid/number-input:inset-ring-destructive group-data-readonly/number-input:bg-control/50 group-data-disabled/number-input:cursor-not-allowed group-data-disabled/number-input:opacity-50 has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-focus-ring has-[input:focus-visible]:inset-ring-ring group-data-invalid/number-input:has-[input:focus-visible]:ring-destructive/20 group-data-invalid/number-input:has-[input:focus-visible]:inset-ring-destructive has-[input:user-invalid]:inset-ring-destructive data-scrubbing:inset-ring-ring motion-reduce:transition-none forced-colors:border [@media(hover:hover)]:hover:not-has-[input:focus-visible]:not-group-data-disabled/number-input:not-group-data-invalid/number-input:not-group-data-readonly/number-input:bg-control-hover",
   {
     variants: {
       variant: {
@@ -94,7 +98,7 @@ function NumberInputControl({
     <NumberInputPrimitive.NumberInputControl
       aria-invalid={invalid || undefined}
       className={mergeClassName(
-        "h-full w-full min-w-0 flex-1 bg-transparent px-2 tabular-nums outline-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed group-data-[variant=plain]/number-input-group:px-3 group-data-[variant=split]/number-input-group:text-center group-data-[variant=stacked]/number-input-group:ps-3 pointer-coarse:text-touch",
+        "h-full w-full min-w-0 flex-1 bg-transparent px-2 tabular-nums outline-none group-data-[variant=plain]/number-input-group:px-3 group-data-[variant=split]/number-input-group:text-center group-data-[variant=stacked]/number-input-group:ps-3 selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed pointer-coarse:text-touch",
         className
       )}
       {...props}
@@ -103,7 +107,7 @@ function NumberInputControl({
 }
 
 const stepButtonClassName =
-  "relative inline-flex shrink-0 items-center justify-center text-muted-foreground transition-[color,background-color,scale,opacity] duration-150 ease-out-quint outline-none select-none after:absolute hover:bg-muted hover:text-foreground active:duration-75 data-disabled:pointer-events-none data-disabled:opacity-40 group-data-readonly/number-input:opacity-40 motion-safe:active:scale-90 dark:hover:bg-muted/60 [&_svg]:pointer-events-none [&_svg]:shrink-0 group-data-[variant=split]/number-input-group:size-7 group-data-[variant=split]/number-input-group:rounded-[calc(var(--radius-md)-var(--spacing))] group-data-[variant=split]/number-input-group:after:-inset-1 group-data-[variant=split]/number-input-group:[&_svg]:size-4 pointer-coarse:group-data-[variant=split]/number-input-group:size-8 group-data-[variant=stacked]/number-input-group:h-1/2 group-data-[variant=stacked]/number-input-group:w-6 group-data-[variant=stacked]/number-input-group:rounded-sm group-data-[variant=stacked]/number-input-group:[&_svg]:size-3.5"
+  "relative inline-flex shrink-0 items-center justify-center text-muted-foreground transition-[color,background-color,scale,opacity] duration-150 ease-out-quint outline-none select-none after:absolute hover:bg-control hover:text-foreground active:duration-75 data-disabled:pointer-events-none data-disabled:opacity-40 group-data-readonly/number-input:opacity-40 motion-safe:active:scale-90 [&_svg]:pointer-events-none [&_svg]:shrink-0 group-data-[variant=split]/number-input-group:size-7 group-data-[variant=split]/number-input-group:rounded-[calc(var(--radius-md)-var(--spacing))] group-data-[variant=split]/number-input-group:after:-inset-1 group-data-[variant=split]/number-input-group:[&_svg]:size-4 pointer-coarse:group-data-[variant=split]/number-input-group:size-8 group-data-[variant=stacked]/number-input-group:h-1/2 group-data-[variant=stacked]/number-input-group:w-6 group-data-[variant=stacked]/number-input-group:rounded-sm group-data-[variant=stacked]/number-input-group:[&_svg]:size-3.5"
 
 function StepIcon({ direction }: { direction: "up" | "down" }) {
   const variant = React.useContext(NumberInputGroupContext)
@@ -178,7 +182,7 @@ function NumberInputScrubArea({
   return (
     <NumberInputPrimitive.NumberInputScrubArea
       className={mergeClassName(
-        "inline-flex w-fit shrink-0 cursor-ew-resize items-center gap-1.5 select-none data-[orientation=vertical]:cursor-ns-resize group-data-disabled/number-input:cursor-not-allowed group-data-readonly/number-input:cursor-default group-data-[variant=plain]/number-input-group:h-full group-data-[variant=plain]/number-input-group:min-w-8 group-data-[variant=plain]/number-input-group:justify-center group-data-[variant=plain]/number-input-group:rounded-s-md group-data-[variant=plain]/number-input-group:ps-1 group-data-[variant=plain]/number-input-group:text-xs group-data-[variant=plain]/number-input-group:font-medium group-data-[variant=plain]/number-input-group:text-muted-foreground group-data-[variant=plain]/number-input-group:transition-colors group-data-[variant=plain]/number-input-group:hover:text-foreground group-data-[variant=plain]/number-input-group:data-scrubbing:text-foreground",
+        "inline-flex w-fit shrink-0 cursor-ew-resize items-center gap-1.5 select-none group-data-readonly/number-input:cursor-default group-data-[variant=plain]/number-input-group:h-full group-data-[variant=plain]/number-input-group:min-w-8 group-data-[variant=plain]/number-input-group:justify-center group-data-[variant=plain]/number-input-group:rounded-s-md group-data-[variant=plain]/number-input-group:ps-1 group-data-[variant=plain]/number-input-group:text-xs group-data-[variant=plain]/number-input-group:font-medium group-data-[variant=plain]/number-input-group:text-muted-foreground group-data-[variant=plain]/number-input-group:transition-colors group-data-disabled/number-input:cursor-not-allowed group-data-[variant=plain]/number-input-group:hover:text-foreground group-data-[variant=plain]/number-input-group:data-scrubbing:text-foreground data-[orientation=vertical]:cursor-ns-resize",
         className
       )}
       {...props}

@@ -21,7 +21,6 @@
   "Inherited from the group when omitted.": "Se hereda del grupo si se omite.",
   "Initials": "Iniciales",
   "Initials show while the photo loads, then the photo fades in over them. A broken photo keeps the fallback. Pass `delay` to wait before showing initials, so fast photos never flash them.": "Las iniciales se muestran mientras carga la foto, y luego la foto aparece con un fundido sobre ellas. Una foto rota conserva el fallback. Pasa `delay` para esperar antes de mostrar las iniciales, de modo que las fotos rápidas nunca las muestren por un instante.",
-  "Layout": "Diseño",
   "Linked group": "Grupo con enlaces",
   "Load the image in place instead of preloading it, for loading=\"lazy\" or next/image.": "Carga la imagen en su sitio en lugar de precargarla, para loading=\"lazy\" o next/image.",
   "Milliseconds to wait before showing it.": "Milisegundos de espera antes de mostrarlo.",

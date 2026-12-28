@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "@/components/site/link"
-import { IconBrightness, type Icon } from "@tabler/icons-react"
+import { IconBrightness } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import { KbdGroup } from "@/components/ui/kbd"
@@ -18,6 +18,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { getCoverHref } from "@/lib/cover"
+import { getMomentPath } from "@/lib/home-moments"
 import { useChrome } from "@/lib/i18n/chrome"
 
 type SiteSection =
@@ -27,14 +29,13 @@ type MenuLink = {
   label: string
   href: string
   description?: string
-  icon?: Icon
 }
 
 type Menu = {
   section: SiteSection
   label: string
-  primary: { title: string; links: MenuLink[] }
-  secondary: { title: string; links: MenuLink[] }
+  links: MenuLink[]
+  feature: MenuLink & { art: string }
 }
 
 type PlainLink = { section: SiteSection; label: string; href: string }
@@ -62,53 +63,51 @@ function ThemeToggleTooltip({ onToggle }: { onToggle: () => void }) {
   )
 }
 
-function MenuItemLink({ link }: { link: MenuLink }) {
+function MenuText({ link }: { link: MenuLink }) {
   const c = useChrome()
-  const MenuIcon = link.icon
 
   return (
-    <NavigationMenuLink render={<Link href={link.href} />}>
-      <span className="flex min-w-0 items-start gap-3">
-        {MenuIcon ? (
-          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-background text-muted-foreground inset-ring-(length:--hairline) inset-ring-border forced-colors:border">
-            <MenuIcon className="size-5" stroke={1.5} />
-          </span>
-        ) : null}
-        <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="font-medium">{c(link.label)}</span>
-          {link.description ? (
-            <span className="text-pretty text-muted-foreground">
-              {c(link.description)}
-            </span>
-          ) : null}
+    <span className="flex min-w-0 flex-col gap-0.5">
+      <span className="text-base/5 font-medium">{c(link.label)}</span>
+      {link.description ? (
+        <span className="text-pretty text-muted-foreground">
+          {c(link.description)}
         </span>
-      </span>
-    </NavigationMenuLink>
+      ) : null}
+    </span>
   )
 }
 
 function MenuPanel({ menu }: { menu: Menu }) {
-  const c = useChrome()
-
   return (
-    <NavigationMenuContent className="w-[min(42rem,calc(100vw-2rem))]">
-      <div className="-m-2 grid grid-cols-[1.35fr_1fr]">
-        <div className="flex flex-col gap-0.5 p-3">
-          <p className="px-2 pt-1 pb-2 text-xs font-medium text-muted-foreground">
-            {c(menu.primary.title)}
-          </p>
-          {menu.primary.links.map((link) => (
-            <MenuItemLink key={link.href} link={link} />
+    <NavigationMenuContent className="w-[min(38rem,calc(100vw-2rem))]">
+      <div className="grid grid-cols-[1fr_15rem] gap-2">
+        <div className="flex flex-col">
+          {menu.links.map((link) => (
+            <NavigationMenuLink
+              key={link.href}
+              render={<Link href={link.href} />}
+            >
+              <span className="p-1">
+                <MenuText link={link} />
+              </span>
+            </NavigationMenuLink>
           ))}
         </div>
-        <div className="flex flex-col gap-0.5 border-s bg-muted/50 p-3">
-          <p className="px-2 pt-1 pb-2 text-xs font-medium text-muted-foreground">
-            {c(menu.secondary.title)}
-          </p>
-          {menu.secondary.links.map((link) => (
-            <MenuItemLink key={link.href} link={link} />
-          ))}
-        </div>
+        <NavigationMenuLink
+          render={<Link href={menu.feature.href} />}
+          className="relative items-end overflow-hidden"
+        >
+          <img
+            src={getCoverHref(getMomentPath(menu.feature.art))}
+            alt=""
+            decoding="async"
+            className="absolute inset-0 size-full object-cover"
+          />
+          <span className="relative w-full rounded-sm bg-background p-3">
+            <MenuText link={menu.feature} />
+          </span>
+        </NavigationMenuLink>
       </div>
     </NavigationMenuContent>
   )

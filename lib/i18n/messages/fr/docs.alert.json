@@ -1,6 +1,5 @@
 {
   "A ghost <l0/> that closes the nearest alert. It accepts every Button prop and must be used inside <l1/>.": "Un <l0/> ghost qui ferme l’alerte la plus proche. Il accepte toutes les props de Button et doit être utilisé dans <l1/>.",
-  "Actions": "Actions",
   "Activates the focused close button. Once the alert has collapsed, focus moves to the next focusable element, or the previous one when nothing follows.": "Active le bouton de fermeture ayant le focus. Une fois l’alerte repliée, le focus passe à l’élément focusable suivant, ou au précédent s’il n’y en a pas après.",
   "Add <l0/> to let people dismiss it. The alert collapses smoothly and the content below slides up. Dismiss it from the keyboard and focus moves to the next control, here “Reset”.": "Ajoutez <l0/> pour permettre de la fermer. L’alerte se replie en douceur et le contenu en dessous remonte. Fermez-la au clavier et le focus passe au contrôle suivant, ici « Reset ».",
   "Alert component for React & shadcn/ui": "Composant Alert pour React et shadcn/ui",
@@ -36,7 +35,7 @@
   "The icon, content and close button mirror with the reading direction.": "L’icône, le contenu et le bouton de fermeture s’inversent avec le sens de lecture.",
   "Title only, description only and no icon all line up without extra classes. The grid places each part in its own column.": "Titre seul, description seule et absence d’icône s’alignent sans classes supplémentaires. La grille place chaque partie dans sa propre colonne.",
   "With reduced motion on, alerts appear and disappear instantly.": "Avec la réduction des animations, les alertes apparaissent et disparaissent instantanément.",
-  "`appearance=\"soft\"` drops the border and tints the whole surface with the variant color.": "`appearance=\"soft\"` supprime la bordure et teinte toute la surface de la couleur de la variante.",
+  "`appearance=\"soft\"` tints the whole surface with the variant color.": "`appearance=\"soft\"` teinte toute la surface de la couleur de la variante.",
   "`destructive` and `warning` alerts get `role=\"alert\"` and are announced right away. Every other variant gets `role=\"status\"` and waits for a pause.": "Les alertes `destructive` et `warning` reçoivent `role=\"alert\"` et sont annoncées immédiatement. Toutes les autres variantes reçoivent `role=\"status\"` et attendent une pause.",
   "`variant` colors only the icon, so the surface stays neutral and status reads at a glance without shouting.": "`variant` colore uniquement l’icône : la surface reste neutre et l’état se lit d’un coup d’œil sans crier."
 }

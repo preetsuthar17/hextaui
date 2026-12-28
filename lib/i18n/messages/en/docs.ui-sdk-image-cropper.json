@@ -2,7 +2,6 @@
   "A disabled cropper can’t be focused or changed, and its zoom and buttons are disabled.",
   "A native range input from 1, the largest crop, to `maxZoom`.",
   "An image cropper on Vercel's UI SDK with a resizable selection, aspect ratios, a round avatar frame, zoom, rotate and flip.",
-  "Component",
   "Crop a photo from a file input with an object URL. Give the cropper a `key` so a new photo starts a fresh crop.",
   "Defaults to an icon with an English label.",
   "Defaults to an icon with the label Rotate. With children it’s a small text button.",

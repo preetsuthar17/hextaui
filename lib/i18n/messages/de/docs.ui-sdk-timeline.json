@@ -7,7 +7,6 @@
   "An icon in `TimelineMarker` turns it into a small circle. Put a spinner in the current step while an agent works, and a duration like `PT5S` in `dateTime`.": "Ein Symbol in `TimelineMarker` macht ihn zu einem kleinen Kreis. Setze einen Spinner in den aktuellen Schritt, während ein Agent arbeitet, und eine Dauer wie `PT5S` in `dateTime`.",
   "An icon or image. Empty draws a dot.": "Ein Symbol oder Bild. Leer zeichnet einen Punkt.",
   "Custom markers": "Eigene Marker",
-  "Details": "Details",
   "Enters on the current event, else the first, then moves to the links and buttons inside it.": "Springt auf das aktuelle Ereignis, sonst auf das erste, dann zu den Links und Buttons darin.",
   "Every part inside an item is optional. The marker sits in its own column and the connector runs from it to the next event, hidden after the last one. Anything else you put in an item, like a button or a collapsible, lines up with the title.": "Jeder Teil in einem Element ist optional. Der Marker sitzt in einer eigenen Spalte, und der Verbinder läuft von ihm zum nächsten Ereignis, nach dem letzten ausgeblendet. Alles andere in einem Element, etwa ein Button oder ein Collapsible, richtet sich am Titel aus.",
   "Feed": "Feed",

@@ -96,7 +96,7 @@ export default function Page() {
         <DocsExample
           file="native-select/sizes"
           title="Sizes"
-          description="Sizes, borders, focus rings and invalid styles match Input exactly, so the two line up in a row."
+          description="Sizes, fills, focus rings and invalid styles match Input exactly, so the two line up in a row."
         >
           <NativeSelectSizes />
         </DocsExample>

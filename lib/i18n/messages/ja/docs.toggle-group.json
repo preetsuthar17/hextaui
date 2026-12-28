@@ -34,6 +34,6 @@
   "`multiple` lets any number of items be on, like text formatting.": "`multiple` は、テキストの書式設定のように、任意の数の項目をオンにできるようにします。",
   "`orientation=\"vertical\"` stacks the items and moves focus with ↑ and ↓.": "`orientation=\"vertical\"` は項目を縦に積み、↑ と ↓ でフォーカスを移動します。",
   "`size` on the group sets every item: `sm`, `default` or `lg`.": "グループの `size` はすべての項目に適用されます。`sm`、`default`、`lg`。",
-  "`spacing` puts a gap between items on the spacing scale. Outline items with a gap keep their own borders and fills.": "`spacing` は、スペーシングスケールで項目間に gap を設けます。gap のある outline の項目は、それぞれ独自の境界線と塗りを保ちます。",
-  "`variant=\"outline\"` joins the items into one bordered control.": "`variant=\"outline\"` は、項目を1つの境界線付きコントロールにつなげます。"
+  "`spacing` puts a gap between items on the spacing scale. Outline items with a gap keep their own fills.": "`spacing` は、スペーシングスケールで項目間に gap を設けます。gap のある outline の項目は、それぞれ独自の塗りを保ちます。",
+  "`variant=\"outline\"` joins the items into one filled control.": "`variant=\"outline\"` は、項目を1つの塗りのコントロールにつなげます。"
 }

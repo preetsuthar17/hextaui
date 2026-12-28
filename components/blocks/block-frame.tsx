@@ -73,17 +73,17 @@ function BlockFrame({
           </Button>
         </div>
       </div>
-      <div className="overflow-hidden rounded-xl border bg-muted">
+      <div className="rounded-xl bg-stage p-1.5">
         <div
           className={cn(
-            "relative isolate mx-auto h-150 w-full transition-all duration-300 ease-out-quint motion-reduce:transition-none sm:h-200",
-            viewport === "tablet" && "max-w-3xl border-x",
-            viewport === "mobile" && "max-w-sm border-x"
+            "relative isolate mx-auto h-150 w-full overflow-hidden rounded-(--frame-radius) [--frame-radius:calc(var(--radius-xl)-var(--spacing)*1.5)] transition-all duration-300 ease-out-quint motion-reduce:transition-none sm:h-200",
+            viewport === "tablet" && "max-w-3xl",
+            viewport === "mobile" && "max-w-sm"
           )}
         >
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-1 flex flex-col items-center justify-center gap-2 bg-background text-sm text-muted-foreground motion-safe:animate-in motion-safe:fade-in-0 motion-safe:fill-mode-backwards motion-safe:animation-duration-300 motion-safe:delay-300"
+            className="absolute inset-0 -z-1 flex flex-col items-center justify-center gap-2 bg-background text-sm text-muted-foreground motion-safe:animate-in motion-safe:delay-300 motion-safe:animation-duration-300 motion-safe:fade-in-0 motion-safe:fill-mode-backwards"
           >
             <Spinner size="sm" />
             Loading {title}

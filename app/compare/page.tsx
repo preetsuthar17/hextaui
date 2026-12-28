@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 import { DocsParagraph } from "@/components/docs/docs-content"
-import { CompareLinkGrid, CompareLinks } from "@/components/site/compare"
+import { CompareCards, CompareLinkGrid } from "@/components/site/compare"
 import { InfoPage, InfoSection } from "@/components/site/info-page"
 import { JsonLd } from "@/components/site/json-ld"
 import { comparisons } from "@/lib/compare"
@@ -28,10 +28,25 @@ export default function Page() {
 
   return (
     <InfoPage
-      eyebrow="Compare"
       title="Comparisons"
       lead="Honest comparisons between HextaUI and the libraries people weigh it against, with when each one is the better choice. Facts were checked against each project’s source and docs on the date each page states."
     >
+      <InfoSection title="Libraries">
+        <CompareCards items={comparisons} />
+      </InfoSection>
+      <InfoSection title="Component by component">
+        <DocsParagraph>
+          Each page puts one HextaUI component next to its shadcn/ui version:
+          the parts, variants and props that differ, read from both sources, and
+          the command to switch.
+        </DocsParagraph>
+        <CompareLinkGrid
+          items={components.map((item) => ({
+            href: getShadcnComparisonHref(item.slug),
+            title: item.name,
+          }))}
+        />
+      </InfoSection>
       <JsonLd
         data={pageJsonLd({
           path: "/compare",
@@ -51,22 +66,6 @@ export default function Page() {
           ],
         })}
       />
-      <InfoSection title="Libraries">
-        <CompareLinks items={comparisons} />
-      </InfoSection>
-      <InfoSection title="Component by component">
-        <DocsParagraph>
-          Each page puts one HextaUI component next to its shadcn/ui version:
-          the parts, variants and props that differ, read from both sources, and
-          the command to switch.
-        </DocsParagraph>
-        <CompareLinkGrid
-          items={components.map((item) => ({
-            href: getShadcnComparisonHref(item.slug),
-            title: item.name,
-          }))}
-        />
-      </InfoSection>
     </InfoPage>
   )
 }

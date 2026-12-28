@@ -3,9 +3,8 @@ import { notFound } from "next/navigation"
 
 import { DocsBreadcrumbs } from "@/components/docs/docs-breadcrumbs"
 import { DocsRelated } from "@/components/docs/docs-related"
-import { CatalogGrid } from "@/components/site/catalog-card"
 import { CatalogBody, CatalogHeader } from "@/components/site/catalog-header"
-import { ComponentCard } from "@/components/site/component-card"
+import { ComponentCatalog } from "@/components/site/component-catalog"
 import { JsonLd } from "@/components/site/json-ld"
 import {
   getCategoryList,
@@ -21,7 +20,6 @@ import { getRequestLocale } from "@/lib/i18n/request"
 import { t } from "@/lib/i18n/rich"
 import { markTranslated } from "@/lib/i18n/translated"
 import { ogImagePath, pageMetadata } from "@/lib/metadata"
-import { entryNewUntil } from "@/lib/new-entries"
 import { pageJsonLd } from "@/lib/structured-data"
 
 export const dynamicParams = false
@@ -87,25 +85,16 @@ export default async function Page({
       <CatalogHeader
         breadcrumbs={<DocsBreadcrumbs crumbs={crumbs} />}
         title={t(category.name)}
-        lede={[
-          <p key="summary">{summary}</p>,
-          ...category.intro.map((paragraph) => (
-            <p key={paragraph}>{t(paragraph)}</p>
-          )),
-        ]}
+        lede={<p>{summary}</p>}
       />
       <CatalogBody>
-        <CatalogGrid>
-          {components.map((component) => (
-            <ComponentCard
-              key={component.slug}
-              slug={component.slug}
-              name={component.name}
-              newUntil={entryNewUntil(component.slug)}
-            />
-          ))}
-        </CatalogGrid>
+        <ComponentCatalog components={components} />
         <div className="max-w-3xl">
+          <div className="mt-12 flex flex-col gap-4 text-base/7 text-pretty text-muted-foreground">
+            {category.intro.map((paragraph) => (
+              <p key={paragraph}>{t(paragraph)}</p>
+            ))}
+          </div>
           <DocsRelated
             title="What each one does"
             links={components.map((component) => ({

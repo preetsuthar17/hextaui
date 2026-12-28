@@ -202,9 +202,7 @@ function DatePickerShell({
       >
         <div data-slot="date-picker-content">{children(close, false)}</div>
         {clearButton ? (
-          <div className="flex justify-end border-t px-2 py-1.5">
-            {clearButton}
-          </div>
+          <div className="flex justify-end px-2 pb-2">{clearButton}</div>
         ) : null}
       </PopoverContent>
     </Popover>

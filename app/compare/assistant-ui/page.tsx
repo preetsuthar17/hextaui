@@ -56,7 +56,10 @@ export default function Page() {
           }))
         ),
       ]}
-      eyebrow="Compare"
+      back={{ href: "/compare", label: "Compare" }}
+      path={path}
+      cover
+      footer={<MoreComparisons current={path} />}
       breadcrumbs={[
         { name: "Compare", path: "/compare" },
         { name: "HextaUI vs assistant-ui", path: "/compare/assistant-ui" },
@@ -75,7 +78,7 @@ export default function Page() {
         </DocsParagraph>
       </InfoSection>
 
-      <InfoSection title="At a glance" wide>
+      <InfoSection title="At a glance">
         <CompareTable
           caption="HextaUI compared with assistant-ui"
           columns={["HextaUI", "assistant-ui"]}
@@ -349,15 +352,13 @@ export default function Page() {
       <InfoSection title="Questions">
         {questions.map((item) => (
           <div key={item.question}>
-            <h3 className="mt-6 text-base font-medium text-balance">
+            <h3 className="mt-6 font-display text-base font-medium text-balance">
               {t(item.question)}
             </h3>
             <DocsParagraph className="mt-2">{item.answer}</DocsParagraph>
           </div>
         ))}
       </InfoSection>
-
-      <MoreComparisons current={path} />
     </InfoPage>
   )
 }

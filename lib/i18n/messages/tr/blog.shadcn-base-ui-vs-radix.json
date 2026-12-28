@@ -46,5 +46,6 @@
   "Two reasons were given. Base UI had reached a stable 1.6.0 with over six million weekly downloads, and projects created through `shadcn/create` were already choosing Base UI over Radix about two to one. The default followed what people were picking.": "İki gerekçe verildi. Base UI, haftada altı milyonun üzerinde indirmeyle kararlı 1.6.0 sürümüne ulaşmıştı ve `shadcn/create` ile oluşturulan projeler zaten yaklaşık ikiye bir oranla Radix yerine Base UI seçiyordu. Varsayılan, insanların seçtiğini izledi.",
   "What I would not do": "Yapmayacağım şeyler",
   "What changed, in one paragraph": "Tek paragrafta ne değişti",
-  "Why the default moved": "Varsayılan neden değişti"
+  "Why the default moved": "Varsayılan neden değişti",
+  "shadcn/ui now defaults to Base UI instead of Radix. Every API change you will hit, the -b radix escape hatch and a migration order that does not hurt.": "shadcn/ui artık Radix yerine Base UI'ı varsayıyor. Karşılaşacağınız her API değişikliği, -b radix kaçış kapısı ve canınızı yakmayan bir geçiş sırası."
 }

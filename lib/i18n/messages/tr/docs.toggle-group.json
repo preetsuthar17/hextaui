@@ -34,6 +34,6 @@
   "`multiple` lets any number of items be on, like text formatting.": "`multiple`, metin biçimlendirmedeki gibi istenen sayıda öğenin açık olmasına izin verir.",
   "`orientation=\"vertical\"` stacks the items and moves focus with ↑ and ↓.": "`orientation=\"vertical\"` öğeleri üst üste dizer ve odağı ↑ ve ↓ ile taşır.",
   "`size` on the group sets every item: `sm`, `default` or `lg`.": "Gruptaki `size` her öğeyi ayarlar: `sm`, `default` veya `lg`.",
-  "`spacing` puts a gap between items on the spacing scale. Outline items with a gap keep their own borders and fills.": "`spacing` öğeler arasına boşluk ölçeğinden bir boşluk koyar. Boşluklu outline öğeler kendi kenarlıklarını ve dolgularını korur.",
-  "`variant=\"outline\"` joins the items into one bordered control.": "`variant=\"outline\"` öğeleri kenarlıklı tek bir denetimde birleştirir."
+  "`spacing` puts a gap between items on the spacing scale. Outline items with a gap keep their own fills.": "`spacing` öğeler arasına boşluk ölçeğinden bir boşluk koyar. Boşluklu outline öğeler kendi dolgularını korur.",
+  "`variant=\"outline\"` joins the items into one filled control.": "`variant=\"outline\"` öğeleri dolgulu tek bir denetimde birleştirir."
 }

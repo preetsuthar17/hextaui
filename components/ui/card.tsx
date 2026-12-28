@@ -15,14 +15,14 @@ const CardLinkContext = React.createContext<React.Dispatch<
 > | null>(null)
 
 const cardVariants = cva(
-  "group/card relative flex flex-col gap-(--card-spacing) overflow-hidden rounded-(--card-radius) py-(--card-spacing) text-sm text-card-foreground transition-[box-shadow,background-color] duration-150 ease-out-quint in-data-[slot=card-content]:[--card-radius:max(var(--radius-md),calc(var(--card-parent-radius)-var(--card-parent-spacing)))] has-[>:is(img,video,picture,[data-slot=aspect-ratio]):first-child]:pt-0 has-[>:is(img,video,picture,[data-slot=aspect-ratio]):last-child]:pb-0 data-link:has-[[data-slot=card-link]:focus-visible]:ring-3 data-link:has-[[data-slot=card-link]:focus-visible]:inset-ring-1 data-link:has-[[data-slot=card-link]:focus-visible]:ring-focus-ring data-link:has-[[data-slot=card-link]:focus-visible]:inset-ring-ring data-link:[&_:where(a[href],button,input,select,textarea,summary,label,[role=button],[tabindex]):not([data-slot=card-link])]:relative data-link:[&_:where(a[href],button,input,select,textarea,summary,label,[role=button],[tabindex]):not([data-slot=card-link])]:z-2",
+  "group/card relative flex flex-col gap-(--card-spacing) overflow-hidden rounded-(--card-radius) py-(--card-spacing) text-sm text-card-foreground transition-[box-shadow,background-color] duration-150 ease-out-quint [--card-content-y:0px] [--card-surface:initial] in-data-[slot=card-content]:[--card-radius:max(var(--radius-md),calc(var(--card-parent-radius)-var(--card-parent-spacing)))] has-[>:is(img,video,picture,[data-slot=aspect-ratio]):first-child]:pt-0 has-[>:is(img,video,picture,[data-slot=aspect-ratio]):last-child]:pb-0 data-link:has-[[data-slot=card-link]:focus-visible]:ring-3 data-link:has-[[data-slot=card-link]:focus-visible]:inset-ring-1 data-link:has-[[data-slot=card-link]:focus-visible]:ring-focus-ring data-link:has-[[data-slot=card-link]:focus-visible]:inset-ring-ring data-link:[&_:where(a[href],button,input,select,textarea,summary,label,[role=button],[tabindex]):not([data-slot=card-link])]:relative data-link:[&_:where(a[href],button,input,select,textarea,summary,label,[role=button],[tabindex]):not([data-slot=card-link])]:z-2",
   {
     variants: {
       variant: {
         default:
-          "bg-card ring-(length:--hairline) ring-foreground/10 data-link:hover:ring-foreground/15 forced-colors:border",
-        outline:
-          "bg-transparent ring-(length:--hairline) ring-foreground/10 data-link:hover:bg-muted/50 forced-colors:border",
+          "bg-panel has-[>[data-slot=card-content]:not(:only-child)]:gap-1 has-[>[data-slot=card-content]:not(:only-child)]:p-1 has-[>[data-slot=card-content]:not(:only-child)]:[--card-content-y:var(--card-spacing)] data-link:hover:bg-control has-[>[data-slot=card-content]:not(:only-child)]:*:data-[slot=card-content]:grow has-[>[data-slot=card-content]:not(:only-child)]:*:data-[slot=card-content]:rounded-(--card-parent-radius) has-[>[data-slot=card-content]:not(:only-child)]:*:data-[slot=card-content]:bg-raised has-[>[data-slot=card-content]:not(:only-child)]:*:data-[slot=card-content]:shadow-raised has-[>[data-slot=card-content]:not(:only-child)]:*:data-[slot=card-content]:[--card-parent-radius:calc(var(--card-radius)-var(--spacing))] has-[>[data-slot=card-content]:not(:only-child)]:*:data-[slot=card-content]:[--card-surface:color-mix(in_oklab,var(--card),var(--foreground)_var(--raised-mix))] has-[>[data-slot=card-content]:not(:only-child)]:*:data-[slot=card-footer]:pe-1 has-[>[data-slot=card-content]:not(:only-child)]:*:data-[slot=card-footer]:pt-1 has-[>[data-slot=card-content]:not(:only-child)]:*:data-[slot=card-footer]:pb-1 has-[>[data-slot=card-content]:not(:only-child)]:*:data-[slot=card-footer]:has-[>[data-slot=button]:first-child]:ps-1 has-[>[data-slot=card-content]:not(:only-child)]:*:data-[slot=card-header]:py-2 forced-colors:border has-[>[data-slot=card-content]:not(:only-child)]:*:data-[slot=card-content]:forced-colors:border",
+        plain: "bg-panel data-link:hover:bg-control forced-colors:border",
+        outline: "bg-panel data-link:hover:bg-control forced-colors:border",
         muted:
           "bg-muted text-foreground data-link:hover:bg-[color-mix(in_oklch,var(--color-muted),var(--color-foreground)_4%)]",
       },
@@ -174,7 +174,7 @@ function CardContent({
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex min-w-0 flex-col gap-3 px-(--card-spacing) [--card-parent-radius:var(--card-radius)] [--card-parent-spacing:var(--card-spacing)]",
+          "flex min-w-0 flex-col gap-3 px-(--card-spacing) py-(--card-content-y) [--card-parent-radius:var(--card-radius)] [--card-parent-spacing:var(--card-spacing)]",
           className
         ),
       },

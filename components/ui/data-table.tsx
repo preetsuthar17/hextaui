@@ -205,7 +205,7 @@ function DataTableToolbar({
 }
 
 const fieldClassName =
-  "h-8 w-full min-w-0 rounded-md bg-background text-sm inset-ring-(length:--hairline) forced-colors:border inset-ring-input transition-[box-shadow] duration-150 ease-out-quint outline-none focus-visible:outline-hidden placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring pointer-coarse:h-11 pointer-coarse:text-[max(16px,1rem)] dark:bg-input/30"
+  "h-[calc(var(--control-h)-0.25rem)] w-full min-w-0 rounded-md bg-control text-sm inset-ring-(length:--hairline) forced-colors:border inset-ring-control-edge transition-[background-color,box-shadow] duration-150 ease-out-quint outline-none focus-visible:outline-hidden placeholder:text-control-muted focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:inset-ring-ring pointer-coarse:h-11 pointer-coarse:text-[max(16px,1rem)] [@media(hover:hover)]:hover:not-focus-visible:not-disabled:bg-control-hover"
 
 type DataTableSearchProps = Omit<
   React.ComponentProps<"input">,
@@ -691,7 +691,7 @@ function DataTableContent({
       stickyHeader={stickyHeader}
       scrollFade={false}
       containerClassName={cn(
-        "rounded-lg border data-swipe-selecting:cursor-default data-swipe-selecting:select-none",
+        "data-swipe-selecting:cursor-default data-swipe-selecting:select-none",
         containerClassName
       )}
       className={className}
@@ -781,10 +781,10 @@ function DataTableContent({
 }
 
 const menuPopupClassName =
-  "relative max-h-(--available-height) max-w-[min(var(--available-width),20rem)] min-w-44 origin-(--transform-origin) overflow-x-hidden overflow-y-auto overscroll-none rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-(length:--hairline) forced-colors:border ring-foreground/10 transition-[opacity,scale] duration-150 ease-out-quint outline-none focus-visible:outline-hidden data-ending-style:opacity-0 data-starting-style:opacity-0 data-instant:transition-none motion-safe:data-starting-style:scale-96 motion-reduce:transition-opacity"
+  "relative max-h-(--available-height) max-w-[min(var(--available-width),20rem)] min-w-44 origin-(--transform-origin) overflow-x-hidden overflow-y-auto overscroll-none rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-(length:--hairline) forced-colors:border ring-popover-edge transition-[opacity,scale] duration-150 ease-out-quint outline-none focus-visible:outline-hidden data-ending-style:opacity-0 data-starting-style:opacity-0 data-instant:transition-none motion-safe:data-starting-style:scale-96 motion-reduce:transition-opacity"
 
 const menuItemClassName =
-  "relative flex min-h-8 w-full min-w-0 cursor-default items-center gap-2 rounded-[max(calc(var(--radius-sm)*0.5),calc(var(--radius-lg)-0.25rem))] py-1.5 ps-8 pe-2 text-start text-sm outline-none focus-visible:outline-hidden select-none data-highlighted:bg-accent forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-solid data-highlighted:text-accent-foreground pointer-coarse:min-h-11"
+  "relative flex min-h-7 w-full min-w-0 cursor-default items-center gap-2 rounded-[max(calc(var(--radius-sm)*0.5),calc(var(--radius-lg)-0.25rem))] py-1 ps-8 pe-2 text-start text-sm outline-none focus-visible:outline-hidden select-none data-highlighted:bg-accent forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-solid data-highlighted:text-accent-foreground pointer-coarse:min-h-11"
 
 type DataTableViewOptionsProps = {
   label?: string

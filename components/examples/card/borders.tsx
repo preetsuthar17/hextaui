@@ -10,7 +10,7 @@ import {
 
 export function CardBorders() {
   return (
-    <Card className="w-full max-w-sm">
+    <Card variant="plain" className="w-full max-w-sm">
       <CardHeader className="border-b">
         <CardTitle>Notifications</CardTitle>
         <CardDescription>Choose what you hear about.</CardDescription>

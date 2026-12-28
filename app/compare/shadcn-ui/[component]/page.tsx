@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { DocsBreadcrumbs } from "@/components/docs/docs-breadcrumbs"
 import { DocsCommand } from "@/components/docs/docs-command"
 import {
   DocsCode,
@@ -121,19 +120,23 @@ export default async function Page({
           date: shadcnSnapshot.fetched,
         }
       )}
-      eyebrow="Compare"
-      nav={<DocsBreadcrumbs crumbs={crumbs} />}
+      back={{ href: "/compare/shadcn-ui", label: "HextaUI vs shadcn/ui" }}
+      path={path}
+      footer={
+        <>
+          <MoreComparisons current="/compare/shadcn-ui" />
+          <JsonLd
+            data={pageJsonLd({
+              path,
+              name: heading,
+              description,
+              breadcrumbs: crumbs,
+              image: ogImagePath(getShadcnComparisonHref(slug)),
+            })}
+          />
+        </>
+      }
     >
-      <JsonLd
-        data={pageJsonLd({
-          path,
-          name: heading,
-          description,
-          breadcrumbs: crumbs,
-          image: ogImagePath(getShadcnComparisonHref(slug)),
-        })}
-      />
-
       <InfoSection title="At a glance">
         <div className="mt-6">
           <Table wrap aria-label={t("At a glance")}>
@@ -280,7 +283,7 @@ export default async function Page({
       ) : null}
 
       {variantRows.length > 0 ? (
-        <InfoSection title="Variants" wide>
+        <InfoSection title="Variants">
           <div className="mt-6">
             <Table wrap aria-label={t("Variants")}>
               <TableHeader>
@@ -378,8 +381,6 @@ export default async function Page({
           }))}
         />
       </InfoSection>
-
-      <MoreComparisons current="/compare/shadcn-ui" />
     </InfoPage>
   )
 }

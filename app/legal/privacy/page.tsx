@@ -26,7 +26,7 @@ export default function Page() {
       href="/legal/privacy"
       title="Privacy Policy"
       description={String(metadata.description)}
-      updated="2026-12-22"
+      updated="2026-12-28"
     >
       <DocsParagraph>
         HextaUI (hextaui.com) is run by Preet Suthar, an individual based in
@@ -148,16 +148,6 @@ export default function Page() {
           the name and email you gave at checkout, so I can email you a link to
           unlock Pro and match the purchase when you sign in with that email.
           Once the purchase is on your account, that copy is deleted.
-        </DocsParagraph>
-      </LegalSection>
-
-      <LegalSection title="When you sponsor HextaUI">
-        <DocsParagraph>
-          If you book the sponsor slot, I store the card copy you write, the
-          link and the contact email you give, plus the subscription ID,
-          customer ID and status that Dodo Payments sends back. The copy is
-          published on the site; the email is only used for the sponsorship.
-          Dodo Payments handles the payment as merchant of record.
         </DocsParagraph>
       </LegalSection>
 

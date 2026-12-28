@@ -66,7 +66,8 @@ describe("Card", () => {
   })
 
   it.each([
-    ["outline", "bg-transparent"],
+    ["outline", "bg-panel"],
+    ["plain", "bg-panel"],
     ["muted", "bg-muted"],
   ] as const)("renders the %s variant", (variant, expected) => {
     const { container } = render(<FullCard variant={variant} />)
@@ -74,6 +75,14 @@ describe("Card", () => {
 
     expect(className).toContain(expected)
     expect(className).not.toContain("bg-card")
+  })
+
+  it("raises the content by default and stays flat when plain", () => {
+    const { container, rerender } = render(<FullCard />)
+    expect(slot(container, "card").className).toContain("bg-raised")
+
+    rerender(<FullCard variant="plain" />)
+    expect(slot(container, "card").className).not.toContain("bg-raised")
   })
 
   it("scales spacing and radius with size", () => {

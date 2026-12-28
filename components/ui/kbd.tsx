@@ -22,7 +22,7 @@ const kbdVariants = cva(
     variants: {
       variant: {
         keycap:
-          "bg-background text-muted-foreground shadow-[0_1px_0_0_var(--color-border)] inset-ring-(length:--hairline) inset-ring-border in-data-[slot=button]:bg-current/10 in-data-[slot=button]:text-current in-data-[slot=button]:shadow-none in-data-[slot=button]:inset-ring-current/20 data-pressed:bg-muted data-pressed:text-foreground data-pressed:shadow-none motion-safe:data-pressed:translate-y-px dark:not-in-data-[slot=button]:bg-muted/60 dark:data-pressed:bg-muted forced-colors:border",
+          "bg-control text-control-muted inset-ring-(length:--hairline) inset-ring-control-edge in-data-[slot=button]:bg-current/10 in-data-[slot=button]:text-current data-pressed:bg-control-active data-pressed:text-foreground motion-safe:data-pressed:translate-y-px forced-colors:border",
         flat: "bg-muted text-muted-foreground in-data-highlighted:bg-background in-data-[slot=button]:bg-current/10 in-data-[slot=button]:text-current data-pressed:bg-foreground/15 data-pressed:text-foreground dark:in-data-highlighted:bg-foreground/10",
       },
       size: {

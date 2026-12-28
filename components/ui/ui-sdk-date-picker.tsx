@@ -22,7 +22,7 @@ function mergeClassName<State>(base: string, className: ClassName<State>) {
 }
 
 const iconButtonClassName =
-  "relative inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--radius-md)-var(--spacing))] text-muted-foreground transition-[color,background-color,box-shadow] duration-150 ease-out-quint outline-none after:absolute after:-inset-1 hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring disabled:pointer-events-none disabled:opacity-50 pointer-coarse:after:-inset-2 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
+  "relative inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--radius-md)-var(--spacing))] text-muted-foreground transition-[color,background-color,box-shadow] duration-150 ease-out-quint outline-none after:absolute after:-inset-1 hover:bg-control hover:text-foreground focus-visible:ring-3 focus-visible:ring-focus-ring disabled:pointer-events-none disabled:opacity-50 pointer-coarse:after:-inset-2 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
 
 function DatePicker({
   className,
@@ -47,7 +47,7 @@ function DatePickerControl({
     <div
       data-slot="date-picker-control"
       className={cn(
-        "flex h-9 w-full min-w-0 items-center gap-1 rounded-md bg-transparent pe-1 text-sm text-foreground inset-ring-(length:--hairline) inset-ring-input transition-[background-color,box-shadow] duration-150 ease-out-cubic group-data-invalid/date-picker:inset-ring-destructive group-data-readonly/date-picker:bg-muted/40 group-data-disabled/date-picker:opacity-50 has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-focus-ring has-[input:focus-visible]:inset-ring-ring group-data-invalid/date-picker:has-[input:focus-visible]:ring-destructive/20 group-data-invalid/date-picker:has-[input:focus-visible]:inset-ring-destructive motion-reduce:transition-none dark:bg-input/30 dark:group-data-readonly/date-picker:bg-input/20 forced-colors:border pointer-coarse:h-10 [@media(hover:hover)]:hover:not-has-[input:focus-visible]:not-group-data-disabled/date-picker:not-group-data-invalid/date-picker:inset-ring-ring/70",
+        "flex h-(--control-h) w-full min-w-0 items-center gap-1 rounded-md bg-control pe-1 text-sm text-foreground inset-ring-(length:--hairline) inset-ring-control-edge transition-[background-color,box-shadow] duration-150 ease-out-cubic [--muted-foreground:var(--control-muted)] group-data-invalid/date-picker:inset-ring-destructive group-data-readonly/date-picker:bg-control/50 group-data-disabled/date-picker:opacity-50 has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-focus-ring has-[input:focus-visible]:inset-ring-ring group-data-invalid/date-picker:has-[input:focus-visible]:ring-destructive/20 group-data-invalid/date-picker:has-[input:focus-visible]:inset-ring-destructive motion-reduce:transition-none forced-colors:border [@media(hover:hover)]:hover:not-has-[input:focus-visible]:not-group-data-disabled/date-picker:not-group-data-invalid/date-picker:not-group-data-readonly/date-picker:bg-control-hover",
         className
       )}
       {...props}
@@ -94,7 +94,7 @@ function DatePickerTrigger({
   return (
     <DatePickerPrimitive.DatePickerTrigger
       className={mergeClassName(
-        cn(iconButtonClassName, "data-open:bg-muted data-open:text-foreground"),
+        cn(iconButtonClassName, "data-open:bg-control data-open:text-foreground"),
         className
       )}
       {...props}
@@ -152,7 +152,7 @@ function DatePickerContent({
       sideOffset={sideOffset}
       collisionPadding={collisionPadding}
       className={mergeClassName(
-        "m-0 flex max-h-(--available-height) w-auto max-w-(--available-width) origin-(--transform-origin) gap-3 overflow-y-auto overscroll-contain rounded-xl border-0 bg-popover p-3 text-sm text-popover-foreground shadow-md ring-(length:--hairline) ring-foreground/10 transition-[opacity,scale] duration-150 ease-out-quint outline-none [--cell-radius:calc(var(--radius-xl)-var(--spacing)*3)] [--cell-size:--spacing(9)] data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-96 motion-safe:data-starting-style:scale-96 motion-reduce:transition-opacity max-sm:flex-col forced-colors:border pointer-coarse:[--cell-size:--spacing(10)]",
+        "m-0 flex max-h-(--available-height) w-auto max-w-(--available-width) origin-(--transform-origin) gap-3 overflow-y-auto overscroll-contain rounded-xl border-0 bg-popover p-3 text-sm text-popover-foreground shadow-md ring-(length:--hairline) ring-popover-edge transition-[opacity,scale] duration-150 ease-out-quint outline-none [--cell-radius:calc(var(--radius-xl)-var(--spacing)*3)] [--cell-size:--spacing(9)] data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-96 motion-safe:data-starting-style:scale-96 motion-reduce:transition-opacity max-sm:flex-col forced-colors:border pointer-coarse:[--cell-size:--spacing(10)]",
         className
       )}
       {...props}
@@ -295,7 +295,7 @@ function CalendarDay({
   return (
     <DatePickerPrimitive.CalendarDay
       className={mergeClassName(
-        "relative size-(--cell-size) cursor-default rounded-(--cell-radius) p-0 text-center text-sm tabular-nums transition-[background-color,color,box-shadow] duration-150 ease-out-quint outline-none select-none hover:bg-muted focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:ring-inset data-outside:text-muted-foreground/60 data-preview:rounded-none data-preview:bg-muted/60 data-today:bg-info/12 data-today:font-semibold data-today:text-info data-unavailable:text-muted-foreground data-unavailable:line-through data-unavailable:hover:bg-transparent data-[range-end]:rounded-(--cell-radius) data-[range-end]:bg-primary data-[range-end]:text-primary-foreground data-[range-end]:not-data-[range-start]:rounded-s-none data-[range-middle]:rounded-none data-[range-middle]:bg-muted data-[range-middle]:font-normal data-[range-middle]:text-foreground data-[range-start]:rounded-(--cell-radius) data-[range-start]:bg-primary data-[range-start]:text-primary-foreground data-[range-start]:not-data-[range-end]:rounded-e-none data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[selected]:hover:bg-primary/90 data-[range-middle]:data-[selected]:bg-muted data-[range-middle]:data-[selected]:text-foreground forced-colors:data-[selected]:outline-2 forced-colors:data-[selected]:-outline-offset-2 forced-colors:data-[selected]:outline-solid data-disabled:pointer-events-none data-disabled:opacity-40",
+        "relative size-(--cell-size) cursor-default rounded-(--cell-radius) p-0 text-center text-sm tabular-nums transition-[background-color,color,box-shadow] duration-150 ease-out-quint outline-none select-none hover:bg-control focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:ring-inset data-outside:text-muted-foreground/60 data-preview:rounded-none data-preview:bg-muted/60 data-today:bg-info/12 data-today:font-semibold data-today:text-info data-unavailable:text-muted-foreground data-unavailable:line-through data-unavailable:hover:bg-transparent data-[range-end]:rounded-(--cell-radius) data-[range-end]:bg-primary data-[range-end]:text-primary-foreground data-[range-end]:not-data-[range-start]:rounded-s-none data-[range-middle]:rounded-none data-[range-middle]:bg-muted data-[range-middle]:font-normal data-[range-middle]:text-foreground data-[range-start]:rounded-(--cell-radius) data-[range-start]:bg-primary data-[range-start]:text-primary-foreground data-[range-start]:not-data-[range-end]:rounded-e-none data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[selected]:hover:bg-primary/90 data-[range-middle]:data-[selected]:bg-muted data-[range-middle]:data-[selected]:text-foreground forced-colors:data-[selected]:outline-2 forced-colors:data-[selected]:-outline-offset-2 forced-colors:data-[selected]:outline-solid data-disabled:pointer-events-none data-disabled:opacity-40",
         className
       )}
       {...props}

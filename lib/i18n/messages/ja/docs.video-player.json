@@ -10,7 +10,6 @@
   "Always takes its own row above the buttons. Hover shows the time under the pointer, and the lighter track shows what has loaded.": "常にボタンの上の専用の行を占めます。ホバーするとポインター位置の時刻が表示され、明るいトラックは読み込み済みの範囲を示します。",
   "Bar": "バー",
   "Captions": "字幕",
-  "Component": "コンポーネント",
   "Custom controls": "カスタムコントロール",
   "Enters or leaves full screen.": "全画面表示に入る、または終了します。",
   "Error": "エラー",

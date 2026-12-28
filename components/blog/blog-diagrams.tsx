@@ -54,7 +54,7 @@ function Panel({
   return (
     <div
       className={cn(
-        "rounded-xl border bg-muted/30 p-4 sm:p-5 [&_code]:font-mono [&_code]:text-foreground",
+        "rounded-xl bg-stage p-4 sm:p-5 [&_code]:font-mono [&_code]:text-foreground",
         className
       )}
     >
@@ -77,14 +77,17 @@ function Flow({ steps }: { steps: FlowStep[] }) {
         {steps.map((step, index) => (
           <React.Fragment key={step.title}>
             {index > 0 ? (
-              <li aria-hidden="true" className="flex justify-center self-center">
+              <li
+                aria-hidden="true"
+                className="flex justify-center self-center"
+              >
                 <Arrow className="rotate-90 sm:rotate-0" />
               </li>
             ) : null}
             <li
               className={cn(
-                "flex flex-1 flex-col gap-1.5 rounded-lg border bg-background p-3 text-sm/5",
-                step.accent && "border-brand/50 ring-3 ring-brand/10"
+                "flex flex-1 flex-col gap-1.5 rounded-lg bg-background p-3 text-sm/5",
+                step.accent && "ring-2 ring-brand/50"
               )}
             >
               <span className="font-medium text-foreground">
@@ -208,13 +211,13 @@ function LifecycleDiagram() {
             <div
               aria-hidden="true"
               className={cn(
-                "flex h-16 w-20 shrink-0 items-center justify-center rounded-lg border bg-background sm:w-auto",
-                step.dashed && "border-dashed"
+                "flex h-16 w-20 shrink-0 items-center justify-center rounded-lg bg-background sm:w-auto",
+                step.dashed && "border border-dashed"
               )}
             >
               <div
                 className={cn(
-                  "h-9 w-12 rounded-md border border-brand/60 bg-brand/25",
+                  "h-9 w-12 rounded-md bg-brand/40",
                   step.preview === "hidden" && "scale-95 opacity-0",
                   step.preview === "faint" && "scale-95 opacity-25"
                 )}
@@ -435,8 +438,9 @@ function AnatomyDiagram() {
                   >
                     <span
                       className={cn(
-                        "w-fit rounded-md border bg-background px-2 py-0.5 text-foreground",
-                        node.extra && "border-dashed text-muted-foreground"
+                        "w-fit rounded-md bg-background px-2 py-0.5 text-foreground",
+                        node.extra &&
+                          "border border-dashed bg-transparent text-muted-foreground"
                       )}
                     >
                       {node.name}
@@ -469,13 +473,13 @@ function BridgeDiagram() {
   return (
     <Panel>
       <div className="grid items-center gap-3 sm:grid-cols-[1fr_auto_1.1fr_auto_1fr]">
-        <div className="flex flex-col gap-2 rounded-lg border bg-background p-3">
+        <div className="flex flex-col gap-2 rounded-lg bg-background p-3">
           <p className="text-sm font-medium">{t("Your React app")}</p>
           <ul className="flex flex-col gap-1 text-xs">
             {app.map((item) => (
               <li
                 key={item}
-                className="rounded-md border px-2 py-1 text-muted-foreground"
+                className="rounded-md bg-control px-2 py-1 text-control-muted"
               >
                 {t(item)}
               </li>
@@ -483,7 +487,7 @@ function BridgeDiagram() {
           </ul>
         </div>
         <Arrow className="mx-auto rotate-90 sm:rotate-0" />
-        <div className="flex flex-col gap-2 rounded-lg border border-brand/50 bg-background p-3 ring-3 ring-brand/10">
+        <div className="flex flex-col gap-2 rounded-lg bg-background p-3 ring-2 ring-brand/50">
           <p className="text-sm font-medium">
             <T>
               The bridge: <code>createAgent()</code>
@@ -514,7 +518,7 @@ function BridgeDiagram() {
         </div>
         <Arrow className="mx-auto rotate-90 sm:rotate-0" />
         <div className="flex flex-col gap-2">
-          <div className="rounded-lg border bg-background p-3 text-xs text-muted-foreground">
+          <div className="rounded-lg bg-background p-3 text-xs text-muted-foreground">
             <p className="text-sm font-medium text-foreground">
               {t("Your own agent")}
             </p>
@@ -525,7 +529,7 @@ function BridgeDiagram() {
               </T>
             </p>
           </div>
-          <div className="rounded-lg border bg-background p-3 text-xs text-muted-foreground">
+          <div className="rounded-lg bg-background p-3 text-xs text-muted-foreground">
             <p className="text-sm font-medium text-foreground">
               {t("A browser's agent")}
             </p>
@@ -539,7 +543,7 @@ function BridgeDiagram() {
           </div>
         </div>
       </div>
-      <p className="mt-4 rounded-lg border border-dashed px-3 py-2 text-xs text-muted-foreground">
+      <p className="mt-4 rounded-lg bg-control px-3 py-2 text-xs text-muted-foreground">
         <T>
           Every change an agent makes reaches your change callbacks with{" "}
           <code>details.source === &quot;agent&quot;</code>, and{" "}

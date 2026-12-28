@@ -3,197 +3,121 @@
 import * as React from "react"
 import Image from "next/image"
 import Link from "@/components/site/link"
-import {
-  IconBook,
-  IconBrightness,
-  IconChevronDown,
-  IconChevronRight,
-  IconCode,
-  IconComponents,
-  IconDownload,
-  IconFileText,
-  IconHeart,
-  IconHistory,
-  IconInfoCircle,
-  IconLayoutGrid,
-  IconMenu2,
-  IconNews,
-  IconPlugConnected,
-  IconSettings,
-  IconShoppingBag,
-  IconSparkles,
-  IconTerminal2,
-  IconTool,
-} from "@tabler/icons-react"
+import { IconBrightness, IconChevronDown, IconMenu2 } from "@tabler/icons-react"
 import { cn } from "cn"
 import { useTheme } from "next-themes"
 
+import { UnlessPro } from "@/components/blocks/unless-pro"
 import { GithubLogo } from "@/components/site/github-logo"
 import { type MobileMenuGroup } from "@/components/site/mobile-menu"
 import { useGithubStars } from "@/components/site/use-github-stars"
+import { TrackedLink } from "@/components/site/tracked-link"
 import { UserMenu } from "@/components/site/user-menu"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import {
   type Menu,
   type PlainLink,
   type SiteSection,
 } from "@/components/site/site-nav"
-import { comparisons } from "@/lib/compare"
 import { formatStars } from "@/lib/github"
 import { useChrome } from "@/lib/i18n/chrome"
 import { useSitePathname } from "@/lib/i18n/client"
 import { usePlanOffer } from "@/lib/pro/use-sale"
 import { siteName, siteRepository } from "@/lib/site"
 
-const resourcePaths = [
-  "/blog",
-  "/tools",
-  "/changelog",
-  "/compare",
-  "/sponsor",
-  "/about",
-]
+const resourcePaths = ["/blog", "/changelog", "/compare", "/about"]
 
 function buildMenus(hooksHref: string): Menu[] {
   return [
     {
       section: "blocks",
       label: "Blocks",
-      primary: {
-        title: "Categories",
-        links: [
-          {
-            label: "AI",
-            href: "/blocks/chat-thread",
-            description: "Chat, streaming, tool calls and voice",
-            icon: IconSparkles,
-          },
-          {
-            label: "E-commerce",
-            href: "/blocks/storefront",
-            description: "Storefront, cart, checkout and admin",
-            icon: IconShoppingBag,
-          },
-          {
-            label: "Settings",
-            href: "/blocks/settings",
-            description: "Profile, billing, security and team",
-            icon: IconSettings,
-          },
-        ],
-      },
-      secondary: {
-        title: "Start here",
-        links: [
-          {
-            label: "Prompt Input",
-            href: "/blocks/prompt-input",
-            description: "Free to install, no account needed",
-            icon: IconTerminal2,
-          },
-          {
-            label: "All blocks",
-            href: "/blocks",
-            description: "Every block with a live preview",
-            icon: IconLayoutGrid,
-          },
-        ],
+      links: [
+        {
+          label: "AI",
+          href: "/blocks/chat-thread",
+          description: "Chat, streaming, tool calls and voice",
+        },
+        {
+          label: "E-commerce",
+          href: "/blocks/storefront",
+          description: "Storefront, cart, checkout and admin",
+        },
+        {
+          label: "Settings",
+          href: "/blocks/settings",
+          description: "Profile, billing, security and team",
+        },
+        {
+          label: "All blocks",
+          href: "/blocks",
+          description: "Every block with a live preview",
+        },
+      ],
+      feature: {
+        label: "Prompt Input",
+        href: "/blocks/prompt-input",
+        description: "Free to install, no account needed",
+        art: "voice-mode",
       },
     },
     {
       section: "docs",
       label: "Docs",
-      primary: {
-        title: "Documentation",
-        links: [
-          {
-            label: "Introduction",
-            href: "/docs",
-            description: "What HextaUI is and how it fits together",
-            icon: IconBook,
-          },
-          {
-            label: "Installation",
-            href: "/docs/installation",
-            description: "Set up shadcn/ui and add your first component",
-            icon: IconDownload,
-          },
-          {
-            label: "Components",
-            href: "/components",
-            description: "Every component with live examples",
-            icon: IconComponents,
-          },
-          {
-            label: "Hooks",
-            href: hooksHref,
-            description: "Hooks and utilities for motion, focus and state",
-            icon: IconCode,
-          },
-        ],
-      },
-      secondary: {
-        title: "For agents",
-        links: [
-          {
-            label: "MCP server",
-            href: "/docs/mcp",
-            description: "Let your assistant read the docs",
-            icon: IconPlugConnected,
-          },
-          {
-            label: "llms.txt",
-            href: "/llms.txt",
-            description: "The whole library as one plain-text map",
-            icon: IconFileText,
-          },
-        ],
+      links: [
+        {
+          label: "Introduction",
+          href: "/docs",
+          description: "What HextaUI is and how it fits together",
+        },
+        {
+          label: "Installation",
+          href: "/docs/installation",
+          description: "Set up shadcn/ui and add your first component",
+        },
+        {
+          label: "Hooks",
+          href: hooksHref,
+          description: "Hooks and utilities for motion, focus and state",
+        },
+        {
+          label: "llms.txt",
+          href: "/llms.txt",
+          description: "The whole library as one plain-text map",
+        },
+      ],
+      feature: {
+        label: "MCP server",
+        href: "/docs/mcp",
+        description: "Let your assistant read the docs",
+        art: "tool-calls",
       },
     },
     {
       section: "resources",
       label: "Resources",
-      primary: {
-        title: "Resources",
-        links: [
-          {
-            label: "Blog",
-            href: "/blog",
-            description: "Guides for building AI and commerce UI",
-            icon: IconNews,
-          },
-          {
-            label: "Tools",
-            href: "/tools",
-            description: "Free theme editor and more for shadcn/ui",
-            icon: IconTool,
-          },
-          {
-            label: "Changelog",
-            href: "/changelog",
-            description: "What shipped and when",
-            icon: IconHistory,
-          },
-          {
-            label: "Sponsor",
-            href: "/sponsor",
-            description: "Reach developers building with React",
-            icon: IconHeart,
-          },
-          {
-            label: "About",
-            href: "/about",
-            description: "Who builds HextaUI and why",
-            icon: IconInfoCircle,
-          },
-        ],
-      },
-      secondary: {
-        title: "Compare",
-        links: comparisons.map((page) => ({
-          label: page.title,
-          href: page.href,
-        })),
+      links: [
+        {
+          label: "Blog",
+          href: "/blog",
+          description: "Guides for building AI and commerce UI",
+        },
+        {
+          label: "Compare",
+          href: "/compare",
+          description: "HextaUI next to other libraries",
+        },
+        {
+          label: "About",
+          href: "/about",
+          description: "Who builds HextaUI and why",
+        },
+      ],
+      feature: {
+        label: "Changelog",
+        href: "/changelog",
+        description: "What shipped and when",
+        art: "streaming",
       },
     },
   ]
@@ -395,9 +319,10 @@ function mobileGroupsFor(menus: Menu[]): MobileMenuGroup[] {
     },
     ...menus.map((menu) => ({
       title: menu.label,
-      links: [...menu.primary.links, ...menu.secondary.links].map(
-        ({ label, href }) => ({ label, href })
-      ),
+      links: [...menu.links, menu.feature].map(({ label, href }) => ({
+        label,
+        href,
+      })),
     })),
   ]
 }
@@ -441,6 +366,19 @@ function MobileMenu({ menus }: { menus: Menu[] }) {
   )
 }
 
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true })
+  return () => window.removeEventListener("scroll", onChange)
+}
+
+function useScrollStage() {
+  return React.useSyncExternalStore(
+    subscribeToScroll,
+    () => (window.scrollY > 360 ? 2 : window.scrollY > 8 ? 1 : 0),
+    () => 0
+  )
+}
+
 function SiteHeader({
   stars: initialStars = null,
   componentSlugs,
@@ -464,47 +402,23 @@ function SiteHeader({
     [componentSlugs]
   )
   const active = sectionFor(pathname, componentPaths)
-  const home = active === "home"
-  const headerRef = React.useRef<HTMLElement>(null)
+  const inDocs = pathname.startsWith("/docs")
+  const stage = useScrollStage()
   const stars = useGithubStars(initialStars)
   const { price: soloPrice } = usePlanOffer("solo")
   const siteNav = useSiteNav()
 
-  React.useEffect(() => {
-    const header = headerRef.current
-    if (!header) return
-    if (!home) {
-      header.removeAttribute("data-over-hero")
-      return
-    }
-    let frame = 0
-    const update = () => {
-      frame = 0
-      header.toggleAttribute("data-over-hero", window.scrollY <= 4)
-    }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => {
-      window.removeEventListener("scroll", onScroll)
-      cancelAnimationFrame(frame)
-    }
-  }, [home, pathname])
-
   return (
     <header
-      ref={headerRef}
-      data-over-hero={home ? "" : undefined}
+      data-stage={stage}
       className={cn(
-        "site-header sticky top-0 z-40 border-b bg-background/85 text-foreground backdrop-blur-xl transition-colors duration-200 ease-out data-over-hero:border-white/14 data-over-hero:bg-transparent data-over-hero:backdrop-blur-none motion-reduce:transition-none",
-        (pathname.startsWith("/docs") || pathname.startsWith("/blocks/")) &&
-          "max-lg:hidden",
+        "site-header sticky z-40 bg-background text-foreground",
+        inDocs ? "top-0" : "-top-5 pt-5",
+        (inDocs || pathname.startsWith("/blocks/")) && "max-lg:hidden",
         className
       )}
     >
-      <div className="frame-width grid h-12 grid-cols-[1fr_auto] items-center gap-3 px-4 sm:gap-6 sm:px-8 lg:max-xl:gap-3 lg:grid-cols-[1fr_auto_1fr]">
+      <div className="frame-width grid h-12 grid-cols-[1fr_auto] items-center gap-3 sm:gap-6 lg:grid-cols-[1fr_auto_1fr] lg:max-xl:gap-3">
         <div className="flex min-w-0 items-center">
           <Logo />
         </div>
@@ -534,21 +448,29 @@ function SiteHeader({
           >
             <GithubLogo />
             {stars === null ? null : (
-              <span className="tabular-nums lg:max-xl:hidden">{formatStars(stars)}</span>
+              <span className="tabular-nums lg:max-xl:hidden">
+                {formatStars(stars)}
+              </span>
             )}
           </a>
           <ThemeToggle siteNav={siteNav} />
           <UserMenu signInClassName={textAction} />
-          <Link
-            href="/docs/installation"
-            className={cn(textAction, "max-sm:hidden")}
-          >
-            {c("Get started")}
-            <IconChevronRight
-              aria-hidden="true"
-              className="size-3.5 rtl:-scale-x-100"
-            />
-          </Link>
+          {pathname === "/pricing" ? null : (
+            <UnlessPro>
+              <div inert={stage < 2} className="site-header-cta">
+                <div>
+                  <TrackedLink
+                    href="/pricing"
+                    event="Pro link clicked"
+                    eventProps={{ from: "header", to: "/pricing" }}
+                    className={cn(buttonVariants({ size: "sm" }), "m-1")}
+                  >
+                    {c("Get Pro")}
+                  </TrackedLink>
+                </div>
+              </div>
+            </UnlessPro>
+          )}
           <MobileMenu menus={menus} />
         </div>
       </div>

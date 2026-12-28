@@ -28,7 +28,6 @@
   "Focus starts on <l0/>, the least destructive choice. Pass `initialFocus` to change it.": "Odak, en az yıkıcı seçenek olan <l0/> üzerinde başlar. Değiştirmek için `initialFocus` geçin.",
   "How many dialogs are open on top of this one.": "Bunun üstünde kaç diyalog açık.",
   "Keeps the dialog open on backdrop clicks.": "Arka plan tıklamalarında diyaloğu açık tutar.",
-  "Media": "Media",
   "Moves between the footer buttons and wraps around. Left and right follow the reading direction.": "Alt bölümdeki düğmeler arasında gezinir ve başa sarar. Sol ve sağ, okuma yönünü izler.",
   "Moves focus between controls. Focus stays inside.": "Odağı kontroller arasında taşır. Odak içeride kalır.",
   "Not called for closes blocked by a pending action.": "Beklemedeki bir eylem tarafından engellenen kapatmalarda çağrılmaz.",

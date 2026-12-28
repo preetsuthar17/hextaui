@@ -21,5 +21,5 @@
   "With text": "Metinli",
   "`shape=\"pill\"` rounds the ends fully, for toggles inside rounded surfaces like a chat composer.": "`shape=\"pill\"` uçları tamamen yuvarlar; sohbet yazma alanı gibi yuvarlak yüzeylerin içindeki toggle'lar için.",
   "`sm`, `default` and `lg`. Icon-only toggles stay square.": "`sm`, `default` ve `lg`. Yalnızca simgeli toggle'lar kare kalır.",
-  "`variant=\"outline\"` adds a border and a surface, for toggles that sit on their own.": "`variant=\"outline\"` tek başına duran toggle'lar için bir kenarlık ve yüzey ekler."
+  "`variant=\"outline\"` adds a soft fill, for toggles that sit on their own.": "`variant=\"outline\"` tek başına duran toggle'lar için yumuşak bir dolgu ekler."
 }

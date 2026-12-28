@@ -1,78 +1,86 @@
 "use client"
 
-import Link from "@/components/site/link"
+import { IconArrowRight } from "@tabler/icons-react"
 import { cn } from "cn"
 
+import Link from "@/components/site/link"
+
+import { buttonVariants } from "@/components/ui/button"
 import { TrackedLink } from "@/components/site/tracked-link"
 import { useChrome } from "@/lib/i18n/chrome"
 import { usePlanOffer } from "@/lib/pro/use-sale"
 
-function ProPriceLink({
+function PlanAmount({ id }: { id: "solo" | "team" }) {
+  const { price } = usePlanOffer(id)
+  return <span className="tabular-nums">{price}</span>
+}
+
+const heroButton = "h-11 rounded-xl px-5 text-base"
+
+function ProLink({
   from,
+  label,
   className,
 }: {
   from: string
-  className: string
+  label: string
+  className?: string
 }) {
-  const c = useChrome()
-  const { price } = usePlanOffer("solo")
-
   return (
     <TrackedLink
       href="/pricing"
       event="Pro link clicked"
       eventProps={{ from, to: "/pricing" }}
-      className={className}
+      className={cn(buttonVariants({ size: "lg" }), className)}
     >
-      {c("Get Pro")}
-      <span className="hero-cta-price">{price}</span>
+      {label}
     </TrackedLink>
   )
 }
 
-function HeroActions({
-  label,
-  payment,
-  refund,
-}: {
-  label: string
-  payment: string
-  refund: string
-}) {
-  const { price } = usePlanOffer("solo")
-
+function HeroActions({ label, browse }: { label: string; browse: string }) {
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      <Link
+        href="/components"
+        className={cn(buttonVariants({ size: "lg" }), heroButton)}
+      >
+        {browse}
+      </Link>
       <TrackedLink
         href="/pricing"
         event="Pro link clicked"
         eventProps={{ from: "home-hero", to: "/pricing" }}
-        className="hero-cta"
+        className={cn(
+          buttonVariants({ size: "lg", variant: "secondary" }),
+          heroButton
+        )}
       >
         {label}
+        <IconArrowRight aria-hidden="true" className="rtl:-scale-x-100" />
       </TrackedLink>
-      <p className="text-sm text-white/75">
-        {payment} · <span className="tabular-nums">{price}</span> · {refund}
-      </p>
     </div>
   )
 }
 
-function StartActions({ className }: { className?: string }) {
+function StartActions() {
   const c = useChrome()
 
   return (
-    <div className={cn("flex flex-wrap items-center gap-3", className)}>
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      <ProLink from="home-start" label={c("Get Pro")} className={heroButton} />
       <Link
         href="/docs/installation"
-        className="cta-primary"
+        className={cn(
+          buttonVariants({ size: "lg", variant: "outline" }),
+          heroButton
+        )}
         data-ml-goal="get_started_click"
       >
         {c("Get started")}
       </Link>
-      <ProPriceLink from="home-start" className="cta-secondary" />
     </div>
   )
 }
 
-export { HeroActions, StartActions }
+export { HeroActions, PlanAmount, ProLink, StartActions }

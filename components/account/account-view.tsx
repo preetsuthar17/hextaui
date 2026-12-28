@@ -19,6 +19,15 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
   Empty,
   EmptyContent,
   EmptyDescription,
@@ -241,7 +250,7 @@ function PlanCard({ plan }: { plan: ProPlan }) {
   const offer = usePlanOffer(plan.id)
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl border p-5">
+    <div className="flex flex-col gap-4 rounded-xl bg-panel p-5">
       <div className="flex flex-col gap-1">
         <h3 className="font-medium">{plan.name}</h3>
         <p className="text-sm text-pretty text-muted-foreground">
@@ -280,42 +289,50 @@ function PlanCard({ plan }: { plan: ProPlan }) {
 
 function ProUpgrade() {
   return (
-    <section className="flex flex-col gap-5">
-      <div className="flex flex-col gap-1">
-        <h2 className="font-medium">HextaUI Pro</h2>
-        <p className="text-sm text-pretty text-muted-foreground">
-          One payment, no subscription.
-        </p>
-      </div>
-      <ul className="flex flex-col gap-2 text-sm">
-        {proFeatures.map((feature) => (
-          <li key={feature} className="flex items-center gap-2">
-            <IconCheck className="size-4 shrink-0 text-muted-foreground" />
-            {feature}
-          </li>
-        ))}
-      </ul>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {salePlanIds.map((id) => (
-          <PlanCard key={id} plan={proPlans[id]} />
-        ))}
-      </div>
-      <p className="text-xs text-muted-foreground">
-        By buying you agree to the{" "}
-        <Link href="/legal/terms" className="underline underline-offset-4">
-          Terms
-        </Link>{" "}
-        and{" "}
-        <Link href="/legal/license" className="underline underline-offset-4">
-          Pro License
-        </Link>
-        . Refundable within {refundDays} days, no questions asked, see the{" "}
-        <Link href="/legal/refunds" className="underline underline-offset-4">
-          Refund Policy
-        </Link>
-        .
-      </p>
-    </section>
+    <Card render={<section />}>
+      <CardHeader>
+        <CardTitle render={<h2 />}>HextaUI Pro</CardTitle>
+        <CardDescription>One payment, no subscription.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-col gap-5">
+          <ul className="flex flex-col gap-2 text-sm">
+            {proFeatures.map((feature) => (
+              <li key={feature} className="flex items-center gap-2">
+                <IconCheck className="size-4 shrink-0 text-muted-foreground" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {salePlanIds.map((id) => (
+              <PlanCard key={id} plan={proPlans[id]} />
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground">
+            By buying you agree to the{" "}
+            <Link href="/legal/terms" className="underline underline-offset-4">
+              Terms
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/legal/license"
+              className="underline underline-offset-4"
+            >
+              Pro License
+            </Link>
+            . Refundable within {refundDays} days, no questions asked, see the{" "}
+            <Link
+              href="/legal/refunds"
+              className="underline underline-offset-4"
+            >
+              Refund Policy
+            </Link>
+            .
+          </p>
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 
@@ -328,28 +345,30 @@ function TeamUpgrade({ credit }: { credit: number }) {
   )
 
   return (
-    <section className="flex flex-col items-start gap-3">
-      <div className="flex flex-col gap-1">
-        <h2 className="font-medium">Need seats for your team?</h2>
-        <p className="text-sm text-pretty text-muted-foreground">
+    <Card render={<section />}>
+      <CardHeader>
+        <CardTitle render={<h2 />}>Need seats for your team?</CardTitle>
+        <CardDescription>
           Move to Team for up to {proPlans.team.seats} developers, with one
           shared token allowed in CI.{" "}
           {onSale
             ? `For ${sale.name}, Team is ${upgradePrice} once instead of $${proPlans.team.price}.`
             : `Your Solo purchase counts for $${credit}, so it’s ${upgradePrice} once.`}
-        </p>
-      </div>
-      <Button
-        variant="outline"
-        feedback
-        successLabel="Redirecting…"
-        errorLabel="Try again"
-        onClick={() => guard("checkout", () => startCheckout("team"))}
-      >
-        Upgrade to Team for {upgradePrice}
-      </Button>
+        </CardDescription>
+      </CardHeader>
+      <CardFooter>
+        <Button
+          variant="outline"
+          feedback
+          successLabel="Redirecting…"
+          errorLabel="Try again"
+          onClick={() => guard("checkout", () => startCheckout("team"))}
+        >
+          Upgrade to Team for {upgradePrice}
+        </Button>
+      </CardFooter>
       {dialog}
-    </section>
+    </Card>
   )
 }
 
@@ -406,26 +425,32 @@ function saveUpdates(
 
 function UpdateSettings({ plan }: { plan: Plan }) {
   return (
-    <section className="flex flex-col gap-5">
-      <h2 className="font-medium">Updates</h2>
-      <UpdateSwitch
-        id="email-updates"
-        label="Release emails"
-        description="A short email when new components and blocks ship."
-        defaultChecked={plan.emailUpdates}
-        onSave={(emailUpdates) => saveUpdates({ emailUpdates })}
-      />
-      <UpdateSwitch
-        id="whats-new"
-        label="What’s new dialog"
-        description="A one-time note on the site after a big release."
-        defaultChecked={plan.whatsNew}
-        onSave={async (whatsNew) => {
-          await saveUpdates({ whatsNew })
-          writeWhatsNewOff(!whatsNew)
-        }}
-      />
-    </section>
+    <Card render={<section />}>
+      <CardHeader>
+        <CardTitle render={<h2 />}>Updates</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-col gap-5">
+          <UpdateSwitch
+            id="email-updates"
+            label="Release emails"
+            description="A short email when new components and blocks ship."
+            defaultChecked={plan.emailUpdates}
+            onSave={(emailUpdates) => saveUpdates({ emailUpdates })}
+          />
+          <UpdateSwitch
+            id="whats-new"
+            label="What’s new dialog"
+            description="A one-time note on the site after a big release."
+            defaultChecked={plan.whatsNew}
+            onSave={async (whatsNew) => {
+              await saveUpdates({ whatsNew })
+              writeWhatsNewOff(!whatsNew)
+            }}
+          />
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 
@@ -648,47 +673,62 @@ function AccountContent() {
   const busy = confirming || waitingForClaim || claimState.checking
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-4">
       {notice}
-      <section className="flex items-center gap-4">
-        <Avatar size="xl">
-          {user.image ? <AvatarImage src={user.image} alt="" /> : null}
-          <AvatarFallback>{user.name.slice(0, 1).toUpperCase()}</AvatarFallback>
-        </Avatar>
-        <div className="flex min-w-0 flex-col gap-0.5">
-          <p className="truncate font-medium">{user.name}</p>
-          <p className="truncate text-sm text-muted-foreground">{user.email}</p>
-        </div>
-      </section>
-      <dl className="grid grid-cols-[auto_1fr] items-center gap-x-8 gap-y-3 text-sm">
-        <dt className="text-muted-foreground">Plan</dt>
-        <dd>
-          <PlanStatus plan={plan} confirming={busy} />
-        </dd>
-        {plan?.via === "member" ? (
-          <>
-            <dt className="text-muted-foreground">Seat on</dt>
-            <dd>{plan.teamOwner}’s team</dd>
-          </>
-        ) : plan?.purchasedAt ? (
-          <>
-            <dt className="text-muted-foreground">Purchased</dt>
-            <dd>{dateFormat.format(new Date(plan.purchasedAt))}</dd>
-          </>
-        ) : null}
-        {plan && plan.providers.length > 0 ? (
-          <>
-            <dt className="text-muted-foreground">Signed in with</dt>
+      <Card render={<section aria-label="Profile" />}>
+        <CardHeader className="items-center">
+          <div className="flex min-w-0 items-center gap-3">
+            <Avatar size="lg">
+              {user.image ? <AvatarImage src={user.image} alt="" /> : null}
+              <AvatarFallback>
+                {user.name.slice(0, 1).toUpperCase()}
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <p className="truncate font-medium">{user.name}</p>
+              <p className="truncate text-sm text-muted-foreground">
+                {user.email}
+              </p>
+            </div>
+          </div>
+          <CardAction className="self-center">
+            <Button variant="outline" size="sm" onClick={() => signOut()}>
+              Sign out
+            </Button>
+          </CardAction>
+        </CardHeader>
+        <CardContent>
+          <dl className="grid grid-cols-[auto_1fr] items-center gap-x-8 gap-y-3 text-sm">
+            <dt className="text-muted-foreground">Plan</dt>
             <dd>
-              {plan.providers
-                .map((provider) => providerNames[provider] ?? provider)
-                .join(", ")}
+              <PlanStatus plan={plan} confirming={busy} />
             </dd>
-          </>
-        ) : null}
-        <dt className="text-muted-foreground">Member since</dt>
-        <dd>{dateFormat.format(new Date(user.createdAt))}</dd>
-      </dl>
+            {plan?.via === "member" ? (
+              <>
+                <dt className="text-muted-foreground">Seat on</dt>
+                <dd>{plan.teamOwner}’s team</dd>
+              </>
+            ) : plan?.purchasedAt ? (
+              <>
+                <dt className="text-muted-foreground">Purchased</dt>
+                <dd>{dateFormat.format(new Date(plan.purchasedAt))}</dd>
+              </>
+            ) : null}
+            {plan && plan.providers.length > 0 ? (
+              <>
+                <dt className="text-muted-foreground">Signed in with</dt>
+                <dd>
+                  {plan.providers
+                    .map((provider) => providerNames[provider] ?? provider)
+                    .join(", ")}
+                </dd>
+              </>
+            ) : null}
+            <dt className="text-muted-foreground">Member since</dt>
+            <dd>{dateFormat.format(new Date(user.createdAt))}</dd>
+          </dl>
+        </CardContent>
+      </Card>
       {plan && !plan.pro && !busy ? <ProUpgrade /> : null}
       {owned && isTeamPlan(owned) ? <TeamSeats /> : null}
       {plan?.pro ? <ProTokens /> : null}
@@ -696,11 +736,6 @@ function AccountContent() {
         <TeamUpgrade credit={plan.upgradeCredit} />
       ) : null}
       {plan ? <UpdateSettings plan={plan} /> : null}
-      <div>
-        <Button variant="outline" size="sm" onClick={() => signOut()}>
-          Sign out
-        </Button>
-      </div>
     </div>
   )
 }

@@ -1,6 +1,5 @@
 {
   "A ghost <l0/> that closes the nearest alert. It accepts every Button prop and must be used inside <l1/>.": "En yakın alert'i kapatan ghost bir <l0/>. Button'ın tüm prop'larını kabul eder ve <l1/> içinde kullanılmalıdır.",
-  "Actions": "Eylemler",
   "Activates the focused close button. Once the alert has collapsed, focus moves to the next focusable element, or the previous one when nothing follows.": "Odaktaki kapatma düğmesini etkinleştirir. Alert daraldıktan sonra odak, sonraki odaklanabilir öğeye, hiçbiri yoksa öncekine geçer.",
   "Add <l0/> to let people dismiss it. The alert collapses smoothly and the content below slides up. Dismiss it from the keyboard and focus moves to the next control, here “Reset”.": "Kişilerin kapatabilmesi için <l0/> ekleyin. Alert düzgünce daralır ve altındaki içerik yukarı kayar. Klavyeyle kapatın; odak bir sonraki kontrole, burada “Reset”e geçer.",
   "Alert component for React & shadcn/ui": "React ve shadcn/ui için Alert bileşeni",
@@ -36,7 +35,7 @@
   "The icon, content and close button mirror with the reading direction.": "Simge, içerik ve kapatma düğmesi okuma yönüne göre yansıtılır.",
   "Title only, description only and no icon all line up without extra classes. The grid places each part in its own column.": "Yalnızca başlık, yalnızca açıklama ve simgesiz durumlar ek sınıf gerekmeden hizalanır. Grid her parçayı kendi sütununa yerleştirir.",
   "With reduced motion on, alerts appear and disappear instantly.": "Azaltılmış hareket açıkken alert'ler anında görünür ve kaybolur.",
-  "`appearance=\"soft\"` drops the border and tints the whole surface with the variant color.": "`appearance=\"soft\"` kenarlığı kaldırır ve tüm yüzeyi variant rengiyle tonlar.",
+  "`appearance=\"soft\"` tints the whole surface with the variant color.": "`appearance=\"soft\"` tüm yüzeyi variant rengiyle tonlar.",
   "`destructive` and `warning` alerts get `role=\"alert\"` and are announced right away. Every other variant gets `role=\"status\"` and waits for a pause.": "`destructive` ve `warning` alert'leri `role=\"alert\"` alır ve hemen duyurulur. Diğer tüm variant'lar `role=\"status\"` alır ve bir duraklamayı bekler.",
   "`variant` colors only the icon, so the surface stays neutral and status reads at a glance without shouting.": "`variant` yalnızca simgeyi renklendirir; böylece yüzey nötr kalır ve durum bağırmadan bir bakışta okunur."
 }

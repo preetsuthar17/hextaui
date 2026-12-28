@@ -1,6 +1,7 @@
 import * as React from "react"
 
-import { factLinkClassName } from "@/components/site/fact-list"
+import { DocsCode, DocsSection } from "@/components/docs/docs-content"
+import { factLinkClassName, type Fact } from "@/components/site/fact-list"
 import Link from "@/components/site/link"
 import {
   componentCategories,
@@ -18,7 +19,7 @@ import {
 
 const internalDependencies = new Set(["cn"])
 
-function getDocsGlanceItems(slug: string): React.ReactNode[] {
+function getDocsFacts(slug: string): Fact[] {
   const entry = getDocsComponent(slug)
   const stats = getEntryStats(slug)
   const kind = getDocsKind(slug)
@@ -29,85 +30,101 @@ function getDocsGlanceItems(slug: string): React.ReactNode[] {
   const compared =
     kind === "component" &&
     getShadcnComparisons().some((item) => item.slug === slug)
+  const dependencies = stats.dependencies.filter(
+    (name) => !internalDependencies.has(name)
+  )
 
   return [
-    category ? (
-      <Link
-        href={getComponentCategoryHref(category.slug)}
-        className={factLinkClassName}
-      >
-        {t(category.name)}
-      </Link>
-    ) : (
-      t(kind === "component" ? "Component" : kind === "hook" ? "Hook" : "Utility")
-    ),
-    ...(stats.parts ? [t("{count} parts", { count: stats.parts })] : []),
-    t("{count} examples", { count: stats.examples }),
+    ...(category
+      ? [
+          {
+            label: "Category",
+            value: (
+              <Link
+                href={getComponentCategoryHref(category.slug)}
+                className={factLinkClassName}
+              >
+                {t(category.name)}
+              </Link>
+            ),
+          },
+        ]
+      : []),
+    ...(stats.parts ? [{ label: "Parts", value: stats.parts }] : []),
+    { label: "Examples", value: stats.examples },
     ...(stats.updated
       ? [
-          <time key="updated" dateTime={stats.updated}>
-            {t("Updated {date}", {
-              date: new Intl.DateTimeFormat(locale, {
-                dateStyle: "medium",
-                timeZone: "UTC",
-              }).format(new Date(`${stats.updated}T00:00:00Z`)),
-            })}
-          </time>,
+          {
+            label: "Updated",
+            value: (
+              <time dateTime={stats.updated}>
+                {new Intl.DateTimeFormat(locale, {
+                  dateStyle: "medium",
+                  timeZone: "UTC",
+                }).format(new Date(`${stats.updated}T00:00:00Z`))}
+              </time>
+            ),
+          },
+        ]
+      : []),
+    ...(dependencies.length
+      ? [
+          {
+            label: "Dependencies",
+            value: (
+              <ul className="flex flex-wrap gap-1.5">
+                {dependencies.map((name) => (
+                  <li key={name}>
+                    <DocsCode>{name}</DocsCode>
+                  </li>
+                ))}
+              </ul>
+            ),
+          },
         ]
       : []),
     ...(compared
       ? [
-          <Link
-            key="compare"
-            href={getShadcnComparisonHref(slug)}
-            className={factLinkClassName}
-          >
-            {t("vs shadcn/ui")}
-          </Link>,
+          {
+            label: "Compare",
+            value: (
+              <Link
+                href={getShadcnComparisonHref(slug)}
+                className={factLinkClassName}
+              >
+                {t("vs shadcn/ui")}
+              </Link>
+            ),
+          },
         ]
       : []),
   ]
 }
 
-function DocsGlance({ slug }: { slug: string }) {
-  const dependencies = getEntryStats(slug).dependencies.filter(
-    (name) => !internalDependencies.has(name)
-  )
-
+function DocsDetails({ facts }: { facts: Fact[] }) {
   return (
-    <div className="mt-2 flex flex-col gap-2.5 text-sm text-muted-foreground">
-      <ul
-        aria-label={t("At a glance")}
-        className="flex flex-wrap items-center gap-y-1"
-      >
-        {getDocsGlanceItems(slug).map((item, index) => (
-          <li
-            key={index}
-            className="flex items-center tabular-nums not-first:before:mx-2.5 not-first:before:text-border not-first:before:content-['·']"
-          >
-            {item}
-          </li>
+    <DocsSection title="Details" id="component-details">
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-8 gap-y-2.5 text-sm">
+        {facts.map((fact) => (
+          <React.Fragment key={fact.label}>
+            <dt className="text-muted-foreground">{fact.label}</dt>
+            <dd className="min-w-0 tabular-nums">{fact.value}</dd>
+          </React.Fragment>
         ))}
-      </ul>
-      {dependencies.length ? (
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <span>{t("Depends on")}</span>
-          <ul
-            aria-label={t("Dependencies")}
-            className="flex flex-wrap items-center gap-1.5"
-          >
-            {dependencies.map((name) => (
-              <li key={name}>
-                <code className="rounded-xs bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">
-                  {name}
-                </code>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-    </div>
+      </dl>
+    </DocsSection>
   )
 }
 
-export { DocsGlance }
+function DocsGlance({ slug }: { slug: string }) {
+  return (
+    <DocsDetails
+      facts={getDocsFacts(slug).map((fact) => ({
+        ...fact,
+        label: t(fact.label),
+      }))}
+    />
+  )
+}
+
+export { DocsDetails, DocsGlance }

@@ -19,7 +19,7 @@
   "Hide the line from screen readers.": "線をスクリーンリーダーから隠します。",
   "Icon-only segments need their own `aria-label`.": "アイコンのみのセグメントには、それぞれ `aria-label` が必要です。",
   "Joined corners, separators and nested clusters mirror in right-to-left layouts.": "連結した角、セパレーター、ネストしたまとまりは、右から左のレイアウトで反転します。",
-  "Moves through the segments in order. The focused segment rises so its ring and border are never covered.": "セグメントを順に移動します。フォーカス中のセグメントは前面に出るため、リングと枠線が隠れることはありません。",
+  "Moves through the segments in order. The focused segment rises so its focus ring is never covered.": "セグメントを順に移動します。フォーカス中のセグメントは前面に出るため、フォーカスリングが隠れることはありません。",
   "Nested groups": "ネストしたグループ",
   "Render a <label> to name an input in the group.": "<label> をレンダリングすると、グループ内の入力欄に名前を付けられます。",
   "Separators": "セパレーター",

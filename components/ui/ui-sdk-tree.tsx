@@ -137,7 +137,7 @@ function TreeItemCheckbox({
   return (
     <TreePrimitive.TreeItemCheckbox
       className={mergeClassName(
-        "relative inline-flex size-4 shrink-0 items-center justify-center rounded-[calc(var(--radius-sm)*0.5)] bg-background text-primary-foreground inset-ring-(length:--hairline) inset-ring-muted-foreground/80 transition-[background-color,box-shadow] duration-150 ease-out-quint group-hover/tree-label:inset-ring-foreground/70 data-indeterminate:bg-primary data-indeterminate:inset-ring-primary dark:bg-input/30 dark:data-indeterminate:bg-primary forced-colors:border data-checked:bg-primary data-checked:inset-ring-primary dark:data-checked:bg-primary [&>svg]:size-3.5",
+        "relative inline-flex size-4 shrink-0 items-center justify-center rounded-[calc(var(--radius-sm)*0.5)] bg-control-off text-primary-foreground inset-ring-(length:--hairline) inset-ring-control-edge transition-[background-color,box-shadow] duration-150 ease-out-quint not-data-checked:not-data-indeterminate:group-hover/tree-label:bg-foreground/30 data-indeterminate:bg-primary data-indeterminate:inset-ring-primary forced-colors:border data-checked:bg-primary data-checked:inset-ring-primary [&>svg]:size-3.5",
         className
       )}
       {...props}

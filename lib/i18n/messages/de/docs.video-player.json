@@ -10,7 +10,6 @@
   "Always takes its own row above the buttons. Hover shows the time under the pointer, and the lighter track shows what has loaded.": "Belegt immer eine eigene Zeile über den Buttons. Hover zeigt die Zeit unter dem Zeiger, und die hellere Spur zeigt, was geladen ist.",
   "Bar": "Leiste",
   "Captions": "Untertitel",
-  "Component": "Komponente",
   "Custom controls": "Eigene Steuerelemente",
   "Enters or leaves full screen.": "Wechselt in den Vollbildmodus oder verlässt ihn.",
   "Error": "Fehler",

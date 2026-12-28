@@ -1,6 +1,7 @@
 {
   "Articles from the maker of HextaUI on shadcn/ui, Base UI, the hard UI states, AI chat interfaces, e-commerce UI and registries that AI coding agents can use.": "Artículos del creador de HextaUI sobre shadcn/ui, Base UI, los estados difíciles de la UI, interfaces de chat con IA, UI de e-commerce y registros que pueden usar los agentes de IA para programar.",
   "HextaUI blog: shadcn/ui, AI chat and e-commerce UI": "Blog de HextaUI: shadcn/ui, chat con IA y UI de e-commerce",
+  "Let AI agents read and use your React UI with Vercel's UI SDK: createAgent, snapshot, act, allow, source agent, definePrimitive and WebMCP registerTools.": "Deja que agentes de IA lean y usen tu UI React con UI SDK de Vercel: createAgent, snapshot, act, allow, source agent, definePrimitive y registerTools de WebMCP.",
   "Notes from building HextaUI: shadcn/ui and Base UI, the states most interfaces skip, AI chat screens, checkout and store admin UI, and registries for coding agents.": "Notas de la construcción de HextaUI: shadcn/ui y Base UI, los estados que la mayoría de las interfaces se saltan, pantallas de chat con IA, UI de checkout y de admin de tienda, y registros para agentes de programación.",
   "The hard parts, written down": "Lo difícil, por escrito"
 }

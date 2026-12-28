@@ -6,7 +6,6 @@
   "Called on every status change.",
   "Called with the rejection reason.",
   "Calls to `track()` while a request is in flight are ignored, so a double click or a held Enter key never sends the request twice.",
-  "Forms",
   "Give each button its own hook. Two buttons sharing one `buttonProps` both show the same status.",
   "Held for 2 seconds by default, then returns to idle.",
   "Held for 4 seconds by default. While the pointer is over the button, or it has keyboard focus, the reset waits until they leave, plus 600ms.",

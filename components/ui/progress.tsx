@@ -95,7 +95,9 @@ const progressSegmentVariants = cva(
         "chart-5": "bg-chart-5",
       },
     },
-    compoundVariants: [{ variant: "default", tone: "none", className: "bg-primary" }],
+    compoundVariants: [
+      { variant: "default", tone: "none", className: "bg-primary" },
+    ],
     defaultVariants: {
       variant: "default",
       tone: "none",
@@ -206,7 +208,8 @@ function Progress({
   const total = segments
     ? segments.reduce(
         (sum, segment) =>
-          sum + (Number.isFinite(segment.value) ? Math.max(0, segment.value) : 0),
+          sum +
+          (Number.isFinite(segment.value) ? Math.max(0, segment.value) : 0),
         min
       )
     : undefined

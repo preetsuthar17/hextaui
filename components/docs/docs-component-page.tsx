@@ -2,7 +2,6 @@ import * as React from "react"
 
 import { DocsGlance } from "@/components/docs/docs-glance"
 import { DocsPage } from "@/components/docs/docs-page"
-import { DocsProBlocksNote } from "@/components/docs/docs-pro-blocks-note"
 import { DocsRelated } from "@/components/docs/docs-related"
 import { JsonLd } from "@/components/site/json-ld"
 import { TrackedLink } from "@/components/site/tracked-link"
@@ -13,11 +12,7 @@ import {
   isUiSdkEntry,
   uiSdkVersion,
 } from "@/lib/docs"
-import {
-  getProBlocksUsing,
-  getRelatedBlocks,
-  getRelatedDocs,
-} from "@/lib/docs-related"
+import { getRelatedBlocks, getRelatedDocs } from "@/lib/docs-related"
 import { T, t } from "@/lib/i18n/rich"
 import { ogImagePath } from "@/lib/metadata"
 import { docsArticleJsonLd } from "@/lib/structured-data"
@@ -56,12 +51,6 @@ function DocsComponentPage({
           </p>
         ) : undefined
       }
-      note={
-        <>
-          <DocsGlance slug={component.slug} />
-          <DocsProBlocksNote links={getProBlocksUsing(component.slug)} />
-        </>
-      }
     >
       <JsonLd
         data={docsArticleJsonLd({
@@ -84,6 +73,7 @@ function DocsComponentPage({
         })}
       />
       {children}
+      <DocsGlance slug={component.slug} />
       <DocsRelated title="Related" links={getRelatedDocs(component.slug)} />
       <DocsRelated
         title="Used in Pro blocks"

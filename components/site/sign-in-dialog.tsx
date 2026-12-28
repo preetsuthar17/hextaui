@@ -27,8 +27,8 @@ function SignInDialog({
         <DialogHeader>
           <DialogTitle>Sign in to HextaUI</DialogTitle>
           <DialogDescription>
-            Your account holds your Pro access and the tokens you use to
-            install Pro blocks.
+            Your account holds your Pro access and the tokens you use to install
+            Pro blocks.
           </DialogDescription>
         </DialogHeader>
         <DialogBody>

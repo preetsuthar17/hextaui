@@ -8,7 +8,6 @@
   "A grouped list of people. Separators start where the text starts, whatever sits in the media slot, so they line up under the names.": "人物のグループ化されたリスト。セパレーターは、メディアスロットの内容にかかわらずテキストの開始位置から始まるため、名前の下に揃います。",
   "A hairline with role=\"separator\".": "role=\"separator\" を持つ細い線。",
   "A trailing chevron that nudges toward the reading direction when its item is hovered. Accepts every Tabler icon prop.": "末尾の山形アイコン。項目にホバーすると、読む方向にわずかに動きます。Tabler アイコンのすべての props を受け付けます。",
-  "Actions": "アクション",
   "Clamped to one line.": "1 行に収めます。",
   "Clamped to two lines.": "2 行に収めます。",
   "Corner radius of a grouped surface. The first and last items follow it.": "グループ化された面の角丸の半径。最初と最後の項目はこれに従います。",

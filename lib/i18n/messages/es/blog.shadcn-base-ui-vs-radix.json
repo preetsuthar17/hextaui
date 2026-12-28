@@ -46,5 +46,6 @@
   "Two reasons were given. Base UI had reached a stable 1.6.0 with over six million weekly downloads, and projects created through `shadcn/create` were already choosing Base UI over Radix about two to one. The default followed what people were picking.": "Se dieron dos razones. Base UI había alcanzado una 1.6.0 estable con más de seis millones de descargas semanales, y los proyectos creados con `shadcn/create` ya elegían Base UI frente a Radix en una proporción de unos dos a uno. El valor por defecto siguió lo que la gente estaba eligiendo.",
   "What I would not do": "Lo que yo no haría",
   "What changed, in one paragraph": "Qué cambió, en un párrafo",
-  "Why the default moved": "Por qué se movió el valor por defecto"
+  "Why the default moved": "Por qué se movió el valor por defecto",
+  "shadcn/ui now defaults to Base UI instead of Radix. Every API change you will hit, the -b radix escape hatch and a migration order that does not hurt.": "shadcn/ui ahora usa Base UI por defecto en lugar de Radix. Todos los cambios de API con los que te vas a topar, la salida de emergencia -b radix y un orden de migración que no duele."
 }
