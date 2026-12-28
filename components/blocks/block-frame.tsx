@@ -37,7 +37,16 @@ function BlockFrame({
   lazy?: boolean
 }) {
   const [viewport, setViewport] = React.useState<Viewport>("desktop")
+  const [loaded, setLoaded] = React.useState(false)
+  const frame = React.useRef<HTMLIFrameElement>(null)
   const src = `/preview/blocks/${name}`
+
+  React.useEffect(() => {
+    const document = frame.current?.contentDocument
+    if (document?.readyState === "complete" && document.URL !== "about:blank") {
+      setLoaded(true)
+    }
+  }, [])
 
   return (
     <div className="flex flex-col gap-3">
@@ -81,14 +90,18 @@ function BlockFrame({
             viewport === "mobile" && "max-w-sm"
           )}
         >
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-1 flex flex-col items-center justify-center gap-2 bg-background text-sm text-muted-foreground motion-safe:animate-in motion-safe:delay-300 motion-safe:animation-duration-300 motion-safe:fade-in-0 motion-safe:fill-mode-backwards"
-          >
-            <Spinner size="sm" />
-            Loading {title}
-          </div>
+          {loaded ? null : (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-1 flex flex-col items-center justify-center gap-2 bg-background text-sm text-muted-foreground motion-safe:animate-in motion-safe:delay-300 motion-safe:animation-duration-300 motion-safe:fade-in-0 motion-safe:fill-mode-backwards"
+            >
+              <Spinner size="sm" />
+              Loading {title}
+            </div>
+          )}
           <iframe
+            ref={frame}
+            onLoad={() => setLoaded(true)}
             src={src}
             title={`${title} preview`}
             loading={lazy ? "lazy" : undefined}
