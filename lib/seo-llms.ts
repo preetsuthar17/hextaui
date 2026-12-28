@@ -3,7 +3,7 @@ import {
   getComponentCategoryHref,
 } from "@/lib/component-categories"
 import { docsEntries, getDocsExampleHref } from "@/lib/docs"
-import { getAllDocsExamples } from "@/lib/docs-examples"
+import { getAllDocsExamples } from "@/lib/docs-pages"
 import {
   getShadcnComparisonHref,
   getShadcnComparisons,

@@ -48,6 +48,9 @@ next-env.d.ts
 /pro/
 /lib/pro/generated/
 
+# per-page routes from scripts/build-routes.ts
+/app/**/(generated)/
+
 /founder/
 
 __pycache__/

@@ -12,11 +12,10 @@ import {
 import {
   docsInlineText,
   getDocsExampleName,
-  getDocsSections,
   isElement,
-  loadDocsPage,
   toArray,
 } from "@/lib/docs-markdown"
+import { getDocsSections, loadDocsPage } from "@/lib/docs-pages"
 import { readDocsSource } from "@/lib/docs-source"
 import type {
   McpEntry,
