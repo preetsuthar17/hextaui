@@ -34,7 +34,13 @@ function getProItem(name: string) {
       })),
     },
     files: item.files.map(
-      (file): ProFile => ({ path: file.path, code: file.code, html: fileHtml(file) })
+      (file): ProFile => ({
+        path: file.path,
+        code: file.code,
+        get html() {
+          return fileHtml(file)
+        },
+      })
     ),
   }
 }
