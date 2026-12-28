@@ -8,6 +8,7 @@ let pathname = "/docs/button"
 vi.mock("next/navigation", async (original) => ({
   ...(await original<typeof import("next/navigation")>()),
   usePathname: () => pathname,
+  useRouter: () => ({ prefetch() {} }),
 }))
 
 const sections = [
