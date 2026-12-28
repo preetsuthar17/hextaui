@@ -10,7 +10,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 const nav = vi.hoisted(() => ({ pathname: "/" }))
 
-vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname }))
+vi.mock("next/navigation", () => ({
+  usePathname: () => nav.pathname,
+  useRouter: () => ({ prefetch() {} }),
+}))
 
 const item = {
   id: "2026-12-20",

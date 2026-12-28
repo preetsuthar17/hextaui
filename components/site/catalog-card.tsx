@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import Link from "@/components/site/link"
-import { useRouter } from "next/navigation"
 import { cn } from "cn"
 
 function CatalogCard({ className, ...props }: React.ComponentProps<"li">) {
@@ -32,38 +31,13 @@ function CatalogCardPreview({
   )
 }
 
-function IntentLink({
-  href,
-  onPointerEnter,
-  onFocus,
-  ...props
-}: React.ComponentProps<typeof Link> & { href: string }) {
-  const router = useRouter()
-
-  return (
-    <Link
-      href={href}
-      prefetch={false}
-      onPointerEnter={(event) => {
-        onPointerEnter?.(event)
-        router.prefetch(href)
-      }}
-      onFocus={(event) => {
-        onFocus?.(event)
-        router.prefetch(href)
-      }}
-      {...props}
-    />
-  )
-}
-
 function CatalogCardLink({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof IntentLink>) {
+}: React.ComponentProps<typeof Link>) {
   return (
-    <IntentLink
+    <Link
       className={cn(
         "flex items-center px-3 py-2.5 text-sm font-medium outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-hidden",
         className
@@ -71,7 +45,7 @@ function CatalogCardLink({
       {...props}
     >
       {children}
-    </IntentLink>
+    </Link>
   )
 }
 
