@@ -85,7 +85,7 @@ function BlockFrame({
       <div className="rounded-xl bg-stage p-1.5">
         <div
           className={cn(
-            "relative isolate mx-auto h-150 w-full overflow-hidden rounded-(--frame-radius) [--frame-radius:calc(var(--radius-xl)-var(--spacing)*1.5)] transition-all duration-300 ease-out-quint motion-reduce:transition-none sm:h-200",
+            "relative isolate mx-auto h-150 w-full overflow-hidden rounded-(--frame-radius) transition-all duration-300 ease-out-quint [--frame-radius:calc(var(--radius-xl)-var(--spacing)*1.5)] motion-reduce:transition-none sm:h-200",
             viewport === "tablet" && "max-w-3xl",
             viewport === "mobile" && "max-w-sm"
           )}
