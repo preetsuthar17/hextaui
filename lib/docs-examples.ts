@@ -22,7 +22,6 @@ import {
   docsTable,
   getDocsExampleName,
   isElement,
-  loadDocsPage,
   toArray,
 } from "@/lib/docs-markdown"
 import { readDocsSource } from "@/lib/docs-source"
@@ -47,6 +46,8 @@ type DocsPageExamples = {
   api: DocsApiPart[]
   demo?: { file: string; previewClassName?: string; node: React.ReactNode }
 }
+
+type DocsPageComponent = () => React.ReactNode
 
 type WalkState = { slug: string; api: boolean; part: string | null }
 
@@ -115,11 +116,13 @@ function walk(node: React.ReactNode, state: WalkState, out: DocsPageExamples) {
 
 const pageCache = new Map<string, Promise<DocsPageExamples>>()
 
-function getDocsPageExamples(slug: string): Promise<DocsPageExamples> {
+function getDocsPageExamples(
+  slug: string,
+  Page: DocsPageComponent
+): Promise<DocsPageExamples> {
   const hit = pageCache.get(slug)
   if (hit) return hit
   const result = (async () => {
-    const { default: Page } = await loadDocsPage(slug)
     const out: DocsPageExamples = { examples: [], api: [] }
     walk(await Page(), { slug, api: false, part: null }, out)
     return out
@@ -128,21 +131,18 @@ function getDocsPageExamples(slug: string): Promise<DocsPageExamples> {
   return result
 }
 
-async function getDocsExamples(slug: string) {
-  return (await getDocsPageExamples(slug)).examples
+async function getDocsExamples(slug: string, Page: DocsPageComponent) {
+  return (await getDocsPageExamples(slug, Page)).examples
 }
 
-async function getDocsExample(slug: string, id: string) {
-  const page = await getDocsPageExamples(slug)
+async function getDocsExample(
+  slug: string,
+  id: string,
+  Page: DocsPageComponent
+) {
+  const page = await getDocsPageExamples(slug, Page)
   const example = page.examples.find((item) => item.id === id)
   return example ? { example, api: page.api, siblings: page.examples } : null
-}
-
-async function getAllDocsExamples() {
-  const pages = await Promise.all(
-    docsEntries.map((entry) => getDocsExamples(entry.slug))
-  )
-  return pages.flat()
 }
 
 function skipString(source: string, start: number) {
@@ -258,70 +258,9 @@ function getExampleDescription(
   )
 }
 
-async function getDocsExampleMarkdown(slug: string, id: string) {
-  const found = await getDocsExample(slug, id)
-  if (!found) return null
-  const { example, api, siblings } = found
-  const component = getDocsComponent(slug)
-  const href = getDocsExampleHref(example.file)
-  const file = `components/examples/${example.file}.tsx`
-  const source = await readDocsSource(file)
-  const text = getExampleText(example)
-  const parts = getExampleProps(api, source)
-  const others = siblings.filter((item) => item.id !== id)
-
-  return `${[
-    docsHeading(
-      1,
-      getExampleHeading(getExampleSubject(component), example.title)
-    ),
-    ...(text ? [`> ${text}`] : []),
-    `Component docs: ${absoluteUrl(`/docs/${slug}`)}`,
-    docsHeading(2, "Add this example"),
-    docsFence(
-      `npx shadcn@latest add ${absoluteUrl(`/r/${getDocsExampleName(example.file)}.json`)}`,
-      "bash"
-    ),
-    `This adds ${"`"}${file}${"`"} with the ${component.name} component and the HextaUI theme tokens.`,
-    docsHeading(2, "Source"),
-    docsFence(source, "tsx", file),
-    ...(parts.length > 0
-      ? [
-          docsHeading(2, "Props in this example"),
-          ...parts.flatMap((part) => [
-            docsHeading(3, part.name),
-            docsTable(
-              ["Prop", "Type", "Default", "Description"],
-              part.props.map((prop) => [
-                docsCodeCell(prop.name),
-                docsCodeCell(prop.type),
-                docsCodeCell(prop.default),
-                prop.description ? docsCell(prop.description) : "",
-              ])
-            ),
-          ]),
-        ]
-      : []),
-    ...(others.length > 0
-      ? [
-          docsHeading(2, `More ${component.name} examples`),
-          others
-            .map(
-              (item) =>
-                `- [${item.title}](${absoluteUrl(getDocsExampleHref(item.file))})`
-            )
-            .join("\n"),
-        ]
-      : []),
-  ].join("\n\n")}\n`
-}
-
 export {
   getDocsPageExamples,
-  getAllDocsExamples,
-  getDocsExampleMarkdown,
   getDocsExample,
-  getDocsExampleHref,
   getDocsExamples,
   getExampleDescription,
   getExampleHeading,
@@ -332,4 +271,5 @@ export {
   jsxAttributes,
   type DocsApiPart,
   type DocsExampleEntry,
+  type DocsPageComponent,
 }

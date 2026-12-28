@@ -11,7 +11,6 @@ import { componentCategories } from "@/lib/component-categories"
 import { ogImagePath } from "@/lib/metadata"
 import { getOgPages } from "@/lib/og-pages"
 import { proBlocks } from "@/lib/pro/catalog"
-import { getShadcnComparisons } from "@/lib/shadcn-compare"
 import { absoluteUrl, isNoindexPath, isUnlistedPath } from "@/lib/site"
 
 export const dynamic = "force-static"
@@ -20,9 +19,6 @@ const appDir = path.join(process.cwd(), "app")
 
 const dynamicRoutes: Record<string, string[]> = {
   "/blocks/[name]": proBlocks.map((block) => block.name),
-  "/compare/shadcn-ui/[component]": getShadcnComparisons().map(
-    (comparison) => comparison.slug
-  ),
   "/components/[category]": componentCategories.map(
     (category) => category.slug
   ),
@@ -81,7 +77,11 @@ function sourcesFor(route: string, file: string) {
   if (post && isBlogSlug(post)) return [file, blogContentFile(post)]
   const compared = /^\/compare\/shadcn-ui\/([^/]+)$/.exec(route)?.[1]
   if (compared) {
-    return [file, `components/ui/${compared}.tsx`, "lib/shadcn-snapshot.json"]
+    return [
+      "components/site/shadcn-comparison-page.tsx",
+      `components/ui/${compared}.tsx`,
+      "lib/shadcn-snapshot.json",
+    ]
   }
   const category = /^\/components\/([^/]+)$/.exec(route)?.[1]
   if (category) return categorySources(category)
@@ -151,7 +151,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const history = hasHistory()
 
   return pages
-    .filter((page) => !ignored.has(page.file))
+    .filter(
+      (page) => !ignored.has(page.file) || page.file.includes("(generated)")
+    )
     .flatMap((page) =>
       expand(page.route).map((route) => ({
         url: absoluteUrl(route),

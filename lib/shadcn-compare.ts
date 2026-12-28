@@ -1,10 +1,10 @@
 import fs from "node:fs"
 import path from "node:path"
 
-import registry from "@/registry.json"
-import snapshot from "@/lib/shadcn-snapshot.json"
-import { getComponentFacts, type ComponentFacts } from "@/lib/component-facts"
-import { docsComponents, getDocsComponent } from "@/lib/docs"
+import registry from "../registry.json" with { type: "json" }
+import { getComponentFacts, type ComponentFacts } from "./component-facts.ts"
+import { docsComponents, getDocsComponent } from "./docs.ts"
+import snapshot from "./shadcn-snapshot.json" with { type: "json" }
 
 type ShadcnComparison = {
   slug: string

@@ -66,11 +66,7 @@ import { absoluteUrl, siteName } from "@/lib/site"
 
 type Element = React.ReactElement<Record<string, unknown>>
 
-type DocsPageModule = { default: () => React.ReactNode }
-
 type RenderOptions = { source: boolean; slug: string; exampleNames?: boolean }
-
-type DocsMarkdownSection = { title: string; markdown: string }
 
 function isElement(node: React.ReactNode): node is Element {
   return React.isValidElement(node)
@@ -589,12 +585,6 @@ function pageHeader(title: string, description: string) {
   ]
 }
 
-function loadDocsPage(slug: string): Promise<DocsPageModule> {
-  return slug === ""
-    ? import("../app/docs/page")
-    : import(`../app/docs/${slug}/page`)
-}
-
 function findDocsElement(
   node: React.ReactNode,
   type: React.ElementType
@@ -612,64 +602,6 @@ function findDocsElement(
     }
   }
   return undefined
-}
-
-async function renderDocsPage(slug: string, options: RenderOptions) {
-  const { default: Page } = await loadDocsPage(slug)
-  return blocks(await Page(), options)
-}
-
-function sectionTitle(node: React.ReactNode) {
-  if (!isElement(node)) {
-    return "Overview"
-  }
-  if (node.type === DocsSection) {
-    return String(node.props.title)
-  }
-  if (node.type === DocsInstall) {
-    return "Installation"
-  }
-  return "Overview"
-}
-
-async function getDocsSections(slug: string): Promise<DocsMarkdownSection[]> {
-  const { default: Page } = await loadDocsPage(slug)
-  const tree = await Page()
-  const page =
-    findDocsElement(tree, DocsComponentPage) ?? findDocsElement(tree, DocsPage)
-  const sections: DocsMarkdownSection[] = []
-
-  for (const child of toArray(page?.props.children as React.ReactNode)) {
-    const markdown = (
-      await blocks(child, { source: false, slug, exampleNames: true })
-    ).join("\n\n")
-    if (!markdown) {
-      continue
-    }
-    const title = sectionTitle(child)
-    const previous = sections.at(-1)
-    if (title === "Overview" && previous?.title === "Overview") {
-      previous.markdown = `${previous.markdown}\n\n${markdown}`
-    } else {
-      sections.push({ title, markdown })
-    }
-  }
-
-  return sections
-}
-
-async function getDocsMarkdown(slug: string, { source = true } = {}) {
-  const output = await renderDocsPage(slug, { source, slug })
-
-  if (source && docsEntries.some((item) => item.slug === slug)) {
-    output.push(
-      heading(2, "Notes for AI assistants"),
-      agentNotes.map((note) => `- ${note}`).join("\n"),
-      `Every ${siteName} doc: ${absoluteUrl("/llms.txt")}`
-    )
-  }
-
-  return `${output.join("\n\n")}\n`
 }
 
 const docsMarkdownPages = [
@@ -727,15 +659,12 @@ export {
   fence as docsFence,
   findDocsElement,
   getDocsExampleName,
-  getDocsSections,
   inline as docsInlineText,
   isElement,
   toArray,
-  getDocsMarkdown,
   getDocsLlms,
   getDocsMarkdownHref,
   heading as docsHeading,
-  loadDocsPage,
   table as docsTable,
   cell as docsCell,
 }

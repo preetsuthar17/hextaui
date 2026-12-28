@@ -3,13 +3,13 @@ import { describe, expect, it } from "vitest"
 import registry from "@/registry.json"
 import { docsEntries, getDocsComponent, getDocsTitle } from "@/lib/docs"
 import {
-  getAllDocsExamples,
   getExampleDescription,
   getExampleSubject,
   getExampleTitle,
   jsxAttributes,
 } from "@/lib/docs-examples"
 import { getDocsExampleName } from "@/lib/docs-markdown"
+import { getAllDocsExamples } from "@/lib/docs-pages"
 import { isLocalizedPath, languageAlternates } from "@/lib/i18n/config"
 
 describe("example pages", async () => {

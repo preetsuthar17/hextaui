@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 
 import sitemap from "@/app/sitemap"
 import { LegalPage, legalPages } from "@/components/legal/legal-page"
+import { ShadcnComparisonPage } from "@/components/site/shadcn-comparison-page"
 import { getHomeMarkdown } from "@/lib/agent-content"
 import { getBlogIndexMarkdown, getBlogPostMarkdown } from "@/lib/blog-content"
 import { blogPosts, getBlogHref, getBlogPost, isBlogSlug } from "@/lib/blog"
@@ -15,14 +16,18 @@ import {
   getComponentCategoryHref,
 } from "@/lib/component-categories"
 import { docsComponents, docsEntries, getDocsExampleHref } from "@/lib/docs"
-import { getAllDocsExamples, getDocsExampleMarkdown } from "@/lib/docs-examples"
 import {
   docsMarkdownPages,
   expandTree,
   findDocsElement,
-  getDocsMarkdown,
   renderMarkdownBlocks,
 } from "@/lib/docs-markdown"
+import {
+  getAllDocsExamples,
+  getDocsExampleMarkdown,
+  getDocsMarkdown,
+  loadDocsPage,
+} from "@/lib/docs-pages"
 import { getProBlocksUsing, getRelatedDocs } from "@/lib/docs-related"
 import {
   bullets,
@@ -97,8 +102,12 @@ const sitePages: Record<string, () => Promise<PageModule>> = {
 
 const loadBlockPage = (): Promise<PageModule> =>
   import("@/app/blocks/(detail)/[name]/page")
-const loadShadcnComparisonPage = (): Promise<PageModule> =>
-  import("@/app/compare/shadcn-ui/[component]/page")
+const loadShadcnComparisonPage = async (slug: string): Promise<PageModule> => {
+  const { default: Docs } = await loadDocsPage(slug)
+  return {
+    default: () => ShadcnComparisonPage({ slug, Docs }),
+  }
+}
 
 function metadataText(metadata: Metadata | undefined) {
   const title = metadata?.title
@@ -425,10 +434,10 @@ const renderers: MarkdownRenderer[] = [
     render: async (path) => {
       const component = slugOf(path, 3)
       if (!getShadcnComparison(component)) return null
-      const { markdown } = await renderPageTree(loadShadcnComparisonPage, {
-        params: { component },
-        expand: true,
-      })
+      const { markdown } = await renderPageTree(
+        () => loadShadcnComparisonPage(component),
+        { expand: true }
+      )
       return {
         markdown,
         related: [componentLink(component), ...getRelatedDocs(component)],

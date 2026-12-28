@@ -21,7 +21,10 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { titleCase } from "@/lib/docs"
-import { getDocsExamples, getDocsPageExamples } from "@/lib/docs-examples"
+import {
+  getDocsPageExamples,
+  type DocsPageComponent,
+} from "@/lib/docs-examples"
 import { getRegistryItemUrl } from "@/lib/docs-registry"
 import { t, translateNode } from "@/lib/i18n/rich"
 import { ogImagePath, pageMetadata } from "@/lib/metadata"
@@ -32,14 +35,6 @@ import {
   shadcnSnapshot,
 } from "@/lib/shadcn-compare"
 import { pageJsonLd } from "@/lib/structured-data"
-
-export const dynamicParams = false
-
-export function generateStaticParams() {
-  return getShadcnComparisons().map((comparison) => ({
-    component: comparison.slug,
-  }))
-}
 
 function copy(name: string) {
   const title = titleCase(name)
@@ -53,10 +48,8 @@ function copy(name: string) {
   }
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/compare/shadcn-ui/[component]">): Promise<Metadata> {
-  const comparison = getShadcnComparison((await params).component)
+function getShadcnComparisonMetadata(slug: string): Metadata {
+  const comparison = getShadcnComparison(slug)
   if (!comparison) return {}
   const { title, description } = copy(comparison.name)
 
@@ -85,16 +78,19 @@ function CodeList({ items }: { items: string[] }) {
   )
 }
 
-export default async function Page({
-  params,
-}: PageProps<"/compare/shadcn-ui/[component]">) {
-  const comparison = getShadcnComparison((await params).component)
+async function ShadcnComparisonPage({
+  slug,
+  Docs,
+}: {
+  slug: string
+  Docs: DocsPageComponent
+}) {
+  const comparison = getShadcnComparison(slug)
   if (!comparison) notFound()
-  const { slug, name, hexta, shadcn } = comparison
+  const { name, hexta, shadcn } = comparison
   const path = getShadcnComparisonHref(slug)
   const { heading, description } = copy(name)
-  const { api, demo } = await getDocsPageExamples(slug)
-  const examples = await getDocsExamples(slug)
+  const { api, demo, examples } = await getDocsPageExamples(slug, Docs)
   const describe = (part: string, prop: string) =>
     api
       .find((entry) => entry.name === part)
@@ -384,3 +380,5 @@ export default async function Page({
     </InfoPage>
   )
 }
+
+export { getShadcnComparisonMetadata, ShadcnComparisonPage }

@@ -19,12 +19,8 @@ import {
   type DocsProp,
 } from "@/components/docs/docs-props-table"
 import { getDocsExampleHref, getDocsSlug } from "@/lib/docs"
-import {
-  docsMarkdownPages,
-  isElement,
-  loadDocsPage,
-  toArray,
-} from "@/lib/docs-markdown"
+import { docsMarkdownPages, isElement, toArray } from "@/lib/docs-markdown"
+import { loadDocsPage } from "@/lib/docs-pages"
 import {
   blockPageSlug,
   docsPageHref,

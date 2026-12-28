@@ -3,7 +3,8 @@ import { notFound } from "next/navigation"
 import { DocsInstall } from "@/components/docs/docs-install"
 import { docsEntries } from "@/lib/docs"
 import { getDocsInstallSource } from "@/lib/docs-install-source"
-import { findDocsElement, loadDocsPage } from "@/lib/docs-markdown"
+import { findDocsElement } from "@/lib/docs-markdown"
+import { loadDocsPage } from "@/lib/docs-pages"
 
 export const dynamic = "force-static"
 export const dynamicParams = false

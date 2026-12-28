@@ -16,20 +16,20 @@ import { DocsRelated } from "@/components/docs/docs-related"
 import { JsonLd } from "@/components/site/json-ld"
 import {
   docsComponents,
-  docsEntries,
   getDocsComponent,
   getDocsExampleHref,
   type DocsTocItem,
 } from "@/lib/docs"
 import {
-  getAllDocsExamples,
   getDocsExample,
+  getDocsExamples,
   getExampleDescription,
   getExampleHeading,
   getExampleSubject,
   getExampleProps,
   getExampleText,
   getExampleTitle,
+  type DocsPageComponent,
 } from "@/lib/docs-examples"
 import { getDocsExampleName } from "@/lib/docs-markdown"
 import { getRelatedDocs } from "@/lib/docs-related"
@@ -38,33 +38,13 @@ import { ogImagePath, pageMetadata } from "@/lib/metadata"
 import { absoluteUrl } from "@/lib/site"
 import { docsArticleJsonLd } from "@/lib/structured-data"
 
-export const dynamicParams = false
-
 const linkClassName =
   "text-foreground underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground"
 
-export async function generateStaticParams() {
-  return (await getAllDocsExamples()).map((example) => ({
-    file: example.slug,
-    example: example.id,
-  }))
-}
+type Found = NonNullable<Awaited<ReturnType<typeof getDocsExample>>>
 
-async function load(
-  params: PageProps<"/docs/[file]/examples/[example]">["params"]
-) {
-  const { file, example } = await params
-  if (!docsEntries.some((entry) => entry.slug === file)) return null
-  const found = await getDocsExample(file, example)
-  return found ? { component: getDocsComponent(file), ...found } : null
-}
-
-export async function generateMetadata({
-  params,
-}: PageProps<"/docs/[file]/examples/[example]">): Promise<Metadata> {
-  const found = await load(params)
-  if (!found) return {}
-  const { component, example } = found
+function getExampleMetadata(slug: string, { example }: Found): Metadata {
+  const component = getDocsComponent(slug)
   const href = getDocsExampleHref(example.file)
 
   return {
@@ -80,12 +60,13 @@ export async function generateMetadata({
   }
 }
 
-export default async function Page({
-  params,
-}: PageProps<"/docs/[file]/examples/[example]">) {
-  const found = await load(params)
-  if (!found) notFound()
-  const { component, example, api, siblings } = found
+async function DocsExamplePage({
+  slug,
+  example,
+  api,
+  siblings,
+}: Found & { slug: string }) {
+  const component = getDocsComponent(slug)
   const href = getDocsExampleHref(example.file)
   const componentHref = `/docs/${component.slug}`
   const heading = getExampleHeading(getExampleSubject(component), example.title)
@@ -232,3 +213,23 @@ export default async function Page({
     </DocsPage>
   )
 }
+
+function createDocsExampleRoute(slug: string, Docs: DocsPageComponent) {
+  type Props = { params: Promise<{ example: string }> }
+
+  return {
+    generateStaticParams: async () =>
+      (await getDocsExamples(slug, Docs)).map(({ id }) => ({ example: id })),
+    generateMetadata: async ({ params }: Props): Promise<Metadata> => {
+      const found = await getDocsExample(slug, (await params).example, Docs)
+      return found ? getExampleMetadata(slug, found) : {}
+    },
+    Page: async ({ params }: Props) => {
+      const found = await getDocsExample(slug, (await params).example, Docs)
+      if (!found) notFound()
+      return DocsExamplePage({ slug, ...found })
+    },
+  }
+}
+
+export { createDocsExampleRoute }
