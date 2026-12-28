@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import Link from "@/components/site/link"
-import { useRouter } from "next/navigation"
 import { IconArrowRight } from "@tabler/icons-react"
 import { cn } from "cn"
 
@@ -35,38 +34,13 @@ function CatalogCardPreview({
   )
 }
 
-function IntentLink({
-  href,
-  onPointerEnter,
-  onFocus,
-  ...props
-}: React.ComponentProps<typeof Link> & { href: string }) {
-  const router = useRouter()
-
-  return (
-    <Link
-      href={href}
-      prefetch={false}
-      onPointerEnter={(event) => {
-        onPointerEnter?.(event)
-        router.prefetch(href)
-      }}
-      onFocus={(event) => {
-        onFocus?.(event)
-        router.prefetch(href)
-      }}
-      {...props}
-    />
-  )
-}
-
 function CatalogCardLink({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof IntentLink>) {
+}: React.ComponentProps<typeof Link>) {
   return (
-    <IntentLink
+    <Link
       className={cn(
         "group/link flex items-center justify-between gap-2 rounded-(--catalog-inner-radius) px-2.5 pt-1.5 pb-2 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden",
         className
@@ -78,7 +52,7 @@ function CatalogCardLink({
         aria-hidden
         className="size-4 text-muted-foreground transition duration-150 ease-out-cubic group-hover/link:translate-x-0.5 group-hover/link:text-foreground motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover/link:-translate-x-0.5"
       />
-    </IntentLink>
+    </Link>
   )
 }
 
@@ -103,13 +77,13 @@ function CatalogList({
     <ul className="hidden grid-cols-2 gap-2 in-data-[catalog-view=list]:grid sm:grid-cols-3 lg:grid-cols-4">
       {items.map((item) => (
         <li key={item.href}>
-          <IntentLink
+          <Link
             href={item.href}
             className="flex items-center gap-2 rounded-lg border px-4 py-3 text-sm font-medium transition-colors duration-150 outline-none hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:ring-3 focus-visible:ring-focus-ring focus-visible:outline-hidden motion-reduce:transition-none"
           >
             {item.title}
             <NewDot until={item.newUntil} />
-          </IntentLink>
+          </Link>
         </li>
       ))}
     </ul>

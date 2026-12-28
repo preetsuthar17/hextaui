@@ -4,6 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { SaleBanner } from "@/components/site/sale-banner"
 import { CheckoutButton } from "@/components/site/pricing-checkout"
 
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/",
+  useRouter: () => ({ prefetch() {} }),
+}))
+
 function visitFrom(timeZone: string, now: string) {
   vi.setSystemTime(new Date(now))
   vi.spyOn(Intl.DateTimeFormat.prototype, "resolvedOptions").mockReturnValue({
