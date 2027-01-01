@@ -1,3 +1,4 @@
+import Link from "@/components/site/link"
 import { DocsCodeBlock } from "@/components/docs/docs-code-block"
 import { DocsComponentPage } from "@/components/docs/docs-component-page"
 import {
@@ -75,8 +76,8 @@ export default function Page() {
 
       <DocsInstall
         dependencies={[
-          "@ui-sdk/react@0.1.0-beta.2",
-          "@ui-sdk/core@0.1.0-beta.2",
+          "@ui-sdk/react@0.1.0-beta.26",
+          "@ui-sdk/core@0.1.0-beta.26",
           "@tabler/icons-react",
           "class-variance-authority",
           "cn",
@@ -172,7 +173,12 @@ export default function Page() {
               <DocsCode>{'mode="none"'}</DocsCode> and{" "}
               <DocsCode>current</DocsCode>, the current page gets{" "}
               <DocsCode>aria-current</DocsCode>, its parents open and it takes
-              the tab stop.
+              the tab stop. This works from <DocsCode>items</DocsCode> or{" "}
+              <DocsCode>paths</DocsCode>. A tree written with{" "}
+              <DocsCode>TreeItem</DocsCode> parts only knows an item once it
+              renders, so list the parents in{" "}
+              <DocsCode>defaultExpanded</DocsCode> too, or set{" "}
+              <DocsCode>keepMounted</DocsCode>.
             </>
           }
         >
@@ -246,6 +252,272 @@ export default function Page() {
         </DocsExample>
       </DocsSection>
 
+      <DocsSection title="Controller">
+        <DocsParagraph>
+          Create one with <DocsCode>createTreeController()</DocsCode> and pass
+          it as <DocsCode>controller</DocsCode>.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Method"
+          attributes={[
+            {
+              name: "getExpanded()",
+              description: "The values of the expanded branches.",
+            },
+            {
+              name: "setExpanded(expanded, options?)",
+              description:
+                "Expands exactly these branches. Returns false when canceled.",
+            },
+            {
+              name: "isExpanded(value)",
+              description: "Whether a branch is expanded.",
+            },
+            {
+              name: "expand(value, options?)",
+              description: (
+                <>
+                  Expands a branch, loading its children first with{" "}
+                  <DocsCode>loadChildren</DocsCode> when it has none.
+                </>
+              ),
+            },
+            {
+              name: "collapse(value, options?)",
+              description:
+                "Collapses a branch. Focus inside it moves to the branch.",
+            },
+            {
+              name: "toggle(value, options?)",
+              description:
+                "Expands a collapsed branch, or collapses an expanded one.",
+            },
+            {
+              name: "expandAll(options?)",
+              description:
+                "Expands every branch, and every branch that renders inside one later.",
+            },
+            {
+              name: "collapseAll(options?)",
+              description: "Collapses every branch.",
+            },
+            {
+              name: "getValue()",
+              description: (
+                <>
+                  The selected value: a value or <DocsCode>null</DocsCode>, or a
+                  list with <DocsCode>mode: "multiple"</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "setValue(value, options?)",
+              description: "Selects these items.",
+            },
+            {
+              name: "getChecked()",
+              description: (
+                <>
+                  The checked value, as <DocsCode>checkStrategy</DocsCode>{" "}
+                  reports it.
+                </>
+              ),
+            },
+            {
+              name: "setChecked(checked, options?)",
+              description: "Sets the checked value.",
+            },
+            {
+              name: "checkedState(value)",
+              description: (
+                <>
+                  Whether an item's checkbox is checked, unchecked or{" "}
+                  <DocsCode>"indeterminate"</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "reveal(value)",
+              description:
+                "Expands an item's ancestors, scrolls it into view and focuses it.",
+            },
+            {
+              name: "focus(value?)",
+              description: "Focuses an item, or the item with the tab stop.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Change details">
+        <DocsParagraph>
+          Change callbacks get the new value first, then{" "}
+          <DocsCode>details</DocsCode>. <DocsCode>details.reason</DocsCode> says
+          why it changed, <DocsCode>details.event</DocsCode> is the DOM event
+          behind it, and <DocsCode>details.cancel()</DocsCode> stops the change.
+          A controlled component ignores <DocsCode>cancel()</DocsCode>, since
+          its next value comes from you.
+        </DocsParagraph>
+        <DocsParagraph>
+          <DocsCode>details.source</DocsCode> says how it was caused:{" "}
+          <DocsCode>mouse</DocsCode>, <DocsCode>touch</DocsCode>,{" "}
+          <DocsCode>pen</DocsCode>, <DocsCode>keyboard</DocsCode>,{" "}
+          <DocsCode>virtual</DocsCode>, <DocsCode>programmatic</DocsCode> or{" "}
+          <DocsCode>agent</DocsCode>. Use it for analytics and focus choices,
+          never to change behavior.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Reason"
+          attributes={[
+            {
+              name: "item-press",
+              description: (
+                <>
+                  A member of a collection was chosen: a menu item, a tab, a
+                  radio or a checkbox item. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "trigger-press",
+              description: (
+                <>
+                  Click, tap, Enter or Space on the part that opens, closes or
+                  toggles. Arrow keys that open a menu or submenu count too. A
+                  tap on a combobox's input that opens a sheet reports its{" "}
+                  <DocsCode>touchend</DocsCode>. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent | TouchEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "list-navigation",
+              description: (
+                <>
+                  Arrow, Home or End keys moved the selection, typing picked an
+                  item, or Ctrl or ⌘ with A selected every item of a listbox.
+                  Event: <DocsCode>KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "find-in-page",
+              description: (
+                <>
+                  The browser's find in page matched hidden content. Event:{" "}
+                  <DocsCode>Event</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+            {
+              name: "item-press",
+              description: (
+                <>
+                  A member of a collection was chosen: a menu item, a tab, a
+                  radio or a checkbox item. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "list-navigation",
+              description: (
+                <>
+                  Arrow, Home or End keys moved the selection, typing picked an
+                  item, or Ctrl or ⌘ with A selected every item of a listbox.
+                  Event: <DocsCode>KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+            {
+              name: "item-press",
+              description: (
+                <>
+                  A member of a collection was chosen: a menu item, a tab, a
+                  radio or a checkbox item. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Agents">
+        <DocsParagraph>
+          With the agent bridge from <DocsCode>@ui-sdk/react/agent</DocsCode>,
+          an agent reads this component in <DocsCode>snapshot()</DocsCode> and
+          changes it with <DocsCode>act()</DocsCode>. Each action goes through
+          the same change callbacks as a person’s input, with{" "}
+          <DocsCode>details.source</DocsCode> set to{" "}
+          <DocsCode>{'"agent"'}</DocsCode>. The{" "}
+          <Link href="/docs/ui-sdk-agents">agent bridge guide</Link> covers
+          permissions, confirmation and WebMCP tools.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Action"
+          attributes={[
+            {
+              name: "collapse",
+              description:
+                "Collapses a branch. Focus inside it moves to the branch.",
+            },
+            { name: "collapseAll", description: "Collapses every branch." },
+            {
+              name: "expand",
+              description: (
+                <>
+                  Expands a branch, loading its children first with{" "}
+                  <DocsCode>loadChildren</DocsCode> when it has none.
+                </>
+              ),
+            },
+            {
+              name: "expandAll",
+              description:
+                "Expands every branch, and every branch that renders inside one later.",
+            },
+            { name: "setChecked", description: "Sets the checked value." },
+            {
+              name: "setExpanded",
+              description:
+                "Expands exactly these branches. Returns false when canceled.",
+            },
+            { name: "setValue", description: "Selects these items." },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Server rendering">
+        <DocsParagraph>
+          Rows, their nesting, <DocsCode>aria-expanded</DocsCode> and the tab
+          stop render on the server. Each row carries{" "}
+          <DocsCode>--tree-level</DocsCode> for its indent, so nothing shifts
+          when the page hydrates.
+        </DocsParagraph>
+      </DocsSection>
       <DocsSection title="Keyboard">
         <DocsKeyboardTable
           keys={[
@@ -387,6 +659,31 @@ export default function Page() {
                 name: "controller",
                 type: "TreeController",
                 description: "From createTreeController().",
+              },
+              {
+                name: "announcement",
+                type: "((change: TreeAnnouncement) => string | null | undefined)",
+                description:
+                  "What screen readers hear when a branch expands, collapses, starts loading or fails to load. Return null for nothing. Expanding and collapsing are announced on Apple platforms only, where VoiceOver doesn't read the change.",
+              },
+              {
+                name: "focusableWhenDisabled",
+                type: "boolean",
+                description:
+                  "Whether disabled items take focus, so a screen reader still finds them.",
+              },
+              {
+                name: "onHighlight",
+                type: "((value: string, details: ListHighlightDetails) => void)",
+                description:
+                  "Runs when the keyboard moves focus to an item, with its row among the items that show, from 0. A virtualized list scrolls that row into view here, so an item it hasn't rendered can take focus once it does.",
+              },
+              {
+                name: "debug",
+                type: "boolean",
+                default: "false",
+                description:
+                  "Logs every change with its reason to the console, in development builds.",
               },
             ]}
           />
@@ -554,6 +851,109 @@ export default function Page() {
               {
                 name: "--tree-group-height",
                 description: "The group’s height while it animates.",
+              },
+            ]}
+          />
+        </DocsSection>
+        <DocsSection title="State" level={3}>
+          <DocsParagraph>
+            What render functions, state-based class names and slots receive,
+            part by part.
+          </DocsParagraph>
+          <DocsAttributesTable
+            label="Tree"
+            attributes={[
+              {
+                name: "mode: TreeMode",
+                description: "How many items can be selected.",
+              },
+              {
+                name: "checkable: boolean",
+                description: "Whether items have checkboxes.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether the whole tree is disabled, by its{" "}
+                    <DocsCode>disabled</DocsCode> option or a disabled fieldset
+                    around it.
+                  </>
+                ),
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="TreeItem, TreeItemLabel and TreeItemIndicator"
+            attributes={[
+              {
+                name: "expanded: boolean",
+                description: "Whether it's a branch that's expanded.",
+              },
+              {
+                name: "selected: boolean",
+                description: (
+                  <>
+                    Whether its value is in the tree's value. Separate from{" "}
+                    <DocsCode>checked</DocsCode>, which its checkbox sets.
+                  </>
+                ),
+              },
+              {
+                name: "checked: TreeCheckedState",
+                description: (
+                  <>
+                    Its checkbox: checked, unchecked or{" "}
+                    <DocsCode>"indeterminate"</DocsCode>. False without{" "}
+                    <DocsCode>checkable</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "disabled: boolean",
+                description:
+                  "Whether it can't be selected, checked, expanded or run.",
+              },
+              {
+                name: "branch: boolean",
+                description: "Whether it has children, or can load them.",
+              },
+              {
+                name: "level: number",
+                description: "Its depth, 1 at the top level.",
+              },
+              {
+                name: "current: boolean",
+                description: "Whether it's the current page's item.",
+              },
+              {
+                name: "loading: boolean",
+                description: "Whether its children are loading.",
+              },
+              {
+                name: "failed: boolean",
+                description: "Whether loading its children failed.",
+              },
+              {
+                name: "pending: boolean",
+                description: (
+                  <>
+                    Whether its <DocsCode>onAction</DocsCode> is still running.
+                  </>
+                ),
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="TreeGroup"
+            attributes={[
+              {
+                name: "expanded: boolean",
+                description: "Whether its branch is expanded.",
+              },
+              {
+                name: "level: number",
+                description: "The depth of the items in it.",
               },
             ]}
           />

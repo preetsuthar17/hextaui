@@ -1,3 +1,4 @@
+import Link from "@/components/site/link"
 import { DocsCodeBlock } from "@/components/docs/docs-code-block"
 import { DocsComponentPage } from "@/components/docs/docs-component-page"
 import {
@@ -71,8 +72,8 @@ export default function Page() {
 
       <DocsInstall
         dependencies={[
-          "@ui-sdk/react@0.1.0-beta.2",
-          "@ui-sdk/core@0.1.0-beta.2",
+          "@ui-sdk/react@0.1.0-beta.26",
+          "@ui-sdk/core@0.1.0-beta.26",
           "@tabler/icons-react",
           "cn",
         ]}
@@ -224,6 +225,282 @@ export default function Page() {
         </DocsExample>
       </DocsSection>
 
+      <DocsSection title="Controller">
+        <DocsParagraph>
+          Create one with <DocsCode>createTokenInputController()</DocsCode> and
+          pass it as <DocsCode>controller</DocsCode>.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Method"
+          attributes={[
+            { name: "getValue()", description: "The value: text and tokens." },
+            {
+              name: "setValue(value, options?)",
+              description:
+                "Replaces the value as one undoable step. Returns false when the change was canceled or nothing changed.",
+            },
+            {
+              name: "getText(codec?)",
+              description: (
+                <>
+                  The value as codec text, like <DocsCode>Ask @Ada</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "getLabel()",
+              description:
+                "The value as people read it, with each token's label.",
+            },
+            {
+              name: "insert(content, options?)",
+              description: (
+                <>
+                  Inserts text, a token or a value at the caret, the end or a
+                  range, as one undoable step. With <DocsCode>resolve</DocsCode>
+                  , a token is pending until it settles: updated with what it
+                  resolves to, removed if it rejects. A lone token gets a space
+                  after it unless whitespace follows, and the caret lands after
+                  that space. Returns false when the change was canceled.
+                </>
+              ),
+            },
+            {
+              name: "updateToken(id, patch)",
+              description:
+                "Changes a token's status, data or label without an undo step or a caret move. Returns false when there's no such token or nothing changed.",
+            },
+            {
+              name: "removeToken(id, options?)",
+              description:
+                "Removes a token as one undoable step. Returns false when the change was canceled or nothing changed.",
+            },
+            {
+              name: "undo()",
+              description:
+                "Undoes the last step. Returns false when there was none or the change was canceled.",
+            },
+            {
+              name: "redo()",
+              description:
+                "Redoes the last undone step. Returns false when there was none or the change was canceled.",
+            },
+            {
+              name: "canUndo()",
+              description: "Whether there's a step to undo.",
+            },
+            {
+              name: "canRedo()",
+              description: "Whether there's a step to redo.",
+            },
+            {
+              name: "clear(options?)",
+              description:
+                "Empties the input as one undoable step. Returns false when the change was canceled or nothing changed.",
+            },
+            {
+              name: "focus(options?)",
+              description:
+                "Focuses the editor, with the caret at its start or end.",
+            },
+            {
+              name: "editor",
+              description:
+                "The editor a TriggerMenu outside the token input reads and writes. A menu inside it finds it on its own.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Change details">
+        <DocsParagraph>
+          Change callbacks get the new value first, then{" "}
+          <DocsCode>details</DocsCode>. <DocsCode>details.reason</DocsCode> says
+          why it changed, <DocsCode>details.event</DocsCode> is the DOM event
+          behind it, and <DocsCode>details.cancel()</DocsCode> stops the change.
+          A controlled component ignores <DocsCode>cancel()</DocsCode>, since
+          its next value comes from you.
+        </DocsParagraph>
+        <DocsParagraph>
+          <DocsCode>details.source</DocsCode> says how it was caused:{" "}
+          <DocsCode>mouse</DocsCode>, <DocsCode>touch</DocsCode>,{" "}
+          <DocsCode>pen</DocsCode>, <DocsCode>keyboard</DocsCode>,{" "}
+          <DocsCode>virtual</DocsCode>, <DocsCode>programmatic</DocsCode> or{" "}
+          <DocsCode>agent</DocsCode>. Use it for analytics and focus choices,
+          never to change behavior.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Reason"
+          attributes={[
+            {
+              name: "input-change",
+              description: (
+                <>
+                  Typing, pasting or dropping changed a text field's value; in a
+                  combobox it can also open or close it, or Enter keeps the
+                  typed text as the value. Event: <DocsCode>Event</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "paste",
+              description: (
+                <>
+                  Files were pasted, like a screenshot, or text and tokens into
+                  a token input. Event: <DocsCode>ClipboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "drop",
+              description: (
+                <>
+                  Files were dropped on a drop zone, or text and tokens on a
+                  token input. Event: <DocsCode>DragEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "cut",
+              description: (
+                <>
+                  A selection was cut from a token input. Event:{" "}
+                  <DocsCode>ClipboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "undo",
+              description: (
+                <>
+                  Undo, from the keyboard, the Edit menu or a controller. Event:{" "}
+                  <DocsCode>KeyboardEvent | InputEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "redo",
+              description: (
+                <>
+                  Redo, from the keyboard, the Edit menu or a controller. Event:{" "}
+                  <DocsCode>KeyboardEvent | InputEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "remove-press",
+              description: (
+                <>
+                  A chip's remove part was pressed, or Backspace or Delete
+                  removed a chip or a span. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "item-press",
+              description: (
+                <>
+                  A member of a collection was chosen: a menu item, a tab, a
+                  radio or a checkbox item. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            { name: "reset", description: "A form reset." },
+            {
+              name: "restore",
+              description:
+                "The browser restored state, like after going back, or a saved value was read back from storage.",
+            },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+          ]}
+        />
+        <DocsAttributesTable
+          label="Callback"
+          attributes={[
+            {
+              name: "onValueChange",
+              description: (
+                <>
+                  On <DocsCode>TokenInput</DocsCode>, it gets{" "}
+                  <DocsCode>(value, details)</DocsCode>: the value, the reason,{" "}
+                  <DocsCode>inputType</DocsCode> and{" "}
+                  <DocsCode>removed</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "onSubmit",
+              description: (
+                <>
+                  On <DocsCode>TokenInput</DocsCode>, it gets{" "}
+                  <DocsCode>(value, details)</DocsCode>: the value, and the key
+                  press or menu choice that submitted.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Agents">
+        <DocsParagraph>
+          With the agent bridge from <DocsCode>@ui-sdk/react/agent</DocsCode>,
+          an agent reads this component in <DocsCode>snapshot()</DocsCode> and
+          changes it with <DocsCode>act()</DocsCode>. Each action goes through
+          the same change callbacks as a person’s input, with{" "}
+          <DocsCode>details.source</DocsCode> set to{" "}
+          <DocsCode>{'"agent"'}</DocsCode>. The{" "}
+          <Link href="/docs/ui-sdk-agents">agent bridge guide</Link> covers
+          permissions, confirmation and WebMCP tools.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Action"
+          attributes={[
+            {
+              name: "clear",
+              description:
+                "Empties the input as one undoable step. Returns false when the change was canceled or nothing changed.",
+            },
+            {
+              name: "insert",
+              description: (
+                <>
+                  Inserts text, a token or a value at the caret, the end or a
+                  range, as one undoable step. With <DocsCode>resolve</DocsCode>
+                  , a token is pending until it settles: updated with what it
+                  resolves to, removed if it rejects. A lone token gets a space
+                  after it unless whitespace follows, and the caret lands after
+                  that space. Returns false when the change was canceled.
+                </>
+              ),
+            },
+            {
+              name: "removeToken",
+              description:
+                "Removes a token as one undoable step. Returns false when the change was canceled or nothing changed.",
+            },
+            {
+              name: "setValue",
+              description:
+                "Replaces the value as one undoable step. Returns false when the change was canceled or nothing changed.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Server rendering">
+        <DocsParagraph>
+          The editor and its tokens render on the server, each token with its
+          name. Since 0.1.0-beta.26, text typed before the page hydrates is
+          kept.
+        </DocsParagraph>
+      </DocsSection>
       <DocsSection title="Keyboard">
         <DocsKeyboardTable
           keys={[
@@ -348,6 +625,13 @@ export default function Page() {
                 name: "controller",
                 type: "TokenInputController",
                 description: "From createTokenInputController().",
+              },
+              {
+                name: "debug",
+                type: "boolean",
+                default: "false",
+                description:
+                  "Logs every change with its reason to the console, in development builds.",
               },
             ]}
           />
@@ -497,6 +781,73 @@ export default function Page() {
               {
                 name: "data-disabled",
                 description: "Present when the item can’t be chosen.",
+              },
+            ]}
+          />
+        </DocsSection>
+        <DocsSection title="State" level={3}>
+          <DocsParagraph>
+            What render functions, state-based class names and slots receive,
+            part by part.
+          </DocsParagraph>
+          <DocsAttributesTable
+            label="TokenInput"
+            attributes={[
+              {
+                name: "empty: boolean",
+                description: "Whether the input holds nothing.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether the input is disabled, by itself or by a{" "}
+                    <DocsCode>{"<fieldset>"}</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "readOnly: boolean",
+                description:
+                  "Whether the input is read-only: it stays focusable, but typing, pastes and drops don't change it.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="TokenInputToken"
+            attributes={[
+              {
+                name: "token: Token",
+                description:
+                  "The token this part shows: the one the token input renders its content for.",
+              },
+              {
+                name: "selected: boolean",
+                description:
+                  "Whether the token is in the selection, or selected for removal.",
+              },
+              {
+                name: "pending: boolean",
+                description: "Whether the token is loading.",
+              },
+              {
+                name: "unresolved: boolean",
+                description:
+                  "Whether the token needs the user, like an ambiguous mention.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether the input is disabled, by itself or by a{" "}
+                    <DocsCode>{"<fieldset>"}</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "readOnly: boolean",
+                description:
+                  "Whether the input is read-only, so the token's remove button does nothing.",
               },
             ]}
           />

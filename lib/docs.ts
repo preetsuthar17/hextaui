@@ -645,9 +645,37 @@ const docsUiSdk: DocsComponent[] = [
       "A timeline on Vercel's UI SDK for activity, order progress and agent steps, vertical or horizontal, with statuses, timestamps, icon markers and a feed mode.",
     category: "data-display",
   },
+  {
+    name: "Meter",
+    slug: "ui-sdk-meter",
+    description:
+      "A meter on Vercel's UI SDK for credits, context windows and storage, with any range, units or currency, custom screen reader text and warning colors.",
+    category: "feedback",
+  },
+  {
+    name: "Stepper",
+    slug: "ui-sdk-stepper",
+    description:
+      "A stepper on Vercel's UI SDK for checkouts and setup wizards, linear or free, with step checks, completed and disabled steps, a controller and agent access.",
+    category: "navigation",
+  },
+  {
+    name: "Listbox",
+    slug: "ui-sdk-listbox",
+    description:
+      "A listbox on Vercel's UI SDK that keeps choices in view: one or many, Shift ranges, typeahead, groups, icons, object values, forms and agent access.",
+    category: "forms",
+  },
+  {
+    name: "Waterfall",
+    slug: "ui-sdk-waterfall",
+    description:
+      "A waterfall on Vercel's UI SDK for agent runs, traces and network requests: nested spans on one time axis, zoom, marks and a keyboard treegrid.",
+    category: "data-display",
+  },
 ]
 
-const uiSdkVersion = "0.1.0-beta.2"
+const uiSdkVersion = "0.1.0-beta.26"
 
 const docsUtilities: DocsComponent[] = [
   {
@@ -706,6 +734,18 @@ const docsGuides: DocsGuide[] = [
     title: "MCP server",
     description:
       "Connect Claude Code, Cursor, VS Code and other AI assistants to HextaUI, so they search the docs, read each API and install components for you.",
+  },
+  {
+    slug: "ui-sdk",
+    title: "UI SDK",
+    description:
+      "Set up HextaUI's styled UI SDK components: install, the cascade layer, pinning, state and change details, forms, server rendering, testing and known issues.",
+  },
+  {
+    slug: "ui-sdk-agents",
+    title: "Agent bridge",
+    description:
+      "Let an AI agent read and operate HextaUI's UI SDK components: snapshot and act, permissions, confirmation, observing changes, undo, a server-side model and WebMCP.",
   },
   {
     slug: "api",
@@ -821,6 +861,43 @@ const docsKeywords: Record<string, string[]> = {
     "agent steps",
     "ui sdk",
   ],
+  "ui-sdk-waterfall": [
+    "trace",
+    "spans",
+    "timeline chart",
+    "gantt",
+    "network waterfall",
+    "opentelemetry",
+    "agent trace",
+    "ui sdk",
+  ],
+  "ui-sdk-listbox": [
+    "list",
+    "multi select",
+    "options",
+    "picker",
+    "model picker",
+    "selection list",
+    "ui sdk",
+  ],
+  "ui-sdk-stepper": [
+    "steps",
+    "wizard",
+    "checkout",
+    "onboarding",
+    "multi-step form",
+    "progress steps",
+    "ui sdk",
+  ],
+  "ui-sdk-meter": [
+    "quota",
+    "usage",
+    "credits",
+    "storage",
+    "gauge",
+    "context window",
+    "ui sdk",
+  ],
   "ui-sdk-segmented-control": [
     "segmented",
     "toggle",
@@ -893,6 +970,17 @@ const docsKeywords: Record<string, string[]> = {
   "scroll-fade": ["mask", "gradient", "fade", "edge"],
   shimmer: ["loading text", "shine", "skeleton"],
   installation: ["install", "setup", "cli", "theme", "getting started"],
+  "ui-sdk": ["vercel", "headless", "beta", "setup", "cascade layer"],
+  "ui-sdk-agents": [
+    "agent",
+    "ai",
+    "webmcp",
+    "mcp",
+    "snapshot",
+    "act",
+    "permissions",
+    "confirm",
+  ],
   mcp: [
     "model context protocol",
     "ai",
@@ -951,6 +1039,10 @@ const docsTitles: Record<string, string> = {
   "ui-sdk-segmented-control":
     "Segmented Control on Vercel UI SDK for React & shadcn/ui",
   "ui-sdk-timeline": "Timeline on Vercel UI SDK for React & shadcn/ui",
+  "ui-sdk-meter": "Usage Meter on Vercel UI SDK for React & shadcn/ui",
+  "ui-sdk-stepper": "Stepper Wizard on Vercel UI SDK for React & shadcn/ui",
+  "ui-sdk-listbox": "Listbox on Vercel UI SDK for React & shadcn/ui",
+  "ui-sdk-waterfall": "Trace Waterfall on Vercel UI SDK for React & shadcn/ui",
   "use-autosize": "useAutosize: auto-resizing textarea hook for React",
   "use-button-feedback":
     "useButtonFeedback: async button states hook for React",
@@ -993,10 +1085,14 @@ const docsNav: DocsNavSection[] = [
   {
     title: "UI SDK",
     badge: "Beta",
-    items: docsUiSdk.map((component) => ({
-      title: component.name,
-      href: `/docs/${component.slug}`,
-    })),
+    items: [
+      { title: "Getting started", href: "/docs/ui-sdk" },
+      { title: "Agent bridge", href: "/docs/ui-sdk-agents" },
+      ...docsUiSdk.map((component) => ({
+        title: component.name,
+        href: `/docs/${component.slug}`,
+      })),
+    ],
   },
   {
     title: "Components",
@@ -1033,21 +1129,19 @@ const docsCategoryNames: Record<DocsCategory, string> = {
   media: "Media",
 }
 
-const docsSidebar = docsNav
-  .flatMap((section): DocsNavSection[] => {
-    if (section.title === "Components") {
-      return docsCategories.map((category) => ({
-        title: docsCategoryNames[category],
-        items: section.items.filter(
-          (_, index) => docsComponents[index].category === category
-        ),
-      }))
-    }
-    return section.title === "Getting started"
-      ? [section]
-      : [{ ...section, collapsed: true }]
-  })
-  .sort((a, b) => Number(a.collapsed ?? false) - Number(b.collapsed ?? false))
+const docsSidebar = docsNav.flatMap((section): DocsNavSection[] => {
+  if (section.title === "Components") {
+    return docsCategories.map((category) => ({
+      title: docsCategoryNames[category],
+      items: section.items.filter(
+        (_, index) => docsComponents[index].category === category
+      ),
+    }))
+  }
+  return section.title === "Getting started"
+    ? [section]
+    : [{ ...section, collapsed: true }]
+})
 
 function getDocsPager(
   href: string,

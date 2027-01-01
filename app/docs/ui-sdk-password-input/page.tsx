@@ -1,3 +1,4 @@
+import Link from "@/components/site/link"
 import { DocsCodeBlock } from "@/components/docs/docs-code-block"
 import { DocsComponentPage } from "@/components/docs/docs-component-page"
 import {
@@ -62,8 +63,8 @@ export default function Page() {
 
       <DocsInstall
         dependencies={[
-          "@ui-sdk/react@0.1.0-beta.2",
-          "@ui-sdk/core@0.1.0-beta.2",
+          "@ui-sdk/react@0.1.0-beta.26",
+          "@ui-sdk/core@0.1.0-beta.26",
           "@tabler/icons-react",
           "cn",
         ]}
@@ -83,8 +84,8 @@ export default function Page() {
         <DocsParagraph>
           The control stays a native password field, so password managers,
           autofill and form submission work as they do everywhere else. Put form
-          options like <DocsCode>name</DocsCode>,{" "}
-          <DocsCode>required</DocsCode> and <DocsCode>autoComplete</DocsCode> on{" "}
+          options like <DocsCode>name</DocsCode>, <DocsCode>required</DocsCode>{" "}
+          and <DocsCode>autoComplete</DocsCode> on{" "}
           <DocsCode>PasswordInput</DocsCode>, and input attributes like{" "}
           <DocsCode>id</DocsCode> and <DocsCode>placeholder</DocsCode> on{" "}
           <DocsCode>PasswordInputControl</DocsCode>.
@@ -93,8 +94,8 @@ export default function Page() {
           <DocsCode>autoComplete</DocsCode> defaults to{" "}
           <DocsCode>current-password</DocsCode> for signing in. Use{" "}
           <DocsCode>new-password</DocsCode> to sign up or change a password, so
-          the browser offers a strong one, and{" "}
-          <DocsCode>off</DocsCode> for secrets that aren’t account passwords.
+          the browser offers a strong one, and <DocsCode>off</DocsCode> for
+          secrets that aren’t account passwords.
         </DocsParagraph>
       </DocsSection>
 
@@ -207,6 +208,232 @@ export default function Page() {
         </DocsExample>
       </DocsSection>
 
+      <DocsSection title="Controller">
+        <DocsParagraph>
+          Create one with <DocsCode>createPasswordInputController()</DocsCode>{" "}
+          and pass it as <DocsCode>controller</DocsCode>.
+        </DocsParagraph>
+        <DocsParagraph>
+          Every write method takes an optional{" "}
+          <DocsCode>{"{ reason, event }"}</DocsCode>, and runs the change
+          callback like typing or a press. <DocsCode>setVisible()</DocsCode> and{" "}
+          <DocsCode>toggleVisible()</DocsCode> return <DocsCode>false</DocsCode>{" "}
+          when the change is canceled.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Method"
+          attributes={[
+            { name: "getValue()", description: "The current value." },
+            {
+              name: "setValue(value, options?)",
+              description: (
+                <>
+                  Sets the value as if the user typed it, so{" "}
+                  <DocsCode>input</DocsCode> fires. Returns false when the
+                  change was canceled or nothing changed.
+                </>
+              ),
+            },
+            {
+              name: "clear(options?)",
+              description: (
+                <>
+                  Empties the field, as if the user deleted the text, so{" "}
+                  <DocsCode>input</DocsCode> fires. Returns false when the
+                  change was canceled or nothing changed.
+                </>
+              ),
+            },
+            {
+              name: "isVisible()",
+              description: "Whether the password is shown.",
+            },
+            {
+              name: "setVisible(visible, options?)",
+              description:
+                "Shows or hides the password. Returns false when canceled.",
+            },
+            {
+              name: "toggleVisible(options?)",
+              description:
+                "Shows the password if it's hidden, and hides it if it's shown. Returns false when canceled.",
+            },
+            { name: "focus()", description: "Moves focus to the field." },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Change details">
+        <DocsParagraph>
+          Change callbacks get the new value first, then{" "}
+          <DocsCode>details</DocsCode>. <DocsCode>details.reason</DocsCode> says
+          why it changed, <DocsCode>details.event</DocsCode> is the DOM event
+          behind it, and <DocsCode>details.cancel()</DocsCode> stops the change.
+          A controlled component ignores <DocsCode>cancel()</DocsCode>, since
+          its next value comes from you.
+        </DocsParagraph>
+        <DocsParagraph>
+          <DocsCode>details.source</DocsCode> says how it was caused:{" "}
+          <DocsCode>mouse</DocsCode>, <DocsCode>touch</DocsCode>,{" "}
+          <DocsCode>pen</DocsCode>, <DocsCode>keyboard</DocsCode>,{" "}
+          <DocsCode>virtual</DocsCode>, <DocsCode>programmatic</DocsCode> or{" "}
+          <DocsCode>agent</DocsCode>. Use it for analytics and focus choices,
+          never to change behavior.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Reason"
+          attributes={[
+            {
+              name: "input-change",
+              description: (
+                <>
+                  Typing, pasting or dropping changed a text field's value; in a
+                  combobox it can also open or close it, or Enter keeps the
+                  typed text as the value. Event: <DocsCode>Event</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "clear-press",
+              description: (
+                <>
+                  A Clear part was pressed, like on an input, a select or a
+                  combobox. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            { name: "reset", description: "A form reset." },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+            {
+              name: "toggle-press",
+              description: (
+                <>
+                  A toggle was pressed: a password input's, which shows or hides
+                  the password, or a carousel's, which starts or stops rotation.
+                  Event: <DocsCode>MouseEvent | KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "form-submit",
+              description: (
+                <>
+                  The form was submitted, which hides a shown password so the
+                  browser offers to save it. Event:{" "}
+                  <DocsCode>SubmitEvent</DocsCode>.
+                </>
+              ),
+            },
+            { name: "reset", description: "A form reset." },
+            {
+              name: "page-hide",
+              description: (
+                <>
+                  The page was hidden, like when navigating away, which hides a
+                  shown password before the browser keeps the page. Event:{" "}
+                  <DocsCode>PageTransitionEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+          ]}
+        />
+        <DocsAttributesTable
+          label="Callback"
+          attributes={[
+            {
+              name: "onValueChange",
+              description: (
+                <>
+                  On <DocsCode>PasswordInput</DocsCode>, it gets{" "}
+                  <DocsCode>(value, details)</DocsCode>: the new password and
+                  the reason.
+                </>
+              ),
+            },
+            {
+              name: "onVisibleChange",
+              description: (
+                <>
+                  On <DocsCode>PasswordInput</DocsCode>, it gets{" "}
+                  <DocsCode>(visible, details)</DocsCode>: whether the password
+                  wants to show, and the reason.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Agents">
+        <DocsParagraph>
+          With the agent bridge from <DocsCode>@ui-sdk/react/agent</DocsCode>,
+          an agent reads this component in <DocsCode>snapshot()</DocsCode> and
+          changes it with <DocsCode>act()</DocsCode>. Each action goes through
+          the same change callbacks as a person’s input, with{" "}
+          <DocsCode>details.source</DocsCode> set to{" "}
+          <DocsCode>{'"agent"'}</DocsCode>. The{" "}
+          <Link href="/docs/ui-sdk-agents">agent bridge guide</Link> covers
+          permissions, confirmation and WebMCP tools.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Action"
+          attributes={[
+            {
+              name: "clear",
+              description: (
+                <>
+                  Empties the field, as if the user deleted the text, so{" "}
+                  <DocsCode>input</DocsCode> fires. Returns false when the
+                  change was canceled or nothing changed.
+                </>
+              ),
+            },
+            {
+              name: "setValue",
+              description: (
+                <>
+                  Sets the value as if the user typed it, so{" "}
+                  <DocsCode>input</DocsCode> fires. Returns false when the
+                  change was canceled or nothing changed.
+                </>
+              ),
+            },
+            {
+              name: "setVisible",
+              description:
+                "Shows or hides the password. Returns false when canceled.",
+            },
+            {
+              name: "toggleVisible",
+              description:
+                "Shows the password if it's hidden, and hides it if it's shown. Returns false when canceled.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Server rendering">
+        <DocsParagraph>
+          The field and its toggle render on the server. The password never goes
+          into a <DocsCode>data-</DocsCode> attribute, but a controlled{" "}
+          <DocsCode>value</DocsCode> ends up in the input’s{" "}
+          <DocsCode>value</DocsCode> attribute, which React does for every
+          controlled input. The examples stay uncontrolled for that reason.
+        </DocsParagraph>
+      </DocsSection>
       <DocsSection title="Keyboard">
         <DocsKeyboardTable
           keys={[
@@ -294,6 +521,13 @@ export default function Page() {
                 type: "PasswordInputController",
                 description: "From createPasswordInputController().",
               },
+              {
+                name: "debug",
+                type: "boolean",
+                default: "false",
+                description:
+                  "Logs every change with its reason to the console, in development builds.",
+              },
             ]}
           />
           <DocsAttributesTable
@@ -372,7 +606,8 @@ export default function Page() {
               {
                 name: "children",
                 type: "ReactNode | (state) => ReactNode",
-                description: "Defaults to an eye that crossfades to a closed eye.",
+                description:
+                  "Defaults to an eye that crossfades to a closed eye.",
               },
               { name: "render", type: renderType },
             ]}
@@ -444,6 +679,48 @@ export default function Page() {
               {
                 name: "data-score",
                 description: "The score, from 0 for empty to 4.",
+              },
+            ]}
+          />
+        </DocsSection>
+        <DocsSection title="State" level={3}>
+          <DocsParagraph>
+            What render functions, state-based class names and slots receive,
+            part by part.
+          </DocsParagraph>
+          <DocsAttributesTable
+            label="PasswordInput"
+            attributes={[
+              {
+                name: "visible: boolean",
+                description: "Whether the password is shown.",
+              },
+              {
+                name: "capsLock: boolean",
+                description:
+                  "Whether Caps Lock is on while the field has focus.",
+              },
+              {
+                name: "filled: boolean",
+                description: "Whether the field holds any text.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether the field is disabled, by itself, its Field or a{" "}
+                    <DocsCode>{"<fieldset>"}</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "readOnly: boolean",
+                description: "Whether the field is read-only.",
+              },
+              {
+                name: "required: boolean",
+                description:
+                  "Whether a form won't submit while the field is empty.",
               },
             ]}
           />

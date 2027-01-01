@@ -126,4 +126,16 @@ describe("UI SDK Tree", () => {
     expect(html).toContain('data-slot="tree"')
     expect(html).toContain("Banana")
   })
+
+  it("opens the folders above the current page from items alone", () => {
+    const { getByRole } = render(
+      <Tree aria-label="Groceries" items={items} mode="none" current="banana" />
+    )
+    expect(
+      getByRole("treeitem", { name: "Fruit" }).getAttribute("aria-expanded")
+    ).toBe("true")
+    expect(
+      getByRole("treeitem", { name: "Banana" }).getAttribute("aria-current")
+    ).toBe("page")
+  })
 })

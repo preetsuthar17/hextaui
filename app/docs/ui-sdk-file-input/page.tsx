@@ -1,3 +1,4 @@
+import Link from "@/components/site/link"
 import { DocsCodeBlock } from "@/components/docs/docs-code-block"
 import { DocsComponentPage } from "@/components/docs/docs-component-page"
 import {
@@ -82,8 +83,8 @@ export default function Page() {
 
       <DocsInstall
         dependencies={[
-          "@ui-sdk/react@0.1.0-beta.2",
-          "@ui-sdk/core@0.1.0-beta.2",
+          "@ui-sdk/react@0.1.0-beta.26",
+          "@ui-sdk/core@0.1.0-beta.26",
           "@tabler/icons-react",
           "class-variance-authority",
           "cn",
@@ -172,8 +173,8 @@ export default function Page() {
           title="Prompt attachments"
           description={
             <>
-              With <DocsCode>{'variant="composer"'}</DocsCode>, the drop zone
-              is the card around a message box, and{" "}
+              With <DocsCode>{'variant="composer"'}</DocsCode>, the drop zone is
+              the card around a message box, and{" "}
               <DocsCode>{'layout="chips"'}</DocsCode> lists files as compact
               chips. <DocsCode>pasteTarget</DocsCode> takes pasted screenshots
               from the text area, while pasted text stays text.
@@ -265,6 +266,158 @@ export default function Page() {
         </DocsExample>
       </DocsSection>
 
+      <DocsSection title="Controller">
+        <DocsParagraph>
+          Create one with <DocsCode>createFileInputController()</DocsCode> and
+          pass it as <DocsCode>controller</DocsCode>.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Method"
+          attributes={[
+            { name: "getValue()", description: "The files it holds." },
+            {
+              name: "setValue(files, options?)",
+              description:
+                "Replaces the files, without checking them. Returns false when canceled.",
+            },
+            {
+              name: "addFiles(files, options?)",
+              description:
+                "Runs files through the checks and adds the accepted ones, like a drop. Returns false when disabled or canceled.",
+            },
+            {
+              name: "removeFile(file, options?)",
+              description:
+                "Removes one file. Returns false when it isn't there, or the change is canceled.",
+            },
+            { name: "clear(options?)", description: "Removes every file." },
+            {
+              name: "open()",
+              description:
+                "Opens the file picker. Browsers only allow it during a user action, like a click. Returns false when disabled.",
+            },
+            { name: "focus()", description: "Moves focus to the trigger." },
+            {
+              name: "isDragging()",
+              description: "Whether files are being dragged over a drop zone.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Change details">
+        <DocsParagraph>
+          Change callbacks get the new value first, then{" "}
+          <DocsCode>details</DocsCode>. <DocsCode>details.reason</DocsCode> says
+          why it changed, <DocsCode>details.event</DocsCode> is the DOM event
+          behind it, and <DocsCode>details.cancel()</DocsCode> stops the change.
+          A controlled component ignores <DocsCode>cancel()</DocsCode>, since
+          its next value comes from you.
+        </DocsParagraph>
+        <DocsParagraph>
+          <DocsCode>details.source</DocsCode> says how it was caused:{" "}
+          <DocsCode>mouse</DocsCode>, <DocsCode>touch</DocsCode>,{" "}
+          <DocsCode>pen</DocsCode>, <DocsCode>keyboard</DocsCode>,{" "}
+          <DocsCode>virtual</DocsCode>, <DocsCode>programmatic</DocsCode> or{" "}
+          <DocsCode>agent</DocsCode>. Use it for analytics and focus choices,
+          never to change behavior.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Reason"
+          attributes={[
+            {
+              name: "picker",
+              description: (
+                <>
+                  Files were chosen in the system's file picker. Its input's{" "}
+                  <DocsCode>change</DocsCode> event. Event:{" "}
+                  <DocsCode>Event</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "drop",
+              description: (
+                <>
+                  Files were dropped on a drop zone, or text and tokens on a
+                  token input. Event: <DocsCode>DragEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "paste",
+              description: (
+                <>
+                  Files were pasted, like a screenshot, or text and tokens into
+                  a token input. Event: <DocsCode>ClipboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "remove-press",
+              description: (
+                <>
+                  A chip's remove part was pressed, or Backspace or Delete
+                  removed a chip or a span. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            { name: "reset", description: "A form reset." },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Agents">
+        <DocsParagraph>
+          With the agent bridge from <DocsCode>@ui-sdk/react/agent</DocsCode>,
+          an agent reads this component in <DocsCode>snapshot()</DocsCode> and
+          changes it with <DocsCode>act()</DocsCode>. Each action goes through
+          the same change callbacks as a person’s input, with{" "}
+          <DocsCode>details.source</DocsCode> set to{" "}
+          <DocsCode>{'"agent"'}</DocsCode>. The{" "}
+          <Link href="/docs/ui-sdk-agents">agent bridge guide</Link> covers
+          permissions, confirmation and WebMCP tools.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Action"
+          attributes={[
+            {
+              name: "addFiles",
+              description:
+                "Runs files through the checks and adds the accepted ones, like a drop. Returns false when disabled or canceled.",
+            },
+            { name: "clear", description: "Removes every file." },
+            {
+              name: "open",
+              description:
+                "Opens the file picker. Browsers only allow it during a user action, like a click. Returns false when disabled.",
+            },
+            {
+              name: "removeFile",
+              description:
+                "Removes one file. Returns false when it isn't there, or the change is canceled.",
+            },
+            {
+              name: "setValue",
+              description:
+                "Replaces the files, without checking them. Returns false when canceled.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Server rendering">
+        <DocsParagraph>
+          The drop zone renders a native file input on the server, so the
+          trigger opens the file picker even before the page hydrates.
+        </DocsParagraph>
+      </DocsSection>
       <DocsSection title="Keyboard">
         <DocsKeyboardTable
           keys={[
@@ -287,8 +440,7 @@ export default function Page() {
             },
             {
               keys: ["Delete", "Backspace"],
-              description:
-                "Removes the focused file and focuses the next one.",
+              description: "Removes the focused file and focuses the next one.",
             },
             {
               keys: ["⌘V"],
@@ -312,8 +464,8 @@ export default function Page() {
           live region in English. Pass <DocsCode>announcement</DocsCode> to say
           it in your language, and <DocsCode>getReasonLabel</DocsCode> to{" "}
           <DocsCode>FileInputRejections</DocsCode> for its reasons. The drop
-          zone icon only lifts when motion is allowed, and new rows fade in
-          only then too.
+          zone icon only lifts when motion is allowed, and new rows fade in only
+          then too.
         </DocsParagraph>
       </DocsSection>
 
@@ -348,9 +500,9 @@ export default function Page() {
               { name: "minSize", type: "number", description: "In bytes." },
               {
                 name: "validate",
-                type: "(file: File) => string | null",
+                type: "(file: File, details: { accepted: File[] }) => string | null",
                 description:
-                  "Return a reason to reject the file, after the built-in checks.",
+                  "Return a reason to reject the file, after the built-in checks. Its accepted list holds the files accepted earlier in the same drop, so a duplicate check catches two files with one name.",
               },
               { name: "directory", type: "boolean", default: "false" },
               {
@@ -376,6 +528,13 @@ export default function Page() {
               {
                 name: "children",
                 type: "ReactNode | (state) => ReactNode",
+              },
+              {
+                name: "debug",
+                type: "boolean",
+                default: "false",
+                description:
+                  "Logs every change with its reason to the console, in development builds.",
               },
             ]}
           />
@@ -515,6 +674,12 @@ export default function Page() {
                   "Defaults to a preview, the name, the size and a remove button. The state has the file and its index.",
               },
               { name: "render", type: renderType },
+              {
+                name: "file",
+                type: "File",
+                description:
+                  "The file this item shows. The list passes it to the items it renders.",
+              },
             ]}
           />
           <DocsAttributesTable
@@ -585,6 +750,109 @@ export default function Page() {
               {
                 name: 'data-slot="file-input-rejections"',
                 description: "Target the list of rejected files in CSS.",
+              },
+            ]}
+          />
+        </DocsSection>
+        <DocsSection title="State" level={3}>
+          <DocsParagraph>
+            What render functions, state-based class names and slots receive,
+            part by part.
+          </DocsParagraph>
+          <DocsAttributesTable
+            label="FileInput"
+            attributes={[
+              {
+                name: "value: readonly File[]",
+                description: "The files it holds.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether it's disabled, by itself or by a{" "}
+                    <DocsCode>{"<fieldset>"}</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "required: boolean",
+                description:
+                  "Whether a form won't submit while it holds no files.",
+              },
+              {
+                name: "dragging: boolean",
+                description:
+                  "Whether files are being dragged over one of its drop zones.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="FileInputDropzone"
+            attributes={[
+              {
+                name: "dragging: boolean",
+                description:
+                  "Whether files are being dragged over it, or over the page for a page-wide zone.",
+              },
+              {
+                name: "dragAccept: boolean",
+                description:
+                  "Whether the dragged files look acceptable, from their types and count.",
+              },
+              {
+                name: "dragReject: boolean",
+                description: (
+                  <>
+                    Whether a dragged file has a type{" "}
+                    <DocsCode>accept</DocsCode> rules out, or there are too
+                    many.
+                  </>
+                ),
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether the file input is disabled, by itself or by a{" "}
+                    <DocsCode>{"<fieldset>"}</DocsCode>, so drops and pastes are
+                    ignored.
+                  </>
+                ),
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="FileInputItem"
+            attributes={[
+              {
+                name: "file: File",
+                description: (
+                  <>
+                    The file this item shows: the one its{" "}
+                    <DocsCode>FileInputList</DocsCode> renders it for, or its{" "}
+                    <DocsCode>file</DocsCode> prop.
+                  </>
+                ),
+              },
+              {
+                name: "index: number",
+                description: "Where it is in the value, from 0.",
+              },
+              {
+                name: "disabled: boolean",
+                description:
+                  "Whether the file input is disabled, so the item can't be removed.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="FileInputItemRemove"
+            attributes={[
+              {
+                name: "disabled: boolean",
+                description:
+                  "Whether the file input is disabled, so the button can't remove its file.",
               },
             ]}
           />

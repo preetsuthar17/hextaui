@@ -25,8 +25,10 @@ function UiSdkFileInputLimits() {
       maxFiles={3}
       minSize={1}
       maxSize={2_000_000}
-      validate={(file) =>
-        files.getValue().some((other) => other.name === file.name)
+      validate={(file, { accepted }) =>
+        [...files.getValue(), ...accepted].some(
+          (other) => other.name === file.name
+        )
           ? "Already added"
           : null
       }
