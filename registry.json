@@ -2311,6 +2311,30 @@
       ]
     },
     {
+      "name": "ui-sdk-listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "description": "A listbox on Vercel's UI SDK that keeps choices in view: one or many, Shift ranges, typeahead, groups, icons, object values, forms and agent access.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://hextaui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ui-sdk-listbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "ui-sdk-meter",
       "type": "registry:ui",
       "title": "Meter",
@@ -14427,6 +14451,179 @@
       "files": [
         {
           "path": "components/examples/ui-sdk-image-cropper/upload.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-listbox-controller",
+      "type": "registry:example",
+      "title": "Listbox: Controller",
+      "description": "The Controller example from the Listbox docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/button.json",
+        "https://hextaui.com/r/ui-sdk-listbox.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-listbox/controller.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-listbox-demo",
+      "type": "registry:example",
+      "title": "Listbox demo",
+      "description": "The main Listbox demo from the docs.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-listbox.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-listbox/demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-listbox-file-list",
+      "type": "registry:example",
+      "title": "Listbox: Selection that follows focus",
+      "description": "The Selection that follows focus example from the Listbox docs.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-listbox.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-listbox/file-list.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-listbox-form",
+      "type": "registry:example",
+      "title": "Listbox: Form",
+      "description": "The Form example from the Listbox docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/button.json",
+        "https://hextaui.com/r/ui-sdk-listbox.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-listbox/form.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-listbox-groups",
+      "type": "registry:example",
+      "title": "Listbox: Groups",
+      "description": "The Groups example from the Listbox docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-listbox.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-listbox/groups.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-listbox-horizontal",
+      "type": "registry:example",
+      "title": "Listbox: Horizontal",
+      "description": "The Horizontal example from the Listbox docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-listbox.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-listbox/horizontal.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-listbox-multiple",
+      "type": "registry:example",
+      "title": "Listbox: Multiple",
+      "description": "The Multiple example from the Listbox docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-listbox.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-listbox/multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-listbox-object-values",
+      "type": "registry:example",
+      "title": "Listbox: Object values",
+      "description": "The Object values example from the Listbox docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-listbox.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-listbox/object-values.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-listbox-read-only",
+      "type": "registry:example",
+      "title": "Listbox: Disabled and read-only",
+      "description": "The Disabled and read-only example from the Listbox docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-listbox.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-listbox/read-only.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-listbox-scrollable",
+      "type": "registry:example",
+      "title": "Listbox: Scrollable",
+      "description": "The Scrollable example from the Listbox docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-listbox.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-listbox/scrollable.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-listbox-virtual-focus",
+      "type": "registry:example",
+      "title": "Listbox: Focus on the list",
+      "description": "The Focus on the list example from the Listbox docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-listbox.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-listbox/virtual-focus.tsx",
           "type": "registry:example"
         }
       ]

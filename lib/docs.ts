@@ -659,6 +659,13 @@ const docsUiSdk: DocsComponent[] = [
       "A stepper on Vercel's UI SDK for checkouts and setup wizards, linear or free, with step checks, completed and disabled steps, a controller and agent access.",
     category: "navigation",
   },
+  {
+    name: "Listbox",
+    slug: "ui-sdk-listbox",
+    description:
+      "A listbox on Vercel's UI SDK that keeps choices in view: one or many, Shift ranges, typeahead, groups, icons, object values, forms and agent access.",
+    category: "forms",
+  },
 ]
 
 const uiSdkVersion = "0.1.0-beta.26"
@@ -847,6 +854,15 @@ const docsKeywords: Record<string, string[]> = {
     "agent steps",
     "ui sdk",
   ],
+  "ui-sdk-listbox": [
+    "list",
+    "multi select",
+    "options",
+    "picker",
+    "model picker",
+    "selection list",
+    "ui sdk",
+  ],
   "ui-sdk-stepper": [
     "steps",
     "wizard",
@@ -1008,6 +1024,7 @@ const docsTitles: Record<string, string> = {
   "ui-sdk-timeline": "Timeline on Vercel UI SDK for React & shadcn/ui",
   "ui-sdk-meter": "Usage Meter on Vercel UI SDK for React & shadcn/ui",
   "ui-sdk-stepper": "Stepper Wizard on Vercel UI SDK for React & shadcn/ui",
+  "ui-sdk-listbox": "Listbox on Vercel UI SDK for React & shadcn/ui",
   "use-autosize": "useAutosize: auto-resizing textarea hook for React",
   "use-button-feedback":
     "useButtonFeedback: async button states hook for React",
