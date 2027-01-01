@@ -215,16 +215,23 @@ const components = [
   ["Date Picker", "setValue, clear, setOpen, setMonth, next, previous"],
   ["File Input", "addFiles, removeFile, setValue, clear, open"],
   ["Image Cropper", "setCrop, setZoom, rotate, flip"],
+  ["Listbox", "setValue, clear, selectAll"],
+  ["Meter", "None. Agents read its value, min and max."],
   ["Number Input", "setValue, increment, decrement"],
   ["Password Input", "setValue, clear, setVisible, toggleVisible"],
   ["Rating", "setValue"],
   ["Segmented Control", "setValue"],
+  ["Stepper", "setValue, within reach of the current step"],
   ["Time Input", "setValue, clear"],
   ["Timeline", "None. Agents read it."],
   ["Token Input", "setValue, insert, removeToken, clear"],
   [
     "Tree",
     "setValue, setChecked, setExpanded, expand, collapse, expandAll, collapseAll",
+  ],
+  [
+    "Waterfall",
+    "setValue, setExpanded, expand, collapse, expandAll, collapseAll",
   ],
 ]
 
