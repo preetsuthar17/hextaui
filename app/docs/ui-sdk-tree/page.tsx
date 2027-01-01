@@ -75,8 +75,8 @@ export default function Page() {
 
       <DocsInstall
         dependencies={[
-          "@ui-sdk/react@0.1.0-beta.2",
-          "@ui-sdk/core@0.1.0-beta.2",
+          "@ui-sdk/react@0.1.0-beta.26",
+          "@ui-sdk/core@0.1.0-beta.26",
           "@tabler/icons-react",
           "class-variance-authority",
           "cn",
@@ -172,7 +172,12 @@ export default function Page() {
               <DocsCode>{'mode="none"'}</DocsCode> and{" "}
               <DocsCode>current</DocsCode>, the current page gets{" "}
               <DocsCode>aria-current</DocsCode>, its parents open and it takes
-              the tab stop.
+              the tab stop. This works from <DocsCode>items</DocsCode> or{" "}
+              <DocsCode>paths</DocsCode>. A tree written with{" "}
+              <DocsCode>TreeItem</DocsCode> parts only knows an item once it
+              renders, so list the parents in{" "}
+              <DocsCode>defaultExpanded</DocsCode> too, or set{" "}
+              <DocsCode>keepMounted</DocsCode>.
             </>
           }
         >

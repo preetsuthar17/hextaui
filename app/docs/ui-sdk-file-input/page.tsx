@@ -82,8 +82,8 @@ export default function Page() {
 
       <DocsInstall
         dependencies={[
-          "@ui-sdk/react@0.1.0-beta.2",
-          "@ui-sdk/core@0.1.0-beta.2",
+          "@ui-sdk/react@0.1.0-beta.26",
+          "@ui-sdk/core@0.1.0-beta.26",
           "@tabler/icons-react",
           "class-variance-authority",
           "cn",
@@ -172,8 +172,8 @@ export default function Page() {
           title="Prompt attachments"
           description={
             <>
-              With <DocsCode>{'variant="composer"'}</DocsCode>, the drop zone
-              is the card around a message box, and{" "}
+              With <DocsCode>{'variant="composer"'}</DocsCode>, the drop zone is
+              the card around a message box, and{" "}
               <DocsCode>{'layout="chips"'}</DocsCode> lists files as compact
               chips. <DocsCode>pasteTarget</DocsCode> takes pasted screenshots
               from the text area, while pasted text stays text.
@@ -287,8 +287,7 @@ export default function Page() {
             },
             {
               keys: ["Delete", "Backspace"],
-              description:
-                "Removes the focused file and focuses the next one.",
+              description: "Removes the focused file and focuses the next one.",
             },
             {
               keys: ["⌘V"],
@@ -312,8 +311,8 @@ export default function Page() {
           live region in English. Pass <DocsCode>announcement</DocsCode> to say
           it in your language, and <DocsCode>getReasonLabel</DocsCode> to{" "}
           <DocsCode>FileInputRejections</DocsCode> for its reasons. The drop
-          zone icon only lifts when motion is allowed, and new rows fade in
-          only then too.
+          zone icon only lifts when motion is allowed, and new rows fade in only
+          then too.
         </DocsParagraph>
       </DocsSection>
 
@@ -348,9 +347,9 @@ export default function Page() {
               { name: "minSize", type: "number", description: "In bytes." },
               {
                 name: "validate",
-                type: "(file: File) => string | null",
+                type: "(file: File, details: { accepted: File[] }) => string | null",
                 description:
-                  "Return a reason to reject the file, after the built-in checks.",
+                  "Return a reason to reject the file, after the built-in checks. Its accepted list holds the files accepted earlier in the same drop, so a duplicate check catches two files with one name.",
               },
               { name: "directory", type: "boolean", default: "false" },
               {

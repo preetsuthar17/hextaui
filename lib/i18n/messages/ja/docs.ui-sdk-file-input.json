@@ -39,7 +39,7 @@
   "Present while the dragged files look acceptable, from their types and count.": "ドラッグ中のファイルが種類と数から見て受け入れられそうな間に付きます。",
   "Prompt attachments": "プロンプトの添付ファイル",
   "Removes the focused file and focuses the next one.": "フォーカス中のファイルを削除し、次のファイルにフォーカスします。",
-  "Return a reason to reject the file, after the built-in checks.": "組み込みのチェックの後で、ファイルを却下する理由を返します。",
+  "Return a reason to reject the file, after the built-in checks. Its accepted list holds the files accepted earlier in the same drop, so a duplicate check catches two files with one name.": "組み込みのチェックの後で、ファイルを却下する理由を返します。accepted リストには同じドロップで先に受け付けたファイルが入るので、重複チェックで同じ名前の 2 つのファイルを見つけられます。",
   "Rows and the drop zone mirror, file names keep their own direction, and sizes format in the locale you pass.": "行とドロップゾーンは左右反転し、ファイル名は自身の向きを保ち、サイズは渡したロケールで書式化されます。",
   "Rows, square image tiles, or compact chips. Items take their look from it.": "行、正方形の画像タイル、またはコンパクトなチップ。項目の見た目はここから決まります。",
   "Runs when files fail the checks, even when none were accepted.": "ファイルがチェックに通らなかったとき、ひとつも受け入れられなくても実行されます。",

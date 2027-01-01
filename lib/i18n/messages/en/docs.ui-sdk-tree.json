@@ -17,7 +17,7 @@
   "Groups open and close by height only when motion is allowed. On touch screens rows are taller, and in forced colors mode the selected and current rows get an outline.",
   "How far each level indents.",
   "Items as data",
-  "Items with an `href` render as links. With `mode=\"none\"` and `current`, the current page gets `aria-current`, its parents open and it takes the tab stop.",
+  "Items with an `href` render as links. With `mode=\"none\"` and `current`, the current page gets `aria-current`, its parents open and it takes the tab stop. This works from `items` or `paths`. A tree written with `TreeItem` parts only knows an item once it renders, so list the parents in `defaultExpanded` too, or set `keepMounted`.",
   "Lines and small size",
   "Loading children",
   "Mark an item `branch` before its children exist, and `loadChildren` runs the first time it opens. The chevron turns into a spinner while it loads, and into a retry icon if it fails. Archive fails once.",

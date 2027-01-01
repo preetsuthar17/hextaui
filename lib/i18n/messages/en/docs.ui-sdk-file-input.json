@@ -39,7 +39,7 @@
   "Present while the dragged files look acceptable, from their types and count.",
   "Prompt attachments",
   "Removes the focused file and focuses the next one.",
-  "Return a reason to reject the file, after the built-in checks.",
+  "Return a reason to reject the file, after the built-in checks. Its accepted list holds the files accepted earlier in the same drop, so a duplicate check catches two files with one name.",
   "Rows and the drop zone mirror, file names keep their own direction, and sizes format in the locale you pass.",
   "Rows, square image tiles, or compact chips. Items take their look from it.",
   "Runs when files fail the checks, even when none were accepted.",

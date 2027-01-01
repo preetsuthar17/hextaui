@@ -39,7 +39,7 @@
   "Present while the dragged files look acceptable, from their types and count.": "Sürüklenen dosyalar türlerine ve sayılarına göre kabul edilebilir göründüğü sürece bulunur.",
   "Prompt attachments": "İstem ekleri",
   "Removes the focused file and focuses the next one.": "Odaktaki dosyayı kaldırır ve sonrakine odaklanır.",
-  "Return a reason to reject the file, after the built-in checks.": "Yerleşik denetimlerden sonra dosyayı reddetmek için bir neden döndürün.",
+  "Return a reason to reject the file, after the built-in checks. Its accepted list holds the files accepted earlier in the same drop, so a duplicate check catches two files with one name.": "Yerleşik denetimlerden sonra dosyayı reddetmek için bir neden döndürün. accepted listesi aynı bırakmada daha önce kabul edilen dosyaları içerir, böylece bir yineleme denetimi aynı adlı iki dosyayı yakalar.",
   "Rows and the drop zone mirror, file names keep their own direction, and sizes format in the locale you pass.": "Satırlar ve bırakma alanı yansır, dosya adları kendi yönünü korur, boyutlar verdiğiniz yerel ayarda biçimlenir.",
   "Rows, square image tiles, or compact chips. Items take their look from it.": "Satırlar, kare görsel kutucukları ya da küçük çipler. Öğeler görünümünü buradan alır.",
   "Runs when files fail the checks, even when none were accepted.": "Hiçbiri kabul edilmese bile, dosyalar denetimlerden geçemediğinde çalışır.",

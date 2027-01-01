@@ -39,7 +39,7 @@
   "Present while the dragged files look acceptable, from their types and count.": "Présent tant que les fichiers glissés semblent acceptables, d’après leur type et leur nombre.",
   "Prompt attachments": "Pièces jointes du prompt",
   "Removes the focused file and focuses the next one.": "Retire le fichier ciblé et cible le suivant.",
-  "Return a reason to reject the file, after the built-in checks.": "Renvoyez une raison pour refuser le fichier, après les contrôles intégrés.",
+  "Return a reason to reject the file, after the built-in checks. Its accepted list holds the files accepted earlier in the same drop, so a duplicate check catches two files with one name.": "Renvoyez une raison pour refuser le fichier, après les contrôles intégrés. Sa liste accepted contient les fichiers déjà acceptés dans le même dépôt, si bien qu’un contrôle de doublons repère deux fichiers du même nom.",
   "Rows and the drop zone mirror, file names keep their own direction, and sizes format in the locale you pass.": "Les lignes et la zone s’inversent, les noms de fichiers gardent leur propre sens et les tailles se formatent dans la locale passée.",
   "Rows, square image tiles, or compact chips. Items take their look from it.": "Des lignes, des tuiles d’image carrées ou des puces compactes. Les éléments en prennent leur apparence.",
   "Runs when files fail the checks, even when none were accepted.": "S’exécute quand des fichiers échouent aux contrôles, même si aucun n’a été accepté.",

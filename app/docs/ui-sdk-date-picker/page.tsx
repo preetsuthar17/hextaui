@@ -77,8 +77,8 @@ export default function Page() {
 
       <DocsInstall
         dependencies={[
-          "@ui-sdk/react@0.1.0-beta.2",
-          "@ui-sdk/core@0.1.0-beta.2",
+          "@ui-sdk/react@0.1.0-beta.26",
+          "@ui-sdk/core@0.1.0-beta.26",
           "@tabler/icons-react",
           "cn",
         ]}
@@ -191,9 +191,9 @@ export default function Page() {
               A controller from{" "}
               <DocsCode>createDatePickerController()</DocsCode> sets the date or
               opens the calendar from anywhere, and{" "}
-              <DocsCode>onValueChange</DocsCode> reports each change. Leave{" "}
-              <DocsCode>value</DocsCode> unset here, so the calendar can move to
-              the month the controller picks.
+              <DocsCode>onValueChange</DocsCode> reports each change. It works
+              with a controlled <DocsCode>value</DocsCode> too, and the calendar
+              turns to the month the controller picks.
             </>
           }
         >
@@ -308,6 +308,12 @@ export default function Page() {
               },
               { name: "locale", type: "string" },
               { name: "weekStartsOn", type: "number" },
+              {
+                name: "weekdayFormat",
+                type: '"narrow" | "short" | "long" | "two-letter"',
+                description:
+                  "How weekday headers are written: S, Sun, Sunday or Su.",
+              },
               { name: "minDays", type: "number" },
               { name: "maxDays", type: "number" },
               { name: "closeOnSelect", type: "boolean", default: "true" },
@@ -336,7 +342,7 @@ export default function Page() {
               {
                 name: "data-invalid",
                 description:
-                  "Present while an input holds text that isn’t a date.",
+                  "Present while an input holds text that isn’t a date, or the date it holds is outside min, max or unavailable. It keeps the form from submitting.",
               },
               {
                 name: "data-disabled",
@@ -403,6 +409,16 @@ export default function Page() {
               {
                 name: 'data-slot="date-picker-content"',
                 description: "Target the popup in CSS.",
+              },
+              {
+                name: "data-side",
+                description:
+                  "Where the popup ended up after flipping: top, right, bottom or left.",
+              },
+              {
+                name: "data-align",
+                description:
+                  "How it lines up with the input: start, center or end.",
               },
               {
                 name: "--cell-size",

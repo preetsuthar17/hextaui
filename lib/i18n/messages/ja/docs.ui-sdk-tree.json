@@ -17,7 +17,7 @@
   "Groups open and close by height only when motion is allowed. On touch screens rows are taller, and in forced colors mode the selected and current rows get an outline.": "モーションが許可されている場合のみ、グループは高さのアニメーションで開閉します。タッチ画面では行が高くなり、強制カラーモードでは選択中と現在の行に輪郭線が付きます。",
   "How far each level indents.": "各階層のインデント幅。",
   "Items as data": "データからの項目",
-  "Items with an `href` render as links. With `mode=\"none\"` and `current`, the current page gets `aria-current`, its parents open and it takes the tab stop.": "`href` を持つ項目はリンクとして描画されます。`mode=\"none\"` と `current` を指定すると、現在のページに `aria-current` が付き、親が開き、タブ移動先になります。",
+  "Items with an `href` render as links. With `mode=\"none\"` and `current`, the current page gets `aria-current`, its parents open and it takes the tab stop. This works from `items` or `paths`. A tree written with `TreeItem` parts only knows an item once it renders, so list the parents in `defaultExpanded` too, or set `keepMounted`.": "`href` を持つ項目はリンクとして描画されます。`mode=\"none\"` と `current` を指定すると、現在のページに `aria-current` が付き、親が開き、タブ移動先になります。これは `items` でも `paths` でも動きます。`TreeItem` パーツで書いたツリーは描画されるまで項目を知らないので、親を `defaultExpanded` にも並べるか、`keepMounted` を指定します。",
   "Lines and small size": "ガイド線と小サイズ",
   "Loading children": "子項目の読み込み",
   "Mark an item `branch` before its children exist, and `loadChildren` runs the first time it opens. The chevron turns into a spinner while it loads, and into a retry icon if it fails. Archive fails once.": "子がまだない項目に `branch` を付けると、初めて開いたときに `loadChildren` が走ります。読み込み中は矢印がスピナーに、失敗すると再試行アイコンに変わります。Archive は一度だけ失敗します。",
