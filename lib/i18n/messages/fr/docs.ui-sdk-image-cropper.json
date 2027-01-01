@@ -38,7 +38,7 @@
   "Upload": "Envoi",
   "With `mode=\"frame\"`, the selection stays still and you pan and zoom the image under it. `shape=\"circle\"` rounds it, so pass `shape: \"circle\"` to `cropImage` as well.": "Avec `mode=\"frame\"`, la sélection reste fixe et vous déplacez et zoomez l’image dessous. `shape=\"circle\"` l’arrondit : passez aussi `shape: \"circle\"` à `cropImage`.",
   "Zooms in or out about the crop’s middle.": "Zoome ou dézoome autour du centre du recadrage.",
-  "`ImageCropperHandles` renders all eight. Handles don’t show in frame mode.": "`ImageCropperHandles` affiche les huit. Les poignées n’apparaissent pas en mode frame.",
+  "`ImageCropperHandles` renders all eight. Put them beside `ImageCropperSelection`, not inside it. Each one follows its edge or corner. Handles don’t show in frame mode.": "`ImageCropperHandles` affiche les huit. Placez-les à côté de `ImageCropperSelection`, pas dedans. Chacune suit son bord ou son coin. Les poignées n’apparaissent pas en mode frame.",
   "`ImageCropperRotate` turns the image a quarter clockwise and `ImageCropperFlip` mirrors it. Without children they’re icon buttons with English labels.": "`ImageCropperRotate` tourne l’image d’un quart dans le sens horaire et `ImageCropperFlip` la retourne. Sans enfants, ce sont des boutons icône aux libellés anglais.",
   "`onCropCommit` runs once a drag or key press ends, so save there. A controller from `createImageCropperController()` sets the crop from anywhere.": "`onCropCommit` s’exécute à la fin d’un glissement ou d’une touche : enregistrez-y. Un contrôleur issu de `createImageCropperController()` définit le recadrage depuis n’importe où.",
   "box or frame.": "box ou frame.",

@@ -38,7 +38,7 @@
   "Upload": "Hochladen",
   "With `mode=\"frame\"`, the selection stays still and you pan and zoom the image under it. `shape=\"circle\"` rounds it, so pass `shape: \"circle\"` to `cropImage` as well.": "Mit `mode=\"frame\"` bleibt die Auswahl stehen, und du verschiebst und zoomst das Bild darunter. `shape=\"circle\"` macht sie rund, also übergib auch `shape: \"circle\"` an `cropImage`.",
   "Zooms in or out about the crop’s middle.": "Zoomt um die Mitte des Ausschnitts hinein oder heraus.",
-  "`ImageCropperHandles` renders all eight. Handles don’t show in frame mode.": "`ImageCropperHandles` rendert alle acht. Im Frame-Modus erscheinen keine Griffe.",
+  "`ImageCropperHandles` renders all eight. Put them beside `ImageCropperSelection`, not inside it. Each one follows its edge or corner. Handles don’t show in frame mode.": "`ImageCropperHandles` rendert alle acht. Setze sie neben `ImageCropperSelection`, nicht hinein. Jeder Griff folgt seiner Kante oder Ecke. Im Frame-Modus erscheinen keine Griffe.",
   "`ImageCropperRotate` turns the image a quarter clockwise and `ImageCropperFlip` mirrors it. Without children they’re icon buttons with English labels.": "`ImageCropperRotate` dreht das Bild eine Vierteldrehung im Uhrzeigersinn, und `ImageCropperFlip` spiegelt es. Ohne Kinder sind es Symbol-Buttons mit englischen Labels.",
   "`onCropCommit` runs once a drag or key press ends, so save there. A controller from `createImageCropperController()` sets the crop from anywhere.": "`onCropCommit` läuft, sobald Ziehen oder Tastendruck enden, also speichere dort. Ein Controller aus `createImageCropperController()` setzt den Ausschnitt von überall.",
   "box or frame.": "box oder frame.",

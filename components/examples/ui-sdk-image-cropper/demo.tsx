@@ -72,8 +72,8 @@ function UiSdkImageCropperDemo() {
           <ImageCropperImage alt="A rowing boat on a green mountain lake" />
           <ImageCropperSelection>
             <ImageCropperGrid />
-            <ImageCropperHandles />
           </ImageCropperSelection>
+          <ImageCropperHandles />
         </ImageCropperViewport>
       </ImageCropper>
       <div className="flex items-center gap-3">

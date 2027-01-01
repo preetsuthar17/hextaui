@@ -40,8 +40,8 @@ const usageCode = `<ImageCropper aria-label="Cover photo" src={src} aspectRatio=
     <ImageCropperImage alt="Your cover photo" />
     <ImageCropperSelection>
       <ImageCropperGrid />
-      <ImageCropperHandles />
     </ImageCropperSelection>
+    <ImageCropperHandles />
   </ImageCropperViewport>
 </ImageCropper>`
 
@@ -52,9 +52,9 @@ const file = await cropImage(src, crop, { width: 512 })`
 const compositionCode = `ImageCropper
 ├── ImageCropperViewport
 │   ├── ImageCropperImage
-│   └── ImageCropperSelection
-│       ├── ImageCropperGrid
-│       └── ImageCropperHandles
+│   ├── ImageCropperSelection
+│   │   └── ImageCropperGrid
+│   └── ImageCropperHandles
 ├── ImageCropperZoom
 ├── ImageCropperRotate
 └── ImageCropperFlip`
@@ -70,8 +70,8 @@ export default function Page() {
 
       <DocsInstall
         dependencies={[
-          "@ui-sdk/react@0.1.0-beta.2",
-          "@ui-sdk/core@0.1.0-beta.2",
+          "@ui-sdk/react@0.1.0-beta.26",
+          "@ui-sdk/core@0.1.0-beta.26",
           "@tabler/icons-react",
           "class-variance-authority",
           "cn",
@@ -352,8 +352,10 @@ export default function Page() {
             ]}
           />
           <DocsParagraph>
-            <DocsCode>ImageCropperHandles</DocsCode> renders all eight. Handles
-            don’t show in frame mode.
+            <DocsCode>ImageCropperHandles</DocsCode> renders all eight. Put them
+            beside <DocsCode>ImageCropperSelection</DocsCode>, not inside it.
+            Each one follows its edge or corner. Handles don’t show in frame
+            mode.
           </DocsParagraph>
         </DocsSection>
         <DocsSection title="ImageCropperZoom" level={3}>

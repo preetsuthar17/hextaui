@@ -22,9 +22,8 @@ function UiSdkImageCropperDisabled() {
     >
       <ImageCropperViewport>
         <ImageCropperImage alt="A rowing boat on a green mountain lake" />
-        <ImageCropperSelection>
-          <ImageCropperHandles />
-        </ImageCropperSelection>
+        <ImageCropperSelection />
+        <ImageCropperHandles />
       </ImageCropperViewport>
       <div className="flex items-center gap-2">
         <ImageCropperZoom />

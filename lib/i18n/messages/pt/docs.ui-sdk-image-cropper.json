@@ -38,7 +38,7 @@
   "Upload": "Envio",
   "With `mode=\"frame\"`, the selection stays still and you pan and zoom the image under it. `shape=\"circle\"` rounds it, so pass `shape: \"circle\"` to `cropImage` as well.": "Com `mode=\"frame\"`, a seleção fica parada e você move e amplia a imagem por baixo. `shape=\"circle\"` a arredonda, então passe também `shape: \"circle\"` para `cropImage`.",
   "Zooms in or out about the crop’s middle.": "Amplia ou reduz a partir do centro do recorte.",
-  "`ImageCropperHandles` renders all eight. Handles don’t show in frame mode.": "`ImageCropperHandles` renderiza as oito. As alças não aparecem no modo frame.",
+  "`ImageCropperHandles` renders all eight. Put them beside `ImageCropperSelection`, not inside it. Each one follows its edge or corner. Handles don’t show in frame mode.": "`ImageCropperHandles` renderiza as oito. Coloque-as ao lado de `ImageCropperSelection`, não dentro. Cada uma acompanha sua borda ou canto. As alças não aparecem no modo frame.",
   "`ImageCropperRotate` turns the image a quarter clockwise and `ImageCropperFlip` mirrors it. Without children they’re icon buttons with English labels.": "`ImageCropperRotate` gira a imagem um quarto no sentido horário e `ImageCropperFlip` a espelha. Sem filhos, são botões de ícone com rótulos em inglês.",
   "`onCropCommit` runs once a drag or key press ends, so save there. A controller from `createImageCropperController()` sets the crop from anywhere.": "`onCropCommit` roda quando um arraste ou tecla termina, então salve ali. Um controlador de `createImageCropperController()` define o recorte de qualquer lugar.",
   "box or frame.": "box ou frame.",

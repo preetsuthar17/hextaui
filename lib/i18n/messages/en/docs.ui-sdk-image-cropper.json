@@ -38,7 +38,7 @@
   "Upload",
   "With `mode=\"frame\"`, the selection stays still and you pan and zoom the image under it. `shape=\"circle\"` rounds it, so pass `shape: \"circle\"` to `cropImage` as well.",
   "Zooms in or out about the crop’s middle.",
-  "`ImageCropperHandles` renders all eight. Handles don’t show in frame mode.",
+  "`ImageCropperHandles` renders all eight. Put them beside `ImageCropperSelection`, not inside it. Each one follows its edge or corner. Handles don’t show in frame mode.",
   "`ImageCropperRotate` turns the image a quarter clockwise and `ImageCropperFlip` mirrors it. Without children they’re icon buttons with English labels.",
   "`onCropCommit` runs once a drag or key press ends, so save there. A controller from `createImageCropperController()` sets the crop from anywhere.",
   "box or frame.",

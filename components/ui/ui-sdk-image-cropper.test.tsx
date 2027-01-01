@@ -24,8 +24,8 @@ function Cropper(props: Partial<React.ComponentProps<typeof ImageCropper>>) {
         <ImageCropperImage alt="A lake" />
         <ImageCropperSelection>
           <ImageCropperGrid />
-          <ImageCropperHandles />
         </ImageCropperSelection>
+        <ImageCropperHandles />
       </ImageCropperViewport>
       <ImageCropperZoom />
       <ImageCropperRotate />
@@ -45,6 +45,22 @@ describe("UI SDK ImageCropper", () => {
     expect(
       container.querySelectorAll("[data-slot=image-cropper-grid] > span")
     ).toHaveLength(4)
+  })
+
+  it("places the handles beside the selection, centred on their point", () => {
+    const { container } = render(<Cropper />)
+    const handles = container.querySelectorAll(
+      "[data-slot=image-cropper-viewport] > [data-slot=image-cropper-handle]"
+    )
+    expect(handles).toHaveLength(8)
+    expect(
+      container.querySelector(
+        "[data-slot=image-cropper-selection] [data-slot=image-cropper-handle]"
+      )
+    ).toBeNull()
+    const north = container.querySelector("[data-position=n]")!
+    expect(north.className).toContain("-translate-x-1/2")
+    expect(north.className).not.toMatch(/(^|\s)-?(top|left|right|bottom)-/)
   })
 
   it("stays busy and locked until the image loads", () => {

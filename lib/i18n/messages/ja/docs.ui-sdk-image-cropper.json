@@ -38,7 +38,7 @@
   "Upload": "アップロード",
   "With `mode=\"frame\"`, the selection stays still and you pan and zoom the image under it. `shape=\"circle\"` rounds it, so pass `shape: \"circle\"` to `cropImage` as well.": "`mode=\"frame\"` では選択範囲が固定され、その下の画像を動かしてズームします。`shape=\"circle\"` で丸くなるので、`cropImage` にも `shape: \"circle\"` を渡します。",
   "Zooms in or out about the crop’s middle.": "クロップの中心を基準に拡大・縮小します。",
-  "`ImageCropperHandles` renders all eight. Handles don’t show in frame mode.": "`ImageCropperHandles` は 8 つすべてを描画します。frame モードではハンドルは表示されません。",
+  "`ImageCropperHandles` renders all eight. Put them beside `ImageCropperSelection`, not inside it. Each one follows its edge or corner. Handles don’t show in frame mode.": "`ImageCropperHandles` は 8 つすべてを描画します。`ImageCropperSelection` の中ではなく隣に置きます。それぞれが自分の辺や角に付いていきます。frame モードではハンドルは表示されません。",
   "`ImageCropperRotate` turns the image a quarter clockwise and `ImageCropperFlip` mirrors it. Without children they’re icon buttons with English labels.": "`ImageCropperRotate` は画像を時計回りに 90 度回転し、`ImageCropperFlip` は反転します。子を渡さない場合は英語ラベル付きのアイコンボタンです。",
   "`onCropCommit` runs once a drag or key press ends, so save there. A controller from `createImageCropperController()` sets the crop from anywhere.": "`onCropCommit` はドラッグやキー操作の終了時に実行されるので、そこで保存します。`createImageCropperController()` のコントローラーでどこからでもクロップを設定できます。",
   "box or frame.": "box または frame。",
