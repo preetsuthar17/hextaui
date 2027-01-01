@@ -666,6 +666,13 @@ const docsUiSdk: DocsComponent[] = [
       "A listbox on Vercel's UI SDK that keeps choices in view: one or many, Shift ranges, typeahead, groups, icons, object values, forms and agent access.",
     category: "forms",
   },
+  {
+    name: "Waterfall",
+    slug: "ui-sdk-waterfall",
+    description:
+      "A waterfall on Vercel's UI SDK for agent runs, traces and network requests: nested spans on one time axis, zoom, marks and a keyboard treegrid.",
+    category: "data-display",
+  },
 ]
 
 const uiSdkVersion = "0.1.0-beta.26"
@@ -854,6 +861,16 @@ const docsKeywords: Record<string, string[]> = {
     "agent steps",
     "ui sdk",
   ],
+  "ui-sdk-waterfall": [
+    "trace",
+    "spans",
+    "timeline chart",
+    "gantt",
+    "network waterfall",
+    "opentelemetry",
+    "agent trace",
+    "ui sdk",
+  ],
   "ui-sdk-listbox": [
     "list",
     "multi select",
@@ -1025,6 +1042,7 @@ const docsTitles: Record<string, string> = {
   "ui-sdk-meter": "Usage Meter on Vercel UI SDK for React & shadcn/ui",
   "ui-sdk-stepper": "Stepper Wizard on Vercel UI SDK for React & shadcn/ui",
   "ui-sdk-listbox": "Listbox on Vercel UI SDK for React & shadcn/ui",
+  "ui-sdk-waterfall": "Trace Waterfall on Vercel UI SDK for React & shadcn/ui",
   "use-autosize": "useAutosize: auto-resizing textarea hook for React",
   "use-button-feedback":
     "useButtonFeedback: async button states hook for React",

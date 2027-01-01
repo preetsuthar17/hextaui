@@ -2578,6 +2578,30 @@
       ]
     },
     {
+      "name": "ui-sdk-waterfall",
+      "type": "registry:ui",
+      "title": "Waterfall",
+      "description": "A waterfall on Vercel's UI SDK for agent runs, traces and network requests: nested spans on one time axis, zoom, marks and a keyboard treegrid.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://hextaui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ui-sdk-waterfall.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "video-player",
       "type": "registry:ui",
       "title": "Video player",
@@ -14458,8 +14482,8 @@
     {
       "name": "ui-sdk-listbox-controller",
       "type": "registry:example",
-      "title": "Listbox: Controller",
-      "description": "The Controller example from the Listbox docs.",
+      "title": "Listbox: Select all and clear",
+      "description": "The Select all and clear example from the Listbox docs.",
       "registryDependencies": [
         "https://hextaui.com/r/button.json",
         "https://hextaui.com/r/ui-sdk-listbox.json"
@@ -16237,6 +16261,98 @@
       "files": [
         {
           "path": "components/examples/ui-sdk-tree/rtl.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-waterfall-demo",
+      "type": "registry:example",
+      "title": "Waterfall demo",
+      "description": "The main Waterfall demo from the docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-waterfall.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-waterfall/demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-waterfall-nested",
+      "type": "registry:example",
+      "title": "Waterfall: Nested spans",
+      "description": "The Nested spans example from the Waterfall docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/button.json",
+        "https://hextaui.com/r/ui-sdk-waterfall.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-waterfall/nested.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-waterfall-network",
+      "type": "registry:example",
+      "title": "Waterfall: Network requests",
+      "description": "The Network requests example from the Waterfall docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-waterfall.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-waterfall/network.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-waterfall-rtl",
+      "type": "registry:example",
+      "title": "Waterfall: Right to left",
+      "description": "The Right to left example from the Waterfall docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-waterfall.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-waterfall/rtl.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-waterfall-simple",
+      "type": "registry:example",
+      "title": "Waterfall: Rows from data",
+      "description": "The Rows from data example from the Waterfall docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-waterfall.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-waterfall/simple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-waterfall-zoom",
+      "type": "registry:example",
+      "title": "Waterfall: Zoom",
+      "description": "The Zoom example from the Waterfall docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/button.json",
+        "https://hextaui.com/r/ui-sdk-waterfall.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-waterfall/zoom.tsx",
           "type": "registry:example"
         }
       ]

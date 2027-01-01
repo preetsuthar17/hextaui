@@ -29,6 +29,7 @@ const entriesAdded: Record<string, string> = {
   "ui-sdk-meter": "2027-01-01",
   "ui-sdk-stepper": "2027-01-01",
   "ui-sdk-listbox": "2027-01-01",
+  "ui-sdk-waterfall": "2027-01-01",
 }
 
 function newUntil(added: string | undefined, now = Date.now()) {
