@@ -34,7 +34,6 @@
   "The control is a radio group and each item a radio, so screen readers announce the choice and its position. The indicator is presentational and skipped by screen readers.": "O controle é um grupo de rádio e cada item um rádio, então leitores de tela anunciam a escolha e sua posição. O indicador é decorativo e leitores de tela o ignoram.",
   "The indicator only slides once the page is interactive, so it never animates in on load, and it doesn’t slide at all when reduced motion is on. In forced colors, the checked item keeps a visible border.": "O indicador só desliza quando a página fica interativa, então nunca anima ao carregar, e não desliza com movimento reduzido. Em cores forçadas, o item marcado mantém uma borda visível.",
   "The items run from the right, and the indicator follows them.": "Os itens começam pela direita, e o indicador os acompanha.",
-  "The size: sm, default or lg.": "O tamanho: sm, default ou lg.",
   "Whether a form won't submit until an item is checked.": "Se um formulário não será enviado até um item ser marcado.",
   "Whether it's read-only: arrow keys still move focus, but nothing changes the checked item.": "Se é somente leitura: as setas ainda movem o foco, mas nada muda o item marcado.",
   "Whether the control is read-only, so pressing this item changes nothing.": "Se o controle é somente leitura, de modo que pressionar este item não muda nada.",
