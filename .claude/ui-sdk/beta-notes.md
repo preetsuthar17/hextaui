@@ -147,3 +147,21 @@ Upstream is at 0.1.0-beta.6 (282f4472); HextaUI is still on beta.2.
   - #697: Drawer on touch wipes inline `overflow-y`.
   - #698: Resizable's touch hit area scrolls the page.
 - **Checked and found clean:** Menu and Menubar keyboard and typeahead, Combobox, Command and Autocomplete IME, positioning in transformed, zoomed and RTL layouts, plain `renderToString` hydration of every component, Vue parity, ghost clicks, toast and carousel swipes, and drawer scroll on touch.
+
+# 0.1.0-beta.26 (published 2026-12-18; HextaUI moved 2027-01-01)
+
+All 93 existing tests passed unchanged on beta.26, and `pnpm typecheck` was clean before any edit. The lockfile passes the release-age policy without exclusions, so the beta.1/beta.2 entries were dropped from `minimumReleaseAgeExclude`.
+
+## Upstream issues, checked 2027-01-01
+
+- **Fixed:** #457, #459, #504, #505 (both the same-drop duplicates and "70 byte", now "70 bytes"), #506, #536, #537, #538, #539, #690–#698.
+- **Closed, not planned:** #458 (documented: read `changes`/`values`), #494 (Number Input stays a text input without spinbutton role; HextaUI keeps its "Increase"/"Decrease" names), #502 (an unsupported `format.unit` still throws; use a sanctioned unit).
+
+## What changed for the styled components
+
+- **Image Cropper (breaking):** `ImageCropperHandle` is now a sibling of `ImageCropperSelection` inside the viewport. The SDK writes each handle's `left`/`top` (the point on its edge or corner) and its resize cursor inline. HextaUI's handles dropped their `top/left/right/bottom` classes and translate from that point instead, keeping the same 2px outset as before.
+- **Segmented Control:** the indicator gets `data-visible` once placed and `data-activation-direction="none"` until the value first changes. HextaUI hides it with `not-data-visible:invisible` and only transitions on `not-data-[activation-direction=none]`, which replaced the two-frame `data-ready` hack. New `followHover` is passed through the root to the indicator.
+- **Tree:** `TreeGroup` is a function component now. `current` still opens its ancestors when the tree gets `items`/`paths`; a tree of hand-written `TreeItem` parts needs the ancestors in `defaultExpanded` or `keepMounted`.
+- **File Input:** `validate(file, { accepted })`. The duplicate-name example uses it.
+- **Date Picker:** a controlled `value` now works with `controller.setValue()` (the controller example is controlled again). New `weekdayFormat: "two-letter"`, `data-side`/`data-align` on the popup, and a held date outside `min`/`max`/`unavailable` is invalid and blocks submit.
+- **Still `@experimental` in beta.26:** Color Picker, Image Cropper, Rating, Segmented Control, Timeline (and Stepper, Waterfall, Preferences among the ones we don't ship yet).

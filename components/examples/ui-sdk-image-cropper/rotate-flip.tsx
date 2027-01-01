@@ -24,8 +24,8 @@ function UiSdkImageCropperRotateFlip() {
         <ImageCropperImage alt="A rowing boat on a green mountain lake" />
         <ImageCropperSelection>
           <ImageCropperGrid />
-          <ImageCropperHandles />
         </ImageCropperSelection>
+        <ImageCropperHandles />
       </ImageCropperViewport>
       <div className="flex gap-2">
         <ImageCropperRotate />

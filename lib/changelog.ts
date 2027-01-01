@@ -16,7 +16,7 @@ const changelogGroups = [
 
 const changelog: ChangelogEntry[] = [
   {
-    date: "2027-01-01",
+    date: "2027-01-02",
     title: "Credits: charge for AI usage without overspending",
     body: [
       "A new Pro block for AI products that sell credits. It holds the cost before each model call, settles the real cost when the reply ends and shows people where their credits went.",
@@ -30,8 +30,26 @@ const changelog: ChangelogEntry[] = [
       "Credits on the server: a Postgres ledger, plan cycles, spend caps, prices for 12 models, and examples for the AI SDK, Stripe and Dodo Payments.",
       "Credits for admins: who used the most, a cap per account, and every charge with a CSV export.",
     ],
+    changed: ["Dialog: a dialog without a footer no longer scrolls by 4px."],
+  },
+  {
+    date: "2027-01-01",
+    title: "UI SDK beta.26 and four new UI SDK components",
+    body: [
+      "The UI SDK components now run on `@ui-sdk/react` 0.1.0-beta.26, with four new components and full API docs. They are still labelled beta, like UI SDK itself.",
+      "If you copied a UI SDK component before, install beta.26 and copy the component again, because several parts changed with the new release.",
+    ],
+    added: [
+      "Meter for credits, context windows and storage, Stepper for checkouts and setup wizards, Listbox for choices that stay in view, and Waterfall for traces, agent runs and network requests.",
+      "A getting started guide and an agent bridge guide for UI SDK, with the actions an agent can call on each component.",
+      "The UI SDK docs pages cover controllers, change details, agent actions and server rendering, where a component has them.",
+      "Segmented Control: `followHover` moves the indicator under the pointer.",
+    ],
     changed: [
-      "Dialog: a dialog without a footer no longer scrolls by 4px.",
+      "UI SDK components need `@ui-sdk/react` and `@ui-sdk/core` 0.1.0-beta.26.",
+      "Image Cropper handles sit beside the selection, and the Segmented Control indicator stays hidden until it is placed.",
+      "The UI SDK section comes right after Getting started in the docs sidebar.",
+      "The three UI SDK blog posts note what changed in beta.26.",
     ],
   },
   {

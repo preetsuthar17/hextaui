@@ -1,3 +1,4 @@
+import Link from "@/components/site/link"
 import { DocsCodeBlock } from "@/components/docs/docs-code-block"
 import { DocsComponentPage } from "@/components/docs/docs-component-page"
 import {
@@ -50,8 +51,8 @@ export default function Page() {
 
       <DocsInstall
         dependencies={[
-          "@ui-sdk/react@0.1.0-beta.2",
-          "@ui-sdk/core@0.1.0-beta.2",
+          "@ui-sdk/react@0.1.0-beta.26",
+          "@ui-sdk/core@0.1.0-beta.26",
           "@tabler/icons-react",
           "class-variance-authority",
           "cn",
@@ -189,6 +190,141 @@ export default function Page() {
         </DocsExample>
       </DocsSection>
 
+      <DocsSection title="Controller">
+        <DocsParagraph>
+          Create one with <DocsCode>createRatingController()</DocsCode> and pass
+          it as <DocsCode>controller</DocsCode>.
+        </DocsParagraph>
+        <DocsParagraph>
+          Every write method takes an optional{" "}
+          <DocsCode>{"{ reason, event }"}</DocsCode>, runs the change callback
+          like a press, and returns <DocsCode>false</DocsCode> when the change
+          is canceled.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Method"
+          attributes={[
+            {
+              name: "getValue()",
+              description: (
+                <>
+                  The score, or <DocsCode>null</DocsCode> before anyone rates.
+                </>
+              ),
+            },
+            {
+              name: "setValue(value, details?)",
+              description:
+                "Sets the score, as a user would. Disabled and read-only ratings ignore it, and it returns false for a score no star has.",
+            },
+            {
+              name: "focus()",
+              description: "Moves focus to the checked star, or the first one.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Change details">
+        <DocsParagraph>
+          Change callbacks get the new value first, then{" "}
+          <DocsCode>details</DocsCode>. <DocsCode>details.reason</DocsCode> says
+          why it changed, <DocsCode>details.event</DocsCode> is the DOM event
+          behind it, and <DocsCode>details.cancel()</DocsCode> stops the change.
+          A controlled component ignores <DocsCode>cancel()</DocsCode>, since
+          its next value comes from you.
+        </DocsParagraph>
+        <DocsParagraph>
+          <DocsCode>details.source</DocsCode> says how it was caused:{" "}
+          <DocsCode>mouse</DocsCode>, <DocsCode>touch</DocsCode>,{" "}
+          <DocsCode>pen</DocsCode>, <DocsCode>keyboard</DocsCode>,{" "}
+          <DocsCode>virtual</DocsCode>, <DocsCode>programmatic</DocsCode> or{" "}
+          <DocsCode>agent</DocsCode>. Use it for analytics and focus choices,
+          never to change behavior.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Reason"
+          attributes={[
+            {
+              name: "item-press",
+              description: (
+                <>
+                  A member of a collection was chosen: a menu item, a tab, a
+                  radio or a checkbox item. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "list-navigation",
+              description: (
+                <>
+                  Arrow, Home or End keys moved the selection, typing picked an
+                  item, or Ctrl or ⌘ with A selected every item of a listbox.
+                  Event: <DocsCode>KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            { name: "reset", description: "A form reset." },
+            {
+              name: "restore",
+              description:
+                "The browser restored state, like after going back, or a saved value was read back from storage.",
+            },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+          ]}
+        />
+        <DocsAttributesTable
+          label="Callback"
+          attributes={[
+            {
+              name: "onValueChange",
+              description: (
+                <>
+                  On <DocsCode>Rating</DocsCode>, it gets{" "}
+                  <DocsCode>(value, details)</DocsCode>: the score or{" "}
+                  <DocsCode>null</DocsCode>, and the reason.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Agents">
+        <DocsParagraph>
+          With the agent bridge from <DocsCode>@ui-sdk/react/agent</DocsCode>,
+          an agent reads this component in <DocsCode>snapshot()</DocsCode> and
+          changes it with <DocsCode>act()</DocsCode>. Each action goes through
+          the same change callbacks as a person’s input, with{" "}
+          <DocsCode>details.source</DocsCode> set to{" "}
+          <DocsCode>{'"agent"'}</DocsCode>. The{" "}
+          <Link href="/docs/ui-sdk-agents">agent bridge guide</Link> covers
+          permissions, confirmation and WebMCP tools.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Action"
+          attributes={[
+            {
+              name: "setValue",
+              description:
+                "Sets the score, as a user would. Disabled and read-only ratings ignore it, and it returns false for a score no star has.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Server rendering">
+        <DocsParagraph>
+          Stars, their radios and their names render on the server. Each star
+          already carries <DocsCode>--rating-fill</DocsCode>, so half stars and
+          averages like 4.3 show before the page hydrates.
+        </DocsParagraph>
+      </DocsSection>
       <DocsSection title="Keyboard">
         <DocsKeyboardTable
           keys={[
@@ -276,6 +412,25 @@ export default function Page() {
                 type: "RatingController",
                 description: "From createRatingController().",
               },
+              {
+                name: "form",
+                type: "string",
+                description:
+                  "The id of a form to belong to, when the rating isn't inside that form.",
+              },
+              {
+                name: "previewOnHover",
+                type: "boolean",
+                description:
+                  "Whether a pointer over the stars previews the score it would pick.",
+              },
+              {
+                name: "debug",
+                type: "boolean",
+                default: "false",
+                description:
+                  "Logs every change with its reason to the console, in development builds.",
+              },
             ]}
           />
           <DocsAttributesTable
@@ -347,6 +502,92 @@ export default function Page() {
                 name: "--rating-fill",
                 description:
                   "How much of the star the shown score covers, from 0 to 1.",
+              },
+            ]}
+          />
+        </DocsSection>
+        <DocsSection title="State" level={3}>
+          <DocsParagraph>
+            What render functions, state-based class names and slots receive,
+            part by part.
+          </DocsParagraph>
+          <DocsAttributesTable
+            label="Rating"
+            attributes={[
+              {
+                name: "value: number | null",
+                description: (
+                  <>
+                    The score, or <DocsCode>null</DocsCode> before anyone rates.
+                  </>
+                ),
+              },
+              {
+                name: "highlighted: number | null",
+                description: (
+                  <>
+                    The score a pointer previews over the stars, or{" "}
+                    <DocsCode>null</DocsCode> while none does.
+                  </>
+                ),
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether the rating is disabled, by itself or by a{" "}
+                    <DocsCode>{"<fieldset>"}</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "readOnly: boolean",
+                description: "Whether the rating only shows its score.",
+              },
+              {
+                name: "required: boolean",
+                description:
+                  "Whether a form won't submit until there's a score.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="RatingItem"
+            attributes={[
+              {
+                name: "index: number",
+                description: "Which star this is, from 1.",
+              },
+              {
+                name: "fill: number",
+                description: (
+                  <>
+                    How much of this star the shown score covers, from 0 to 1.
+                    Also <DocsCode>--rating-fill</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "checked: boolean",
+                description: "Whether the score ends in this star.",
+              },
+              {
+                name: "highlighted: boolean",
+                description:
+                  "Whether a pointer previews a score that reaches this star.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether the rating is disabled, by itself or by a{" "}
+                    <DocsCode>{"<fieldset>"}</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "readOnly: boolean",
+                description: "Whether the rating only shows its score.",
               },
             ]}
           />

@@ -111,14 +111,14 @@ const imageCropperHandleVariants = cva(
   {
     variants: {
       position: {
-        nw: "-top-0.5 -left-0.5 size-4 cursor-nwse-resize rounded-tl-xs border-t-3 border-l-3 border-white",
-        ne: "-top-0.5 -right-0.5 size-4 cursor-nesw-resize rounded-tr-xs border-t-3 border-r-3 border-white",
-        se: "-right-0.5 -bottom-0.5 size-4 cursor-nwse-resize rounded-br-xs border-r-3 border-b-3 border-white",
-        sw: "-bottom-0.5 -left-0.5 size-4 cursor-nesw-resize rounded-bl-xs border-b-3 border-l-3 border-white",
-        n: "-top-0.5 left-1/2 h-0.75 w-6 -translate-x-1/2 cursor-ns-resize rounded-full bg-white forced-colors:border",
-        s: "-bottom-0.5 left-1/2 h-0.75 w-6 -translate-x-1/2 cursor-ns-resize rounded-full bg-white forced-colors:border",
-        e: "top-1/2 -right-0.5 h-6 w-0.75 -translate-y-1/2 cursor-ew-resize rounded-full bg-white forced-colors:border",
-        w: "top-1/2 -left-0.5 h-6 w-0.75 -translate-y-1/2 cursor-ew-resize rounded-full bg-white forced-colors:border",
+        nw: "size-4 -translate-x-0.5 -translate-y-0.5 rounded-tl-xs border-t-3 border-l-3 border-white",
+        ne: "size-4 translate-x-[calc(-100%+2px)] -translate-y-0.5 rounded-tr-xs border-t-3 border-r-3 border-white",
+        se: "size-4 translate-x-[calc(-100%+2px)] translate-y-[calc(-100%+2px)] rounded-br-xs border-r-3 border-b-3 border-white",
+        sw: "size-4 -translate-x-0.5 translate-y-[calc(-100%+2px)] rounded-bl-xs border-b-3 border-l-3 border-white",
+        n: "h-0.75 w-6 -translate-x-1/2 -translate-y-0.5 rounded-full bg-white forced-colors:border",
+        s: "h-0.75 w-6 -translate-x-1/2 translate-y-[calc(-100%+2px)] rounded-full bg-white forced-colors:border",
+        e: "h-6 w-0.75 translate-x-[calc(-100%+2px)] -translate-y-1/2 rounded-full bg-white forced-colors:border",
+        w: "h-6 w-0.75 -translate-x-0.5 -translate-y-1/2 rounded-full bg-white forced-colors:border",
       },
     },
   }

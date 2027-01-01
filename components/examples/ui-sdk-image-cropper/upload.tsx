@@ -39,8 +39,8 @@ function UiSdkImageCropperUpload() {
             <ImageCropperImage alt="The photo you chose" />
             <ImageCropperSelection>
               <ImageCropperGrid />
-              <ImageCropperHandles />
             </ImageCropperSelection>
+            <ImageCropperHandles />
           </ImageCropperViewport>
         </ImageCropper>
       ) : (

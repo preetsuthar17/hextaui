@@ -16,6 +16,14 @@ const entry = (date: string, highlights?: string[]): ChangelogEntry => ({
   highlights,
 })
 
+describe("changelog", () => {
+  it("gives every entry its own date, because the date is its link and its id", () => {
+    const dates = changelog.map(({ date }) => date)
+    expect(new Set(dates).size).toBe(dates.length)
+    expect(dates).toEqual([...dates].sort().reverse())
+  })
+})
+
 describe("pickWhatsNew", () => {
   it("announces the newest entry with highlights", () => {
     expect(

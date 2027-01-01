@@ -10,8 +10,8 @@ const versions = {
   "@shadcn/react": "@shadcn/react@0.3.1",
   "@tabler/icons-react": "@tabler/icons-react",
   "@tanstack/react-table": "@tanstack/react-table@^9.2.6",
-  "@ui-sdk/core": "@ui-sdk/core@0.1.0-beta.2",
-  "@ui-sdk/react": "@ui-sdk/react@0.1.0-beta.2",
+  "@ui-sdk/core": "@ui-sdk/core@0.1.0-beta.26",
+  "@ui-sdk/react": "@ui-sdk/react@0.1.0-beta.26",
   "class-variance-authority": "class-variance-authority",
   cmdk: "cmdk@^1.1.1",
   cn: "cn",
@@ -243,6 +243,13 @@ for (const match of docs.matchAll(
     description: match[3],
     ...(match[4] ? { category: match[4] } : {}),
   })
+}
+for (const match of docs.matchAll(
+  /slug:\s*"([^"]+)",\s*title:\s*"([^"]+)",\s*description:\s*"([^"]+)"/g
+)) {
+  if (!meta.has(match[1])) {
+    meta.set(match[1], { title: match[2], description: match[3] })
+  }
 }
 
 function analyze(file) {

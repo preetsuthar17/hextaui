@@ -14,6 +14,8 @@ import { metadata as contact } from "@/app/contact/page"
 import { metadata as docsApi } from "@/app/docs/api/page"
 import { metadata as docsInstallation } from "@/app/docs/installation/page"
 import { metadata as docsMcp } from "@/app/docs/mcp/page"
+import { metadata as docsUiSdkGuide } from "@/app/docs/ui-sdk/page"
+import { metadata as docsUiSdkAgentsGuide } from "@/app/docs/ui-sdk-agents/page"
 import { metadata as docs } from "@/app/docs/page"
 import { metadata as license } from "@/app/legal/license/page"
 import { metadata as privacy } from "@/app/legal/privacy/page"
@@ -96,6 +98,14 @@ function getOgPages(): OgPage[] {
     }),
     fromMetadata("/docs/api", docsApi, { variant: "slab", section: "Docs" }),
     fromMetadata("/docs/mcp", docsMcp, { variant: "slab", section: "Docs" }),
+    fromMetadata("/docs/ui-sdk", docsUiSdkGuide, {
+      variant: "slab",
+      section: "Docs",
+    }),
+    fromMetadata("/docs/ui-sdk-agents", docsUiSdkAgentsGuide, {
+      variant: "slab",
+      section: "Docs",
+    }),
     fromMetadata("/components", components, {
       variant: "slab",
       section: "Components",

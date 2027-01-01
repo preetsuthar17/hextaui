@@ -63,6 +63,42 @@ describe("UI SDK File Input", () => {
     expect(getByRole("button", { name: "Remove plan.md" })).toBeTruthy()
   })
 
+  it("rejects a second file with the same name in one drop", () => {
+    const controller = createFileInputController()
+    const { container } = render(
+      <Example
+        controller={controller}
+        validate={(candidate, { accepted }) =>
+          [...controller.getValue(), ...accepted].some(
+            (other) => other.name === candidate.name
+          )
+            ? "Already added"
+            : null
+        }
+      />
+    )
+    act(() => {
+      controller.addFiles([file("a.pdf", 1), file("a.pdf", 2)])
+    })
+    expect(
+      container.querySelectorAll("[data-slot=file-input-item]")
+    ).toHaveLength(1)
+    expect(
+      container.querySelector("[data-slot=file-input-rejections]")!.textContent
+    ).toContain("Already added")
+  })
+
+  it("writes small sizes in bytes", () => {
+    const controller = createFileInputController()
+    const { container } = render(<Example controller={controller} />)
+    act(() => {
+      controller.addFiles([file("tiny.txt", 70)])
+    })
+    expect(
+      container.querySelector("[data-slot=file-input-item]")!.textContent
+    ).toContain("70 bytes")
+  })
+
   it("lists rejected files with their reasons", () => {
     const controller = createFileInputController()
     const onReject = vi.fn()

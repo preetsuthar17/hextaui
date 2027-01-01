@@ -119,4 +119,17 @@ describe("UI SDK Segmented Control", () => {
     expect(html).toContain('data-slot="segmented-control"')
     expect(html).toContain('data-slot="segmented-control-indicator"')
   })
+
+  it("keeps the indicator hidden and still until it is first placed", () => {
+    const html = renderToString(<Example defaultValue="list" />)
+    const indicator = html.match(
+      /<[^>]*data-slot="segmented-control-indicator"[^>]*>/
+    )![0]
+    expect(indicator).toContain('data-activation-direction="none"')
+    expect(indicator).not.toMatch(/\sdata-visible[\s=>]/)
+    expect(indicator).toContain("not-data-visible:invisible")
+    expect(indicator).toContain(
+      "motion-safe:not-data-[activation-direction=none]:transition-"
+    )
+  })
 })

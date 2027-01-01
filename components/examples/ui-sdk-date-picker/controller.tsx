@@ -19,7 +19,7 @@ function UiSdkDatePickerController() {
 
   return (
     <div className="flex w-full max-w-56 flex-col gap-3">
-      <DatePicker controller={picker} onValueChange={setValue}>
+      <DatePicker controller={picker} value={value} onValueChange={setValue}>
         <DatePickerControl>
           <DatePickerInput aria-label="Party date" />
           <DatePickerTrigger />
