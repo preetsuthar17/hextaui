@@ -1,3 +1,4 @@
+import Link from "@/components/site/link"
 import { DocsCodeBlock } from "@/components/docs/docs-code-block"
 import { DocsComponentPage } from "@/components/docs/docs-component-page"
 import {
@@ -221,6 +222,405 @@ export default function Page() {
         </DocsExample>
       </DocsSection>
 
+      <DocsSection title="Controller">
+        <DocsParagraph>
+          Create one with <DocsCode>createDatePickerController()</DocsCode> and
+          pass it as <DocsCode>controller</DocsCode>.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Method"
+          attributes={[
+            {
+              name: "getValue()",
+              description: (
+                <>
+                  The selected value: an ISO date, a{" "}
+                  <DocsCode>[start, end]</DocsCode> range, or{" "}
+                  <DocsCode>null</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "setValue(value, options?)",
+              description: (
+                <>
+                  Selects a value. Returns false when canceled, unchanged,
+                  disabled, read-only, or holding a date people can't pick, like
+                  one past <DocsCode>max</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "clear(options?)",
+              description:
+                "Selects nothing, as the Clear part does. Returns false when canceled or unchanged.",
+            },
+            {
+              name: "getMonth()",
+              description: (
+                <>
+                  The first month the calendar shows, like{" "}
+                  <DocsCode>"2026-10"</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "setMonth(month, options?)",
+              description:
+                "Shows a month first. Returns false when canceled or unchanged.",
+            },
+            {
+              name: "previous(options?)",
+              description:
+                "Shows the months before, as the Previous part does.",
+            },
+            {
+              name: "next(options?)",
+              description: "Shows the months after, as the Next part does.",
+            },
+            {
+              name: "focus(date?)",
+              description:
+                "Focuses a date in the open calendar, turning the months to show it, or the date with the tab stop.",
+            },
+            { name: "isOpen()", description: "Whether the popup is open." },
+            {
+              name: "setOpen(open, options?)",
+              description:
+                "Opens or closes the popup. Returns false when the change was canceled or it was already open or closed.",
+            },
+            {
+              name: "open(options?)",
+              description: (
+                <>
+                  Opens the popup, and resolves once it closes, with why and
+                  how. Resolves exactly once and never rejects: on the next
+                  close from any source, when <DocsCode>signal</DocsCode>{" "}
+                  aborts, or with reason <DocsCode>"unmount"</DocsCode> when the
+                  date picker leaves the page.
+                </>
+              ),
+            },
+            {
+              name: "close(options?)",
+              description:
+                "Closes the popup. Returns false when the close was canceled or it was already closed.",
+            },
+            {
+              name: "toggle(options?)",
+              description:
+                "Opens the popup if it's closed, and closes it if it's open. Returns false when the change was canceled.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Change details">
+        <DocsParagraph>
+          Change callbacks get the new value first, then{" "}
+          <DocsCode>details</DocsCode>. <DocsCode>details.reason</DocsCode> says
+          why it changed, <DocsCode>details.event</DocsCode> is the DOM event
+          behind it, and <DocsCode>details.cancel()</DocsCode> stops the change.
+          A controlled component ignores <DocsCode>cancel()</DocsCode>, since
+          its next value comes from you.
+        </DocsParagraph>
+        <DocsParagraph>
+          <DocsCode>details.source</DocsCode> says how it was caused:{" "}
+          <DocsCode>mouse</DocsCode>, <DocsCode>touch</DocsCode>,{" "}
+          <DocsCode>pen</DocsCode>, <DocsCode>keyboard</DocsCode>,{" "}
+          <DocsCode>virtual</DocsCode>, <DocsCode>programmatic</DocsCode> or{" "}
+          <DocsCode>agent</DocsCode>. Use it for analytics and focus choices,
+          never to change behavior.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Reason"
+          attributes={[
+            {
+              name: "item-press",
+              description: (
+                <>
+                  A member of a collection was chosen: a menu item, a tab, a
+                  radio or a checkbox item. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "input-commit",
+              description: (
+                <>
+                  Enter, or leaving a number input, committed what was typed: a
+                  number input parses, clamps and snaps it to the step, and an
+                  autocomplete closes its suggestions on it. Event:{" "}
+                  <DocsCode>KeyboardEvent | FocusEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "clear-press",
+              description: (
+                <>
+                  A Clear part was pressed, like on an input, a select or a
+                  combobox. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            { name: "reset", description: "A form reset." },
+            {
+              name: "restore",
+              description:
+                "The browser restored state, like after going back, or a saved value was read back from storage.",
+            },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+            {
+              name: "item-press",
+              description: (
+                <>
+                  A member of a collection was chosen: a menu item, a tab, a
+                  radio or a checkbox item. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+            {
+              name: "trigger-press",
+              description: (
+                <>
+                  Click, tap, Enter or Space on the part that opens, closes or
+                  toggles. Arrow keys that open a menu or submenu count too. A
+                  tap on a combobox's input that opens a sheet reports its{" "}
+                  <DocsCode>touchend</DocsCode>. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent | TouchEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "outside-press",
+              description: (
+                <>
+                  A press outside the layer. Event:{" "}
+                  <DocsCode>MouseEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "escape-key",
+              description: (
+                <>
+                  Escape, or a submenu's close key (ArrowLeft in left-to-right
+                  layouts). Event: <DocsCode>KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "focus-out",
+              description: (
+                <>
+                  Focus left the layer, or Tab moved it out. Event:{" "}
+                  <DocsCode>KeyboardEvent | FocusEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "window-blur",
+              description: (
+                <>
+                  The window lost focus. Event: <DocsCode>FocusEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "close-press",
+              description: (
+                <>
+                  A Close part was pressed, or a form with{" "}
+                  <DocsCode>method="dialog"</DocsCode> was submitted. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent | SubmitEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "back",
+              description: (
+                <>
+                  Going back: the Android back button or gesture, or Backspace
+                  in an empty command input, which returns to the previous page.
+                  Event: <DocsCode>Event</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "swipe",
+              description: (
+                <>
+                  A swipe gesture: a finger, mouse or pen dragged it. Event:{" "}
+                  <DocsCode>TouchEvent | PointerEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "anchor-hidden",
+              description:
+                "The element the popup sits beside stopped rendering, like a trigger a breakpoint hides.",
+            },
+            {
+              name: "outside-press",
+              description: (
+                <>
+                  A press outside the layer. Event:{" "}
+                  <DocsCode>MouseEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "escape-key",
+              description: (
+                <>
+                  Escape, or a submenu's close key (ArrowLeft in left-to-right
+                  layouts). Event: <DocsCode>KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "back",
+              description: (
+                <>
+                  Going back: the Android back button or gesture, or Backspace
+                  in an empty command input, which returns to the previous page.
+                  Event: <DocsCode>Event</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "swipe",
+              description: (
+                <>
+                  A swipe gesture: a finger, mouse or pen dragged it. Event:{" "}
+                  <DocsCode>TouchEvent | PointerEvent</DocsCode>.
+                </>
+              ),
+            },
+          ]}
+        />
+        <DocsAttributesTable
+          label="Callback"
+          attributes={[
+            {
+              name: "onValueChange",
+              description: (
+                <>
+                  On <DocsCode>DatePicker</DocsCode>, it gets{" "}
+                  <DocsCode>(value, details)</DocsCode>: the new value, and the
+                  reason.
+                </>
+              ),
+            },
+            {
+              name: "onOpenChange",
+              description: (
+                <>
+                  On <DocsCode>DatePicker</DocsCode>, it gets{" "}
+                  <DocsCode>(open, details)</DocsCode>: whether the popup opens,
+                  and the reason.
+                </>
+              ),
+            },
+            {
+              name: "onMonthChange",
+              description: (
+                <>
+                  On <DocsCode>DatePicker</DocsCode>, it gets{" "}
+                  <DocsCode>(month, details)</DocsCode>: the calendar's new
+                  first month, and the reason.
+                </>
+              ),
+            },
+            {
+              name: "onDismissAttempt",
+              description: (
+                <>
+                  On <DocsCode>DatePicker</DocsCode>, it gets{" "}
+                  <DocsCode>{"({ reason, event })"}</DocsCode>, when a dismissal
+                  was refused.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Agents">
+        <DocsParagraph>
+          With the agent bridge from <DocsCode>@ui-sdk/react/agent</DocsCode>,
+          an agent reads this component in <DocsCode>snapshot()</DocsCode> and
+          changes it with <DocsCode>act()</DocsCode>. Each action goes through
+          the same change callbacks as a person’s input, with{" "}
+          <DocsCode>details.source</DocsCode> set to{" "}
+          <DocsCode>{'"agent"'}</DocsCode>. The{" "}
+          <Link href="/docs/ui-sdk-agents">agent bridge guide</Link> covers
+          permissions, confirmation and WebMCP tools.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Action"
+          attributes={[
+            {
+              name: "clear",
+              description:
+                "Selects nothing, as the Clear part does. Returns false when canceled or unchanged.",
+            },
+            {
+              name: "next",
+              description: "Shows the months after, as the Next part does.",
+            },
+            {
+              name: "previous",
+              description:
+                "Shows the months before, as the Previous part does.",
+            },
+            {
+              name: "setMonth",
+              description:
+                "Shows a month first. Returns false when canceled or unchanged.",
+            },
+            {
+              name: "setOpen",
+              description:
+                "Opens or closes the popup. Returns false when the change was canceled or it was already open or closed.",
+            },
+            {
+              name: "setValue",
+              description: (
+                <>
+                  Selects a value. Returns false when canceled, unchanged,
+                  disabled, read-only, or holding a date people can't pick, like
+                  one past <DocsCode>max</DocsCode>.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Server rendering">
+        <DocsParagraph>
+          The input, the trigger and their labels render on the server. The
+          calendar only renders while it’s open. Since 0.1.0-beta.26, text typed
+          before the page hydrates is kept.
+        </DocsParagraph>
+      </DocsSection>
       <DocsSection title="Keyboard">
         <DocsKeyboardTable
           keys={[
@@ -330,6 +730,142 @@ export default function Page() {
                 type: "DatePickerController",
                 description: "From createDatePickerController().",
               },
+              {
+                name: "month",
+                type: "string",
+                description: (
+                  <>
+                    The first month shown, like <DocsCode>"2026-10"</DocsCode>.
+                    Pass it to control the calendar.
+                  </>
+                ),
+              },
+              {
+                name: "defaultMonth",
+                type: "string",
+                description:
+                  "The first month it shows, when uncontrolled. Defaults to the selected date's month, else today's.",
+              },
+              {
+                name: "onMonthChange",
+                type: "((month: ISOMonth, details: ChangeDetails<DatePickerMonthChangeReason>) => void)",
+                description:
+                  "Runs when the months the calendar shows want to change, as in Calendar, or a typed date or a preset turns them.",
+              },
+              {
+                name: "monthFormat",
+                type: '"long" | "narrow" | "short"',
+                description:
+                  "How month names are written, in the heading and the month select.",
+              },
+              {
+                name: "fixedWeeks",
+                type: "boolean",
+                description:
+                  "Whether every month shows six weeks, so the calendar doesn't change height.",
+              },
+              {
+                name: "showOutsideDays",
+                type: "boolean",
+                description:
+                  "Whether the days of the months before and after show at the edges.",
+              },
+              {
+                name: "today",
+                type: "string",
+                description: (
+                  <>
+                    Today's date, for <DocsCode>aria-current</DocsCode> and the
+                    starting month. Defaults to today in{" "}
+                    <DocsCode>timeZone</DocsCode>, read on the client.
+                  </>
+                ),
+              },
+              {
+                name: "timeZone",
+                type: "string",
+                description: (
+                  <>
+                    The time zone that says what day today is, like{" "}
+                    <DocsCode>"America/New_York"</DocsCode>. Defaults to the
+                    browser's.
+                  </>
+                ),
+              },
+              {
+                name: "allowUnavailable",
+                type: "boolean",
+                description:
+                  "Whether a range may hold unavailable dates, like a stay over a booked night.",
+              },
+              {
+                name: "defaultOpen",
+                type: "boolean",
+                description:
+                  "Whether the popup starts open, when uncontrolled.",
+              },
+              {
+                name: "onOpenChangeComplete",
+                type: "((open: boolean) => void)",
+                description:
+                  "Runs once the popup has finished opening or closing, after any animation.",
+              },
+              {
+                name: "presentation",
+                type: 'PresentationSetting<"popover">',
+                description: (
+                  <>
+                    How the popup presents. <DocsCode>"sheet"</DocsCode> slides
+                    it up from the bottom of the screen, and{" "}
+                    <DocsCode>"auto"</DocsCode> does that on small touch
+                    screens.
+                  </>
+                ),
+              },
+              {
+                name: "dismissible",
+                type: "boolean",
+                description: (
+                  <>
+                    Whether Escape, an outside press, focus or the window
+                    leaving, Android's back gesture and a sheet's swipe can
+                    close it. Triggers, Close parts and the controller always
+                    can. Pass <DocsCode>false</DocsCode> while it holds unsaved
+                    work, and ask in <DocsCode>onDismissAttempt</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "onDismissAttempt",
+                type: "function",
+                description: (
+                  <>
+                    Runs when <DocsCode>dismissible</DocsCode> refused a
+                    dismissal made on purpose: Escape, an outside press, back or
+                    a swipe. Focus or the window leaving is refused without it.
+                    Ask "Discard changes?" here.
+                  </>
+                ),
+              },
+              {
+                name: "container",
+                type: "DocumentFragment | Element | null",
+                description:
+                  "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
+              },
+              {
+                name: "form",
+                type: "string",
+                description:
+                  "The id of the form it belongs to, when it isn't inside it.",
+              },
+              {
+                name: "debug",
+                type: "boolean",
+                default: "false",
+                description:
+                  "Logs every change with its reason to the console, in development builds.",
+              },
             ]}
           />
           <DocsAttributesTable
@@ -402,6 +938,56 @@ export default function Page() {
               { name: "align", type: "Align", default: '"start"' },
               { name: "sideOffset", type: "number", default: "6" },
               { name: "collisionPadding", type: "number", default: "8" },
+              {
+                name: "side",
+                type: "Side",
+                description:
+                  "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the input the popup opens on.",
+              },
+              {
+                name: "alignOffset",
+                type: "number",
+                description: "Shift along the input, in pixels.",
+              },
+              {
+                name: "arrowPadding",
+                type: "number",
+                description:
+                  "Space to keep between the arrow and the popup's corners, in pixels.",
+              },
+              {
+                name: "anchor",
+                type: "string | Anchor | null",
+                description: (
+                  <>
+                    Positions the popup against this instead of its trigger: an
+                    element, a CSS selector, a point like{" "}
+                    <DocsCode>{"{ x, y }"}</DocsCode>, or anything with{" "}
+                    <DocsCode>getBoundingClientRect()</DocsCode>. It's read on
+                    every check, so it can move. A controller's{" "}
+                    <DocsCode>{"open({ anchor })"}</DocsCode> wins for that
+                    open.
+                  </>
+                ),
+              },
+              {
+                name: "container",
+                type: "DocumentFragment | Element | null",
+                description:
+                  "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
+              },
+              {
+                name: "finalFocus",
+                type: "PopupFocusTarget",
+                description:
+                  "Where focus goes when the popup closes while focus is inside it.",
+              },
+              {
+                name: "keepMounted",
+                type: "boolean",
+                description:
+                  "Whether the popup stays in the page, hidden, while closed. Its content keeps its state between opens.",
+              },
             ]}
           />
           <DocsAttributesTable
@@ -470,6 +1056,125 @@ export default function Page() {
               {
                 name: "data-outside",
                 description: "Present on a day of the next or previous month.",
+              },
+            ]}
+          />
+        </DocsSection>
+        <DocsSection title="State" level={3}>
+          <DocsParagraph>
+            What render functions, state-based class names and slots receive,
+            part by part.
+          </DocsParagraph>
+          <DocsAttributesTable
+            label="DatePicker"
+            attributes={[
+              {
+                name: "value: DatePickerValue",
+                description: "The selected value.",
+              },
+              { name: "mode: DatePickerMode", description: "How it selects." },
+              {
+                name: "open: boolean",
+                description: "Whether the popup is open.",
+              },
+              {
+                name: "disabled: boolean",
+                description: "Whether it can't be used.",
+              },
+              {
+                name: "readOnly: boolean",
+                description: "Whether dates can be seen but not changed.",
+              },
+              {
+                name: "invalid: boolean",
+                description:
+                  "Whether an input holds text that isn't a date that can be picked.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="DatePickerInput"
+            attributes={[
+              {
+                name: "invalid: boolean",
+                description:
+                  "Whether its text isn't a date that can be picked, after Enter or blur, or the date it holds can't be picked.",
+              },
+              {
+                name: "disabled: boolean",
+                description: "Whether it can't be used.",
+              },
+              {
+                name: "readOnly: boolean",
+                description: "Whether its text can't be changed.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="DatePickerTrigger"
+            attributes={[
+              {
+                name: "open: boolean",
+                description: "Whether the popup is open.",
+              },
+              {
+                name: "disabled: boolean",
+                description: "Whether it can't be pressed.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="DatePickerContent"
+            attributes={[
+              {
+                name: "open: boolean",
+                description:
+                  "Whether the popup is open. False while it animates out.",
+              },
+              {
+                name: 'presentation: "popover" | "sheet"',
+                description: "How it presents this time it's open.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="DatePickerHint"
+            attributes={[
+              {
+                name: "placeholder: string",
+                description:
+                  'The format, with a letter for each digit, like "MM/DD/YYYY", "TT.MM.JJJJ" in German.',
+              },
+              {
+                name: "example: string",
+                description:
+                  'December 31 of this year in the format, like "12/31/2026".',
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="DatePickerPreset"
+            attributes={[
+              {
+                name: "selected: boolean",
+                description: "Whether its value is the one selected.",
+              },
+              {
+                name: "disabled: boolean",
+                description: "Whether it can't be pressed.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="DatePickerClear"
+            attributes={[
+              {
+                name: "empty: boolean",
+                description: "Whether there's nothing to clear.",
+              },
+              {
+                name: "disabled: boolean",
+                description: "Whether it can't be pressed.",
               },
             ]}
           />

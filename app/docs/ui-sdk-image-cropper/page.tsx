@@ -1,3 +1,4 @@
+import Link from "@/components/site/link"
 import { DocsCodeBlock } from "@/components/docs/docs-code-block"
 import { DocsComponentPage } from "@/components/docs/docs-component-page"
 import {
@@ -170,6 +171,215 @@ export default function Page() {
         </DocsExample>
       </DocsSection>
 
+      <DocsSection title="Controller">
+        <DocsParagraph>
+          Create one with <DocsCode>createImageCropperController()</DocsCode>{" "}
+          and pass it as <DocsCode>controller</DocsCode>.
+        </DocsParagraph>
+        <DocsParagraph>
+          Each write method takes an optional{" "}
+          <DocsCode>{"{ reason, event }"}</DocsCode>, runs the change callback
+          like a drag, and returns <DocsCode>false</DocsCode> when nothing
+          changed or the change is canceled.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Method"
+          attributes={[
+            {
+              name: "getCrop()",
+              description: "The crop, or null until the image loads.",
+            },
+            {
+              name: "setCrop(crop, options?)",
+              description:
+                "Sets the crop, as a user would. Returns whether it changed.",
+            },
+            {
+              name: "rotate(direction?, options?)",
+              description: (
+                <>
+                  Turns the image a quarter clockwise, or counterclockwise with{" "}
+                  <DocsCode>-1</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "flip(direction?, options?)",
+              description: (
+                <>
+                  Mirrors the image left to right, or top to bottom with{" "}
+                  <DocsCode>"vertical"</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "getZoom()",
+              description:
+                "How far the crop magnifies: 1 when it's as large as the image allows at its ratio.",
+            },
+            {
+              name: "setZoom(zoom, options?)",
+              description: (
+                <>
+                  Zooms to a level, about the crop's middle, within 1 and{" "}
+                  <DocsCode>maxZoom</DocsCode>.
+                </>
+              ),
+            },
+            { name: "focus()", description: "Moves focus to the selection." },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Change details">
+        <DocsParagraph>
+          Change callbacks get the new value first, then{" "}
+          <DocsCode>details</DocsCode>. <DocsCode>details.reason</DocsCode> says
+          why it changed, <DocsCode>details.event</DocsCode> is the DOM event
+          behind it, and <DocsCode>details.cancel()</DocsCode> stops the change.
+          A controlled component ignores <DocsCode>cancel()</DocsCode>, since
+          its next value comes from you.
+        </DocsParagraph>
+        <DocsParagraph>
+          <DocsCode>details.source</DocsCode> says how it was caused:{" "}
+          <DocsCode>mouse</DocsCode>, <DocsCode>touch</DocsCode>,{" "}
+          <DocsCode>pen</DocsCode>, <DocsCode>keyboard</DocsCode>,{" "}
+          <DocsCode>virtual</DocsCode>, <DocsCode>programmatic</DocsCode> or{" "}
+          <DocsCode>agent</DocsCode>. Use it for analytics and focus choices,
+          never to change behavior.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Reason"
+          attributes={[
+            {
+              name: "image-load",
+              description: (
+                <>
+                  An image loaded. No event when it was already in the browser's
+                  cache. Event: <DocsCode>Event | undefined</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "drag",
+              description: (
+                <>
+                  A slider thumb or a resize handle was dragged, or an item was
+                  dragged to a new place in a list. Event:{" "}
+                  <DocsCode>PointerEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "wheel",
+              description: (
+                <>
+                  The mouse wheel stepped a focused number input. Event:{" "}
+                  <DocsCode>WheelEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "step-key",
+              description: (
+                <>
+                  Arrow, Page Up, Page Down, Home or End stepped a slider or a
+                  number input. Event: <DocsCode>KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+          ]}
+        />
+        <DocsAttributesTable
+          label="Callback"
+          attributes={[
+            {
+              name: "onCropChange",
+              description: (
+                <>
+                  On <DocsCode>ImageCropper</DocsCode>, it gets{" "}
+                  <DocsCode>(crop, details)</DocsCode>: the new crop and the
+                  reason.
+                </>
+              ),
+            },
+            {
+              name: "onCropCommit",
+              description: (
+                <>
+                  On <DocsCode>ImageCropper</DocsCode>, it gets{" "}
+                  <DocsCode>(crop, details)</DocsCode>: the crop once the
+                  interaction ends, its reason.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Agents">
+        <DocsParagraph>
+          With the agent bridge from <DocsCode>@ui-sdk/react/agent</DocsCode>,
+          an agent reads this component in <DocsCode>snapshot()</DocsCode> and
+          changes it with <DocsCode>act()</DocsCode>. Each action goes through
+          the same change callbacks as a person’s input, with{" "}
+          <DocsCode>details.source</DocsCode> set to{" "}
+          <DocsCode>{'"agent"'}</DocsCode>. The{" "}
+          <Link href="/docs/ui-sdk-agents">agent bridge guide</Link> covers
+          permissions, confirmation and WebMCP tools.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Action"
+          attributes={[
+            {
+              name: "flip",
+              description: (
+                <>
+                  Mirrors the image left to right, or top to bottom with{" "}
+                  <DocsCode>"vertical"</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "rotate",
+              description: (
+                <>
+                  Turns the image a quarter clockwise, or counterclockwise with{" "}
+                  <DocsCode>-1</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "setCrop",
+              description:
+                "Sets the crop, as a user would. Returns whether it changed.",
+            },
+            {
+              name: "setZoom",
+              description: (
+                <>
+                  Zooms to a level, about the crop's middle, within 1 and{" "}
+                  <DocsCode>maxZoom</DocsCode>.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Server rendering">
+        <DocsParagraph>
+          The viewport and the image render on the server, but the crop only
+          exists once the image loads, so the selection and handles appear then.
+          Until <DocsCode>--image-cropper-aspect-ratio</DocsCode> is set, the
+          viewport keeps a 3:2 box so the page doesn’t jump.
+        </DocsParagraph>
+      </DocsSection>
       <DocsSection title="Keyboard">
         <DocsKeyboardTable
           keys={[
@@ -260,6 +470,13 @@ export default function Page() {
                 name: "controller",
                 type: "ImageCropperController",
                 description: "From createImageCropperController().",
+              },
+              {
+                name: "debug",
+                type: "boolean",
+                default: "false",
+                description:
+                  "Logs every change with its reason to the console, in development builds.",
               },
             ]}
           />
@@ -388,6 +605,106 @@ export default function Page() {
                 name: "children",
                 type: "ReactNode",
                 description: "Defaults to an icon with an English label.",
+              },
+            ]}
+          />
+        </DocsSection>
+        <DocsSection title="State" level={3}>
+          <DocsParagraph>
+            What render functions, state-based class names and slots receive,
+            part by part.
+          </DocsParagraph>
+          <DocsAttributesTable
+            label="ImageCropper"
+            attributes={[
+              {
+                name: "crop: Required<ImageCrop> | null",
+                description: "The crop, or null until the image loads.",
+              },
+              {
+                name: "zoom: number",
+                description:
+                  "How far the crop magnifies: 1 when it's as large as the image allows at its ratio.",
+              },
+              {
+                name: "loading: boolean",
+                description:
+                  "Whether the image is still loading, so nothing can change yet.",
+              },
+              {
+                name: "error: boolean",
+                description: "Whether the image failed to load.",
+              },
+              {
+                name: "dragging: boolean",
+                description:
+                  "Whether a pointer is dragging the selection, a handle or the image.",
+              },
+              {
+                name: "mode: ImageCropperMode",
+                description: "How the crop changes.",
+              },
+              {
+                name: "shape: ImageCropperShape",
+                description: "The selection's shape.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether the <DocsCode>disabled</DocsCode> option stops every
+                    change.
+                  </>
+                ),
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="ImageCropperHandle"
+            attributes={[
+              {
+                name: "crop: Required<ImageCrop> | null",
+                description: "The crop, or null until the image loads.",
+              },
+              {
+                name: "zoom: number",
+                description:
+                  "How far the crop magnifies: 1 when it's as large as the image allows at its ratio.",
+              },
+              {
+                name: "loading: boolean",
+                description:
+                  "Whether the image is still loading, so nothing can change yet.",
+              },
+              {
+                name: "error: boolean",
+                description: "Whether the image failed to load.",
+              },
+              {
+                name: "dragging: boolean",
+                description:
+                  "Whether a pointer is dragging the selection, a handle or the image.",
+              },
+              {
+                name: "mode: ImageCropperMode",
+                description: "How the crop changes.",
+              },
+              {
+                name: "shape: ImageCropperShape",
+                description: "The selection's shape.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether the <DocsCode>disabled</DocsCode> option stops every
+                    change.
+                  </>
+                ),
+              },
+              {
+                name: "position: ImageCropperHandlePosition",
+                description: "The edge or corner it resizes.",
               },
             ]}
           />

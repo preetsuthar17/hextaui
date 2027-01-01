@@ -1,3 +1,4 @@
+import Link from "@/components/site/link"
 import { DocsCodeBlock } from "@/components/docs/docs-code-block"
 import { DocsComponentPage } from "@/components/docs/docs-component-page"
 import {
@@ -223,6 +224,176 @@ export default function Page() {
         </DocsExample>
       </DocsSection>
 
+      <DocsSection title="Controller">
+        <DocsParagraph>
+          Create one with <DocsCode>createColorPickerController()</DocsCode> and
+          pass it as <DocsCode>controller</DocsCode>.
+        </DocsParagraph>
+        <DocsParagraph>
+          <DocsCode>setValue()</DocsCode> takes any CSS color and an optional{" "}
+          <DocsCode>{"{ reason, event }"}</DocsCode>, runs the change callback
+          like a drag, and returns <DocsCode>false</DocsCode> when the color
+          can't be read or the change is canceled.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Method"
+          attributes={[
+            { name: "getValue()", description: "The value, as a CSS color." },
+            {
+              name: "setValue(value, options?)",
+              description:
+                "Sets the value from any CSS color, as a user would. Returns false for text that isn't one.",
+            },
+            {
+              name: "focus()",
+              description:
+                "Moves focus to the area's thumb, or the first slider's.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Change details">
+        <DocsParagraph>
+          Change callbacks get the new value first, then{" "}
+          <DocsCode>details</DocsCode>. <DocsCode>details.reason</DocsCode> says
+          why it changed, <DocsCode>details.event</DocsCode> is the DOM event
+          behind it, and <DocsCode>details.cancel()</DocsCode> stops the change.
+          A controlled component ignores <DocsCode>cancel()</DocsCode>, since
+          its next value comes from you.
+        </DocsParagraph>
+        <DocsParagraph>
+          <DocsCode>details.source</DocsCode> says how it was caused:{" "}
+          <DocsCode>mouse</DocsCode>, <DocsCode>touch</DocsCode>,{" "}
+          <DocsCode>pen</DocsCode>, <DocsCode>keyboard</DocsCode>,{" "}
+          <DocsCode>virtual</DocsCode>, <DocsCode>programmatic</DocsCode> or{" "}
+          <DocsCode>agent</DocsCode>. Use it for analytics and focus choices,
+          never to change behavior.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Reason"
+          attributes={[
+            {
+              name: "track-press",
+              description: (
+                <>
+                  A press on a slider's track or an area's surface moved the
+                  nearest thumb there. Event: <DocsCode>PointerEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "drag",
+              description: (
+                <>
+                  A slider thumb or a resize handle was dragged, or an item was
+                  dragged to a new place in a list. Event:{" "}
+                  <DocsCode>PointerEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "step-key",
+              description: (
+                <>
+                  Arrow, Page Up, Page Down, Home or End stepped a slider or a
+                  number input. Event: <DocsCode>KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "input-commit",
+              description: (
+                <>
+                  Enter, or leaving a number input, committed what was typed: a
+                  number input parses, clamps and snaps it to the step, and an
+                  autocomplete closes its suggestions on it. Event:{" "}
+                  <DocsCode>KeyboardEvent | FocusEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "item-press",
+              description: (
+                <>
+                  A member of a collection was chosen: a menu item, a tab, a
+                  radio or a checkbox item. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            { name: "reset", description: "A form reset." },
+            {
+              name: "restore",
+              description:
+                "The browser restored state, like after going back, or a saved value was read back from storage.",
+            },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+          ]}
+        />
+        <DocsAttributesTable
+          label="Callback"
+          attributes={[
+            {
+              name: "onValueChange",
+              description: (
+                <>
+                  On <DocsCode>ColorPicker</DocsCode>, it gets{" "}
+                  <DocsCode>(value, details)</DocsCode>: the new value, the
+                  reason and <DocsCode>details.color</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "onValueCommit",
+              description: (
+                <>
+                  On <DocsCode>ColorPicker</DocsCode>, it gets{" "}
+                  <DocsCode>(value, details)</DocsCode>: the value once the
+                  interaction ends, its reason and{" "}
+                  <DocsCode>details.color</DocsCode>.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Agents">
+        <DocsParagraph>
+          With the agent bridge from <DocsCode>@ui-sdk/react/agent</DocsCode>,
+          an agent reads this component in <DocsCode>snapshot()</DocsCode> and
+          changes it with <DocsCode>act()</DocsCode>. Each action goes through
+          the same change callbacks as a person’s input, with{" "}
+          <DocsCode>details.source</DocsCode> set to{" "}
+          <DocsCode>{'"agent"'}</DocsCode>. The{" "}
+          <Link href="/docs/ui-sdk-agents">agent bridge guide</Link> covers
+          permissions, confirmation and WebMCP tools.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Action"
+          attributes={[
+            {
+              name: "setValue",
+              description:
+                "Sets the value from any CSS color, as a user would. Returns false for text that isn't one.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Server rendering">
+        <DocsParagraph>
+          The trigger, its swatch and every ARIA attribute render on the server.
+          The color is already written as{" "}
+          <DocsCode>--color-picker-color</DocsCode> in the HTML, so the swatch
+          shows the right color before the page hydrates.
+        </DocsParagraph>
+      </DocsSection>
       <DocsSection title="Keyboard">
         <DocsKeyboardTable
           keys={[
@@ -330,6 +501,13 @@ export default function Page() {
                 description: "From createColorPickerController().",
               },
               { name: "render", type: renderType, default: "<div>" },
+              {
+                name: "debug",
+                type: "boolean",
+                default: "false",
+                description:
+                  "Logs every change with its reason to the console, in development builds.",
+              },
             ]}
           />
           <DocsAttributesTable
@@ -549,6 +727,122 @@ export default function Page() {
               {
                 name: "data-ending-style",
                 description: "Present while the popup animates out.",
+              },
+            ]}
+          />
+        </DocsSection>
+        <DocsSection title="State" level={3}>
+          <DocsParagraph>
+            What render functions, state-based class names and slots receive,
+            part by part.
+          </DocsParagraph>
+          <DocsAttributesTable
+            label="ColorPicker"
+            attributes={[
+              {
+                name: "value: string",
+                description: "The value, as a CSS color.",
+              },
+              {
+                name: "color: Color",
+                description:
+                  "The color the parts show, in the picker's space. During a drag it can be outside the gamut.",
+              },
+              {
+                name: "space: ColorPickerSpace",
+                description: "The space the parts edit in.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether it's disabled, by itself or by a{" "}
+                    <DocsCode>{"<fieldset>"}</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "readOnly: boolean",
+                description:
+                  "Whether it's read-only: the parts stay focusable, but nothing changes the value.",
+              },
+              {
+                name: "required: boolean",
+                description: "Whether it's marked required.",
+              },
+              {
+                name: "outOfGamut: boolean",
+                description:
+                  "Whether the color the parts show is outside the gamut, so the value is the closest one inside.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="ColorPickerArea, ColorPickerSlider and ColorPickerChannelInput"
+            attributes={[
+              {
+                name: "value: string",
+                description: "The value, as a CSS color.",
+              },
+              {
+                name: "color: Color",
+                description:
+                  "The color the parts show, in the picker's space. During a drag it can be outside the gamut.",
+              },
+              {
+                name: "space: ColorPickerSpace",
+                description: "The space the parts edit in.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether it's disabled, by itself or by a{" "}
+                    <DocsCode>{"<fieldset>"}</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "readOnly: boolean",
+                description:
+                  "Whether it's read-only: the parts stay focusable, but nothing changes the value.",
+              },
+              {
+                name: "required: boolean",
+                description: "Whether it's marked required.",
+              },
+              {
+                name: "outOfGamut: boolean",
+                description:
+                  "Whether the color the parts show is outside the gamut, so the value is the closest one inside.",
+              },
+              {
+                name: "channel: ColorChannel",
+                description: "The channel the slider edits.",
+              },
+              {
+                name: "channelValue: number",
+                description:
+                  "The channel's value, in the units people read it in: degrees, percentages, 0 to 255 for red.",
+              },
+              {
+                name: 'orientation: "horizontal" | "vertical"',
+                description: "The slider's axis.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="ColorPickerSwatchItem"
+            attributes={[
+              {
+                name: "selected: boolean",
+                description:
+                  "Whether the picker's color looks the same as this swatch's, whatever each is written in.",
+              },
+              {
+                name: "disabled: boolean",
+                description:
+                  "Whether pressing it changes nothing, since the picker is disabled or read-only.",
               },
             ]}
           />

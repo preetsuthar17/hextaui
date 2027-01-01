@@ -1,3 +1,4 @@
+import Link from "@/components/site/link"
 import { DocsCodeBlock } from "@/components/docs/docs-code-block"
 import { DocsComponentPage } from "@/components/docs/docs-component-page"
 import {
@@ -194,6 +195,146 @@ export default function Page() {
         </DocsExample>
       </DocsSection>
 
+      <DocsSection title="Controller">
+        <DocsAttributesTable
+          label="Method"
+          attributes={[
+            {
+              name: "getValue()",
+              description: (
+                <>
+                  The value, or <DocsCode>null</DocsCode> while empty or partly
+                  filled.
+                </>
+              ),
+            },
+            {
+              name: "setValue(value, options?)",
+              description:
+                "Sets the value. Returns false when it isn't a value the input can show, or when canceled.",
+            },
+            { name: "clear(options?)", description: "Empties every segment." },
+            {
+              name: "focus(segment?)",
+              description: (
+                <>
+                  Focuses a segment, like <DocsCode>"month"</DocsCode>, or the
+                  first one.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Change details">
+        <DocsParagraph>
+          Change callbacks get the new value first, then{" "}
+          <DocsCode>details</DocsCode>. <DocsCode>details.reason</DocsCode> says
+          why it changed, <DocsCode>details.event</DocsCode> is the DOM event
+          behind it, and <DocsCode>details.cancel()</DocsCode> stops the change.
+          A controlled component ignores <DocsCode>cancel()</DocsCode>, since
+          its next value comes from you.
+        </DocsParagraph>
+        <DocsParagraph>
+          <DocsCode>details.source</DocsCode> says how it was caused:{" "}
+          <DocsCode>mouse</DocsCode>, <DocsCode>touch</DocsCode>,{" "}
+          <DocsCode>pen</DocsCode>, <DocsCode>keyboard</DocsCode>,{" "}
+          <DocsCode>virtual</DocsCode>, <DocsCode>programmatic</DocsCode> or{" "}
+          <DocsCode>agent</DocsCode>. Use it for analytics and focus choices,
+          never to change behavior.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Reason"
+          attributes={[
+            {
+              name: "input-change",
+              description: (
+                <>
+                  Typing, pasting or dropping changed a text field's value; in a
+                  combobox it can also open or close it, or Enter keeps the
+                  typed text as the value. Event: <DocsCode>Event</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "step-key",
+              description: (
+                <>
+                  Arrow, Page Up, Page Down, Home or End stepped a slider or a
+                  number input. Event: <DocsCode>KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "paste",
+              description: (
+                <>
+                  Files were pasted, like a screenshot, or text and tokens into
+                  a token input. Event: <DocsCode>ClipboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            { name: "reset", description: "A form reset." },
+            {
+              name: "restore",
+              description:
+                "The browser restored state, like after going back, or a saved value was read back from storage.",
+            },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+          ]}
+        />
+        <DocsAttributesTable
+          label="Callback"
+          attributes={[
+            {
+              name: "onValueChange",
+              description: (
+                <>
+                  On <DocsCode>TimeInput</DocsCode>, it gets{" "}
+                  <DocsCode>(value, details)</DocsCode>: the time, or null once
+                  it's erased, and the reason.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Agents">
+        <DocsParagraph>
+          With the agent bridge from <DocsCode>@ui-sdk/react/agent</DocsCode>,
+          an agent reads this component in <DocsCode>snapshot()</DocsCode> and
+          changes it with <DocsCode>act()</DocsCode>. Each action goes through
+          the same change callbacks as a person’s input, with{" "}
+          <DocsCode>details.source</DocsCode> set to{" "}
+          <DocsCode>{'"agent"'}</DocsCode>. The{" "}
+          <Link href="/docs/ui-sdk-agents">agent bridge guide</Link> covers
+          permissions, confirmation and WebMCP tools.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Action"
+          attributes={[
+            { name: "clear", description: "Empties every segment." },
+            {
+              name: "setValue",
+              description:
+                "Sets the value. Returns false when it isn't a value the input can show, or when canceled.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Server rendering">
+        <DocsParagraph>
+          Every segment renders on the server in the locale’s order, with its
+          placeholder, so the field keeps its width when the page hydrates.
+        </DocsParagraph>
+      </DocsSection>
       <DocsSection title="Keyboard">
         <DocsKeyboardTable
           keys={[
@@ -301,6 +442,13 @@ export default function Page() {
                 description: "Defaults to TimeInputSegments.",
               },
               { name: "render", type: renderType },
+              {
+                name: "debug",
+                type: "boolean",
+                default: "false",
+                description:
+                  "Logs every change with its reason to the console, in development builds.",
+              },
             ]}
           />
           <DocsAttributesTable
@@ -364,6 +512,53 @@ export default function Page() {
               {
                 name: "data-empty",
                 description: "Present while the part is empty.",
+              },
+            ]}
+          />
+        </DocsSection>
+        <DocsSection title="State" level={3}>
+          <DocsParagraph>
+            What render functions, state-based class names and slots receive,
+            part by part.
+          </DocsParagraph>
+          <DocsAttributesTable
+            label="TimeInput"
+            attributes={[
+              {
+                name: "value: string | null",
+                description: (
+                  <>
+                    The value, or <DocsCode>null</DocsCode> while empty or
+                    partly filled.
+                  </>
+                ),
+              },
+              {
+                name: "segments: DateInputSegmentData[]",
+                description:
+                  "The segments in the order the locale shows them, with the text between them. Render one part for each.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether it can't be used, by itself or by a{" "}
+                    <DocsCode>{"<fieldset>"}</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "readOnly: boolean",
+                description: "Whether the value can be seen but not changed.",
+              },
+              {
+                name: "invalid: boolean",
+                description: (
+                  <>
+                    Whether the value is before <DocsCode>min</DocsCode>, after{" "}
+                    <DocsCode>max</DocsCode> or an unavailable date.
+                  </>
+                ),
               },
             ]}
           />

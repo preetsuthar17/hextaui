@@ -1,3 +1,4 @@
+import Link from "@/components/site/link"
 import { DocsCodeBlock } from "@/components/docs/docs-code-block"
 import { DocsComponentPage } from "@/components/docs/docs-component-page"
 import {
@@ -209,6 +210,39 @@ export default function Page() {
         </DocsExample>
       </DocsSection>
 
+      <DocsSection title="Controller">
+        <DocsAttributesTable
+          label="Method"
+          attributes={[
+            {
+              name: "focus(value?)",
+              description: (
+                <>
+                  Moves focus to an event by its <DocsCode>value</DocsCode>, or
+                  to the event that holds the tab stop.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Agents">
+        <DocsParagraph>
+          An agent connected through <DocsCode>@ui-sdk/react/agent</DocsCode>{" "}
+          reads this component in <DocsCode>snapshot()</DocsCode>, but it has no
+          actions to call. The{" "}
+          <Link href="/docs/ui-sdk-agents">agent bridge guide</Link> explains
+          what agents see.
+        </DocsParagraph>
+      </DocsSection>
+      <DocsSection title="Server rendering">
+        <DocsParagraph>
+          Events, their names and the current step render on the server.{" "}
+          <DocsCode>data-first</DocsCode> and <DocsCode>data-last</DocsCode>{" "}
+          only arrive after the page hydrates, so the connector also hides on{" "}
+          <DocsCode>:last-child</DocsCode>.
+        </DocsParagraph>
+      </DocsSection>
       <DocsSection title="Keyboard">
         <DocsKeyboardTable
           keys={[
@@ -282,6 +316,13 @@ export default function Page() {
                 description: "From createTimelineController().",
               },
               { name: "render", type: renderType },
+              {
+                name: "debug",
+                type: "boolean",
+                default: "false",
+                description:
+                  "Logs every change with its reason to the console, in development builds.",
+              },
             ]}
           />
           <DocsAttributesTable
@@ -402,6 +443,48 @@ export default function Page() {
           <DocsParagraph>
             More about its event. It describes the event.
           </DocsParagraph>
+        </DocsSection>
+        <DocsSection title="State" level={3}>
+          <DocsParagraph>
+            What render functions, state-based class names and slots receive,
+            part by part.
+          </DocsParagraph>
+          <DocsAttributesTable
+            label="Timeline"
+            attributes={[
+              {
+                name: "orientation: TimelineOrientation",
+                description: "Which way the events run.",
+              },
+              {
+                name: "feed: boolean",
+                description:
+                  "Whether the events are a feed rather than a list.",
+              },
+              {
+                name: "busy: boolean",
+                description: "Whether a feed is loading or changing events.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="TimelineItem"
+            attributes={[
+              {
+                name: "status: TimelineStatus | undefined",
+                description: (
+                  <>
+                    Where the event stands in a process, or{" "}
+                    <DocsCode>undefined</DocsCode> when it has no status.
+                  </>
+                ),
+              },
+              {
+                name: "orientation: TimelineOrientation",
+                description: "Which way the events run.",
+              },
+            ]}
+          />
         </DocsSection>
       </DocsSection>
     </DocsComponentPage>

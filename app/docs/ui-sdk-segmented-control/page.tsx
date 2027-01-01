@@ -1,3 +1,4 @@
+import Link from "@/components/site/link"
 import { DocsCodeBlock } from "@/components/docs/docs-code-block"
 import { DocsComponentPage } from "@/components/docs/docs-component-page"
 import {
@@ -209,6 +210,136 @@ export default function Page() {
         </DocsExample>
       </DocsSection>
 
+      <DocsSection title="Controller">
+        <DocsParagraph>
+          Create one with{" "}
+          <DocsCode>createSegmentedControlController()</DocsCode> and pass it as{" "}
+          <DocsCode>controller</DocsCode>.
+        </DocsParagraph>
+        <DocsParagraph>
+          Every write method takes an optional{" "}
+          <DocsCode>{"{ reason, event }"}</DocsCode>, runs the change callback
+          like a press, and returns <DocsCode>false</DocsCode> when the change
+          is canceled.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Method"
+          attributes={[
+            { name: "getValue()", description: "The checked item's value." },
+            {
+              name: "setValue(value, details?)",
+              description:
+                "Checks an item, as a user would. Disabled items and read-only controls ignore it.",
+            },
+            {
+              name: "focus()",
+              description: "Moves focus to the checked item, or the first one.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Change details">
+        <DocsParagraph>
+          Change callbacks get the new value first, then{" "}
+          <DocsCode>details</DocsCode>. <DocsCode>details.reason</DocsCode> says
+          why it changed, <DocsCode>details.event</DocsCode> is the DOM event
+          behind it, and <DocsCode>details.cancel()</DocsCode> stops the change.
+          A controlled component ignores <DocsCode>cancel()</DocsCode>, since
+          its next value comes from you.
+        </DocsParagraph>
+        <DocsParagraph>
+          <DocsCode>details.source</DocsCode> says how it was caused:{" "}
+          <DocsCode>mouse</DocsCode>, <DocsCode>touch</DocsCode>,{" "}
+          <DocsCode>pen</DocsCode>, <DocsCode>keyboard</DocsCode>,{" "}
+          <DocsCode>virtual</DocsCode>, <DocsCode>programmatic</DocsCode> or{" "}
+          <DocsCode>agent</DocsCode>. Use it for analytics and focus choices,
+          never to change behavior.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Reason"
+          attributes={[
+            {
+              name: "item-press",
+              description: (
+                <>
+                  A member of a collection was chosen: a menu item, a tab, a
+                  radio or a checkbox item. Event:{" "}
+                  <DocsCode>MouseEvent | KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "list-navigation",
+              description: (
+                <>
+                  Arrow, Home or End keys moved the selection, typing picked an
+                  item, or Ctrl or ⌘ with A selected every item of a listbox.
+                  Event: <DocsCode>KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            { name: "reset", description: "A form reset." },
+            {
+              name: "restore",
+              description:
+                "The browser restored state, like after going back, or a saved value was read back from storage.",
+            },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+          ]}
+        />
+        <DocsAttributesTable
+          label="Callback"
+          attributes={[
+            {
+              name: "onValueChange",
+              description: (
+                <>
+                  On <DocsCode>SegmentedControl</DocsCode>, it gets{" "}
+                  <DocsCode>(value, details)</DocsCode>: the checked value, and
+                  the reason.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Agents">
+        <DocsParagraph>
+          With the agent bridge from <DocsCode>@ui-sdk/react/agent</DocsCode>,
+          an agent reads this component in <DocsCode>snapshot()</DocsCode> and
+          changes it with <DocsCode>act()</DocsCode>. Each action goes through
+          the same change callbacks as a person’s input, with{" "}
+          <DocsCode>details.source</DocsCode> set to{" "}
+          <DocsCode>{'"agent"'}</DocsCode>. The{" "}
+          <Link href="/docs/ui-sdk-agents">agent bridge guide</Link> covers
+          permissions, confirmation and WebMCP tools.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Action"
+          attributes={[
+            {
+              name: "setValue",
+              description:
+                "Checks an item, as a user would. Disabled items and read-only controls ignore it.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Server rendering">
+        <DocsParagraph>
+          Items and the checked item render on the server. The indicator has no
+          position until the script measures it, so it stays hidden until it
+          gets <DocsCode>data-visible</DocsCode>, then appears in place without
+          sliding in.
+        </DocsParagraph>
+      </DocsSection>
       <DocsSection title="Keyboard">
         <DocsKeyboardTable
           keys={[
@@ -292,6 +423,13 @@ export default function Page() {
                 description: "From createSegmentedControlController().",
               },
               { name: "render", type: renderType },
+              {
+                name: "debug",
+                type: "boolean",
+                default: "false",
+                description:
+                  "Logs every change with its reason to the console, in development builds.",
+              },
             ]}
           />
           <DocsAttributesTable
@@ -352,6 +490,96 @@ export default function Page() {
               {
                 name: "data-disabled",
                 description: "Present when disabled.",
+              },
+            ]}
+          />
+        </DocsSection>
+        <DocsSection title="State" level={3}>
+          <DocsParagraph>
+            What render functions, state-based class names and slots receive,
+            part by part.
+          </DocsParagraph>
+          <DocsAttributesTable
+            label="SegmentedControl"
+            attributes={[
+              {
+                name: "value: string | null",
+                description: "The checked item's value.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether the segmented control is disabled, by itself or by a{" "}
+                    <DocsCode>{"<fieldset>"}</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "readOnly: boolean",
+                description:
+                  "Whether it's read-only: arrow keys still move focus, but nothing changes the checked item.",
+              },
+              {
+                name: "required: boolean",
+                description:
+                  "Whether a form won't submit until an item is checked.",
+              },
+              {
+                name: "orientation: SegmentedControlOrientation",
+                description: "Which way the items run.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="SegmentedControlItem"
+            attributes={[
+              {
+                name: "checked: boolean",
+                description:
+                  "Whether this item is the control's value, which the indicator sits behind.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether this item is disabled, by itself, the segmented
+                    control or a <DocsCode>{"<fieldset>"}</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "readOnly: boolean",
+                description:
+                  "Whether the control is read-only, so pressing this item changes nothing.",
+              },
+              {
+                name: "required: boolean",
+                description:
+                  "Whether a form won't submit until an item is checked.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="SegmentedControlIndicator"
+            attributes={[
+              {
+                name: "value: string | null",
+                description:
+                  "The checked item's value, which the indicator sits behind.",
+              },
+              {
+                name: "orientation: SegmentedControlOrientation",
+                description: "Which way the items run.",
+              },
+              {
+                name: "direction: Direction",
+                description: (
+                  <>
+                    Which way the checked item last moved on screen,{" "}
+                    <DocsCode>"none"</DocsCode> before it first moves.
+                  </>
+                ),
               },
             ]}
           />

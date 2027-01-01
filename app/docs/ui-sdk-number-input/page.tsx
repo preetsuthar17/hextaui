@@ -1,3 +1,4 @@
+import Link from "@/components/site/link"
 import { DocsCodeBlock } from "@/components/docs/docs-code-block"
 import { DocsComponentPage } from "@/components/docs/docs-component-page"
 import {
@@ -249,6 +250,226 @@ export default function Page() {
         </DocsExample>
       </DocsSection>
 
+      <DocsSection title="Controller">
+        <DocsParagraph>
+          Create one with <DocsCode>createNumberInputController()</DocsCode> and
+          pass it as <DocsCode>controller</DocsCode>.
+        </DocsParagraph>
+        <DocsParagraph>
+          Every write method takes an optional{" "}
+          <DocsCode>{"{ reason, event }"}</DocsCode>, runs the change callback
+          like a press, and returns <DocsCode>false</DocsCode> when the change
+          is canceled.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Method"
+          attributes={[
+            {
+              name: "getValue()",
+              description: "The value, or null when the field is empty.",
+            },
+            {
+              name: "setValue(value, options?)",
+              description:
+                "Sets the value, as a user would. It's clamped and snapped to the step.",
+            },
+            {
+              name: "increment(options?)",
+              description: (
+                <>
+                  Steps the value up, by <DocsCode>largeStep</DocsCode> with{" "}
+                  <DocsCode>{"{ large: true }"}</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "decrement(options?)",
+              description: (
+                <>
+                  Steps the value down, by <DocsCode>largeStep</DocsCode> with{" "}
+                  <DocsCode>{"{ large: true }"}</DocsCode>.
+                </>
+              ),
+            },
+            { name: "focus()", description: "Moves focus to the input." },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Change details">
+        <DocsParagraph>
+          Change callbacks get the new value first, then{" "}
+          <DocsCode>details</DocsCode>. <DocsCode>details.reason</DocsCode> says
+          why it changed, <DocsCode>details.event</DocsCode> is the DOM event
+          behind it, and <DocsCode>details.cancel()</DocsCode> stops the change.
+          A controlled component ignores <DocsCode>cancel()</DocsCode>, since
+          its next value comes from you.
+        </DocsParagraph>
+        <DocsParagraph>
+          <DocsCode>details.source</DocsCode> says how it was caused:{" "}
+          <DocsCode>mouse</DocsCode>, <DocsCode>touch</DocsCode>,{" "}
+          <DocsCode>pen</DocsCode>, <DocsCode>keyboard</DocsCode>,{" "}
+          <DocsCode>virtual</DocsCode>, <DocsCode>programmatic</DocsCode> or{" "}
+          <DocsCode>agent</DocsCode>. Use it for analytics and focus choices,
+          never to change behavior.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Reason"
+          attributes={[
+            {
+              name: "input-change",
+              description: (
+                <>
+                  Typing, pasting or dropping changed a text field's value; in a
+                  combobox it can also open or close it, or Enter keeps the
+                  typed text as the value. Event: <DocsCode>Event</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "input-commit",
+              description: (
+                <>
+                  Enter, or leaving a number input, committed what was typed: a
+                  number input parses, clamps and snaps it to the step, and an
+                  autocomplete closes its suggestions on it. Event:{" "}
+                  <DocsCode>KeyboardEvent | FocusEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "step-key",
+              description: (
+                <>
+                  Arrow, Page Up, Page Down, Home or End stepped a slider or a
+                  number input. Event: <DocsCode>KeyboardEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "increment-press",
+              description: (
+                <>
+                  A number input's increment button was pressed, or held. Event:{" "}
+                  <DocsCode>MouseEvent | PointerEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "decrement-press",
+              description: (
+                <>
+                  A number input's decrement button was pressed, or held. Event:{" "}
+                  <DocsCode>MouseEvent | PointerEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "wheel",
+              description: (
+                <>
+                  The mouse wheel stepped a focused number input. Event:{" "}
+                  <DocsCode>WheelEvent</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "scrub",
+              description: (
+                <>
+                  A drag on a number input's scrub area. Event:{" "}
+                  <DocsCode>PointerEvent</DocsCode>.
+                </>
+              ),
+            },
+            { name: "reset", description: "A form reset." },
+            {
+              name: "restore",
+              description:
+                "The browser restored state, like after going back, or a saved value was read back from storage.",
+            },
+            {
+              name: "imperative",
+              description: (
+                <>
+                  A controller or <DocsCode>api</DocsCode> call.
+                </>
+              ),
+            },
+          ]}
+        />
+        <DocsAttributesTable
+          label="Callback"
+          attributes={[
+            {
+              name: "onValueChange",
+              description: (
+                <>
+                  On <DocsCode>NumberInput</DocsCode>, it gets{" "}
+                  <DocsCode>(value, details)</DocsCode>: the new value, or null
+                  when empty, and the reason.
+                </>
+              ),
+            },
+            {
+              name: "onValueCommit",
+              description: (
+                <>
+                  On <DocsCode>NumberInput</DocsCode>, it gets{" "}
+                  <DocsCode>(value, details)</DocsCode>: the value once the
+                  interaction ends, and its reason.
+                </>
+              ),
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Agents">
+        <DocsParagraph>
+          With the agent bridge from <DocsCode>@ui-sdk/react/agent</DocsCode>,
+          an agent reads this component in <DocsCode>snapshot()</DocsCode> and
+          changes it with <DocsCode>act()</DocsCode>. Each action goes through
+          the same change callbacks as a person’s input, with{" "}
+          <DocsCode>details.source</DocsCode> set to{" "}
+          <DocsCode>{'"agent"'}</DocsCode>. The{" "}
+          <Link href="/docs/ui-sdk-agents">agent bridge guide</Link> covers
+          permissions, confirmation and WebMCP tools.
+        </DocsParagraph>
+        <DocsAttributesTable
+          label="Action"
+          attributes={[
+            {
+              name: "decrement",
+              description: (
+                <>
+                  Steps the value down, by <DocsCode>largeStep</DocsCode> with{" "}
+                  <DocsCode>{"{ large: true }"}</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "increment",
+              description: (
+                <>
+                  Steps the value up, by <DocsCode>largeStep</DocsCode> with{" "}
+                  <DocsCode>{"{ large: true }"}</DocsCode>.
+                </>
+              ),
+            },
+            {
+              name: "setValue",
+              description:
+                "Sets the value, as a user would. It's clamped and snapped to the step.",
+            },
+          ]}
+        />
+      </DocsSection>
+      <DocsSection title="Server rendering">
+        <DocsParagraph>
+          The field and its steppers render on the server. The scrub cursor only
+          mounts while someone scrubs. Since 0.1.0-beta.26, text typed before
+          the page hydrates is kept.
+        </DocsParagraph>
+      </DocsSection>
       <DocsSection title="Keyboard">
         <DocsKeyboardTable
           keys={[
@@ -338,6 +559,13 @@ export default function Page() {
                 type: "NumberInputController",
                 description: "From createNumberInputController().",
               },
+              {
+                name: "debug",
+                type: "boolean",
+                default: "false",
+                description:
+                  "Logs every change with its reason to the console, in development builds.",
+              },
             ]}
           />
           <DocsAttributesTable
@@ -424,6 +652,12 @@ export default function Page() {
                   "Defaults to a plus, or a chevron in the stacked variant.",
               },
               { name: "render", type: renderType },
+              {
+                name: "disabled",
+                type: "boolean",
+                description:
+                  "Turns off this button alone. Pressing, clicking or holding it doesn't step.",
+              },
             ]}
           />
           <DocsAttributesTable
@@ -457,6 +691,12 @@ export default function Page() {
                 description: "Turns off this button alone.",
               },
               { name: "render", type: renderType },
+              {
+                name: "disabled",
+                type: "boolean",
+                description:
+                  "Turns off this button alone. Pressing, clicking or holding it doesn't step.",
+              },
             ]}
           />
           <DocsAttributesTable
@@ -525,6 +765,81 @@ export default function Page() {
                 type: "ReactNode",
                 description:
                   "Defaults to a sideways arrow, centered on the pointer.",
+              },
+            ]}
+          />
+        </DocsSection>
+        <DocsSection title="State" level={3}>
+          <DocsParagraph>
+            What render functions, state-based class names and slots receive,
+            part by part.
+          </DocsParagraph>
+          <DocsAttributesTable
+            label="NumberInput"
+            attributes={[
+              {
+                name: "value: number | null",
+                description: "The value, or null when empty.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether it's disabled, by itself or by a{" "}
+                    <DocsCode>{"<fieldset>"}</DocsCode>.
+                  </>
+                ),
+              },
+              {
+                name: "readOnly: boolean",
+                description:
+                  "Whether it's read-only: it stays focusable and submitted, but typing, steps and scrubs don't change it.",
+              },
+              {
+                name: "required: boolean",
+                description: "Whether a form won't submit while it's empty.",
+              },
+              {
+                name: "scrubbing: boolean",
+                description: "Whether a scrub is moving the value.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="NumberInputIncrement and NumberInputDecrement"
+            attributes={[
+              {
+                name: "value: number | null",
+                description: "The value, or null when empty.",
+              },
+              {
+                name: "disabled: boolean",
+                description: (
+                  <>
+                    Whether it's disabled, by itself or by a{" "}
+                    <DocsCode>{"<fieldset>"}</DocsCode>. Whether the button
+                    can't step, because it or the field is disabled, the field
+                    is read-only, or the value is at its bound.
+                  </>
+                ),
+              },
+              {
+                name: "readOnly: boolean",
+                description:
+                  "Whether it's read-only: it stays focusable and submitted, but typing, steps and scrubs don't change it.",
+              },
+              {
+                name: "required: boolean",
+                description: "Whether a form won't submit while it's empty.",
+              },
+              {
+                name: "scrubbing: boolean",
+                description: "Whether a scrub is moving the value.",
+              },
+              {
+                name: "atBound: boolean",
+                description:
+                  "Whether the value is at the bound this button steps toward, like the maximum for the increment.",
               },
             ]}
           />
