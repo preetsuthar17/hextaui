@@ -34,7 +34,6 @@
   "The id of a form to belong to, when the rating isn't inside that form.": "評価がそのフォームの中にないときに、所属するフォームの id。",
   "The score a pointer previews over the stars, or `null` while none does.": "ポインターが星の上でプレビューしているスコア。プレビューしていない間は `null` です。",
   "The score, or `null` before anyone rates.": "スコア。誰も評価していない間は `null` です。",
-  "The size: sm, default or lg.": "サイズ：sm、default、lg。",
   "The star’s icon. Defaults to a Tabler star that fills by --rating-fill.": "星のアイコン。既定では --rating-fill に応じて塗られる Tabler の星です。",
   "The tone: default, neutral or destructive.": "トーン：default、neutral、destructive。",
   "Whether a form won't submit until there's a score.": "スコアが付くまでフォームを送信できないかどうか。",

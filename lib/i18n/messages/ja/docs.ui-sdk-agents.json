@@ -31,6 +31,7 @@
   "Let an AI agent read and operate HextaUI's UI SDK components: snapshot and act, permissions, confirmation, observing changes, undo, a server-side model and WebMCP.": "AI エージェントに HextaUI の UI SDK コンポーネントを読ませ、操作させます。snapshot と act、権限、確認、変更の監視、元に戻す、サーバー側のモデル、WebMCP。",
   "Mark what needs a person": "人の判断が必要なものにマークを付ける",
   "None. Agents read it.": "ありません。エージェントは読むだけです。",
+  "None. Agents read its value, min and max.": "ありません。エージェントは値、min、max を読みます。",
   "Observe changes": "変更を監視する",
   "Offers the tools through WebMCP and returns a function that removes them.": "ツールを WebMCP 経由で提供し、それらを取り除く関数を返します。",
   "Password, card and one-time-code fields are treated as secret without a mark, so the Password Input’s value always reads as `[redacted]`. The agent reaches what a person can reach: components hidden with CSS, `hidden` or `aria-hidden=\"true\"` are left out, and ones behind a modal dialog are listed as disabled.": "パスワード、カード、ワンタイムコードのフィールドはマークがなくても秘密として扱われるので、Password Input の値は常に `[redacted]` と読まれます。エージェントが届くのは人が届く範囲です。CSS、`hidden`、`aria-hidden=\"true\"` で隠したコンポーネントは除外され、モーダルダイアログの背後にあるものは無効として一覧に載ります。",
@@ -59,7 +60,7 @@
   "`agentTools` from `@ui-sdk/core/agent` describes `snapshot`, `act` and `query` with names, descriptions and JSON Schemas. Import it from core so it works in a route handler too. With the AI SDK, declare them on the server without `execute`, so each call streams to the browser.": "`@ui-sdk/core/agent` の `agentTools` は、`snapshot`、`act`、`query` を名前、説明、JSON Schema で記述します。ルートハンドラーでも動くよう core からインポートしてください。AI SDK では、`execute` なしでサーバーに宣言すると、各呼び出しがブラウザーにストリーミングされます。",
   "`allow` gets each resolved step, with its `ref`, `component`, `label`, `action`, `args` and `confirm`, before it changes anything. Return `true` to run it or `false` to refuse, which fails the step.": "`allow` は、解決済みの各ステップを、何かを変更する前に `ref`、`component`、`label`、`action`、`args`、`confirm` とともに受け取ります。実行するなら `true`、拒否するなら `false` を返します。拒否するとステップは失敗します。",
   "`createHistory` records component values so you can step back and forward with `seek`. `undoSource` takes back everything one source changed, like the agent, and keeps what the person changed after it. `stageChanges` puts suggested values on the real controls and gives you a way to restore the old ones. These helpers are experimental.": "`createHistory` はコンポーネントの値を記録するので、`seek` で前後に移動できます。`undoSource` は、エージェントなど一つのソースが変更したものをすべて取り消し、その後に本人が変更したものは残します。`stageChanges` は提案された値を実際のコントロールに入れ、元の値に戻す手段を返します。これらのヘルパーは実験的です。",
-  "`items` lists a component’s choices when it has ten or fewer. Past that, `more` says how many, and `query()` lists them.": "`items` は、選択肢が 10 個以下のコンポーネントでその選択肢を一覧にします。それを超えると `more` が数を示し、`query()` で一覧にできます。",
+  "`items` lists a component’s choices. Choices rendered on the page, as in a Listbox, are all listed. Choices in a closed popup come from the `items` prop and are listed when there are ten or fewer. Past that, `more` says how many, and `query()` lists them.": "`items` はコンポーネントの選択肢を一覧にします。Listbox のようにページにレンダリングされた選択肢はすべて一覧になります。閉じたポップアップ内の選択肢は `items` prop から取られ、10 個以下なら一覧されます。それ以上の場合、`more` が数を示し、`query()` がそれらを一覧にします。",
   "`query()` finds components and their choices without listing the whole page. With `within`, it returns one list with up to 50 matching choices, and `from` reads the next 50. It opens nothing unless you pass `closed: true`.": "`query()` はページ全体を一覧にせずに、コンポーネントとその選択肢を探します。`within` を指定すると、一致する選択肢を最大 50 個含む一つのリストを返し、`from` で次の 50 個を読みます。`closed: true` を渡さない限り、何も開きません。",
   "`ref` identifies the component while it’s on the page, across re-renders.": "`ref` は、コンポーネントがページにある間、再レンダーをまたいでそれを識別します。",
   "`result.steps` reports what each step changed, and `result.values` holds every field’s current value. When a step fails, `result.ok` is `false`, `result.error` names the step and why, and the steps after it don’t run. Earlier steps stay applied, since there’s no rollback.": "`result.steps` は各ステップが変更した内容を報告し、`result.values` には各フィールドの現在の値が入ります。ステップが失敗すると `result.ok` は `false` になり、`result.error` がそのステップと理由を示し、以降のステップは実行されません。ロールバックはないので、それまでのステップは適用されたままです。",
@@ -69,9 +70,12 @@
   "setCrop, setZoom, rotate, flip": "setCrop, setZoom, rotate, flip",
   "setValue": "setValue",
   "setValue, clear": "setValue, clear",
+  "setValue, clear, selectAll": "setValue, clear, selectAll",
   "setValue, clear, setOpen, setMonth, next, previous": "setValue, clear, setOpen, setMonth, next, previous",
   "setValue, clear, setVisible, toggleVisible": "setValue, clear, setVisible, toggleVisible",
   "setValue, increment, decrement": "setValue, increment, decrement",
   "setValue, insert, removeToken, clear": "setValue, insert, removeToken, clear",
-  "setValue, setChecked, setExpanded, expand, collapse, expandAll, collapseAll": "setValue, setChecked, setExpanded, expand, collapse, expandAll, collapseAll"
+  "setValue, setChecked, setExpanded, expand, collapse, expandAll, collapseAll": "setValue, setChecked, setExpanded, expand, collapse, expandAll, collapseAll",
+  "setValue, setExpanded, expand, collapse, expandAll, collapseAll": "setValue, setExpanded, expand, collapse, expandAll, collapseAll",
+  "setValue, within reach of the current step": "setValue、現在のステップから到達できる範囲のステップ"
 }

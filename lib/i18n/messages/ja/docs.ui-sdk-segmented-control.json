@@ -34,7 +34,6 @@
   "The control is a radio group and each item a radio, so screen readers announce the choice and its position. The indicator is presentational and skipped by screen readers.": "コントロールはラジオグループで各項目はラジオなので、スクリーンリーダーは選択とその位置を読み上げます。インジケーターは装飾で、スクリーンリーダーは読み飛ばします。",
   "The indicator only slides once the page is interactive, so it never animates in on load, and it doesn’t slide at all when reduced motion is on. In forced colors, the checked item keeps a visible border.": "インジケーターはページが操作できるようになってからスライドするので、読み込み時にアニメーションせず、動きを減らす設定ではスライドしません。強制カラーでは選択中の項目に見える枠線が残ります。",
   "The items run from the right, and the indicator follows them.": "項目は右から並び、インジケーターもそれに従います。",
-  "The size: sm, default or lg.": "サイズ：sm、default、lg。",
   "Whether a form won't submit until an item is checked.": "項目がチェックされるまでフォームを送信できないかどうか。",
   "Whether it's read-only: arrow keys still move focus, but nothing changes the checked item.": "読み取り専用かどうか。矢印キーでフォーカスは動きますが、チェックされた項目は変わりません。",
   "Whether the control is read-only, so pressing this item changes nothing.": "コントロールが読み取り専用で、この項目を押しても何も変わらないかどうか。",
