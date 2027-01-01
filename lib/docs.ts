@@ -645,6 +645,13 @@ const docsUiSdk: DocsComponent[] = [
       "A timeline on Vercel's UI SDK for activity, order progress and agent steps, vertical or horizontal, with statuses, timestamps, icon markers and a feed mode.",
     category: "data-display",
   },
+  {
+    name: "Meter",
+    slug: "ui-sdk-meter",
+    description:
+      "A meter on Vercel's UI SDK for credits, context windows and storage, with any range, units or currency, custom screen reader text and warning colors.",
+    category: "feedback",
+  },
 ]
 
 const uiSdkVersion = "0.1.0-beta.26"
@@ -833,6 +840,15 @@ const docsKeywords: Record<string, string[]> = {
     "agent steps",
     "ui sdk",
   ],
+  "ui-sdk-meter": [
+    "quota",
+    "usage",
+    "credits",
+    "storage",
+    "gauge",
+    "context window",
+    "ui sdk",
+  ],
   "ui-sdk-segmented-control": [
     "segmented",
     "toggle",
@@ -974,6 +990,7 @@ const docsTitles: Record<string, string> = {
   "ui-sdk-segmented-control":
     "Segmented Control on Vercel UI SDK for React & shadcn/ui",
   "ui-sdk-timeline": "Timeline on Vercel UI SDK for React & shadcn/ui",
+  "ui-sdk-meter": "Usage Meter on Vercel UI SDK for React & shadcn/ui",
   "use-autosize": "useAutosize: auto-resizing textarea hook for React",
   "use-button-feedback":
     "useButtonFeedback: async button states hook for React",

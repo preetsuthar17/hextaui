@@ -2311,6 +2311,30 @@
       ]
     },
     {
+      "name": "ui-sdk-meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A meter on Vercel's UI SDK for credits, context windows and storage, with any range, units or currency, custom screen reader text and warning colors.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://hextaui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ui-sdk-meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "ui-sdk-number-input",
       "type": "registry:ui",
       "title": "Number input",
@@ -14377,6 +14401,127 @@
       "files": [
         {
           "path": "components/examples/ui-sdk-image-cropper/upload.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-meter-context-window",
+      "type": "registry:example",
+      "title": "Meter: Context window",
+      "description": "The Context window example from the Meter docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/button.json",
+        "https://hextaui.com/r/ui-sdk-meter.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-meter/context-window.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-meter-demo",
+      "type": "registry:example",
+      "title": "Meter demo",
+      "description": "The main Meter demo from the docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-meter.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-meter/demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-meter-format",
+      "type": "registry:example",
+      "title": "Meter: Format and locale",
+      "description": "The Format and locale example from the Meter docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-meter.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-meter/format.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-meter-range",
+      "type": "registry:example",
+      "title": "Meter: Min and max",
+      "description": "The Min and max example from the Meter docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-meter.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-meter/range.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-meter-rtl",
+      "type": "registry:example",
+      "title": "Meter: Right to left",
+      "description": "The Right to left example from the Meter docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-meter.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-meter/rtl.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-meter-sizes",
+      "type": "registry:example",
+      "title": "Meter: Sizes",
+      "description": "The Sizes example from the Meter docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-meter.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-meter/sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-meter-thresholds",
+      "type": "registry:example",
+      "title": "Meter: Thresholds",
+      "description": "The Thresholds example from the Meter docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-meter.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-meter/thresholds.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-meter-value-label",
+      "type": "registry:example",
+      "title": "Meter: Value label",
+      "description": "The Value label example from the Meter docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-meter.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-meter/value-label.tsx",
           "type": "registry:example"
         }
       ]
