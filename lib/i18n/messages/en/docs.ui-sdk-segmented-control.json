@@ -34,7 +34,6 @@
   "The control is a radio group and each item a radio, so screen readers announce the choice and its position. The indicator is presentational and skipped by screen readers.",
   "The indicator only slides once the page is interactive, so it never animates in on load, and it doesn’t slide at all when reduced motion is on. In forced colors, the checked item keeps a visible border.",
   "The items run from the right, and the indicator follows them.",
-  "The size: sm, default or lg.",
   "Whether a form won't submit until an item is checked.",
   "Whether it's read-only: arrow keys still move focus, but nothing changes the checked item.",
   "Whether the control is read-only, so pressing this item changes nothing.",

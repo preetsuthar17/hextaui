@@ -34,7 +34,6 @@
   "The id of a form to belong to, when the rating isn't inside that form.",
   "The score a pointer previews over the stars, or `null` while none does.",
   "The score, or `null` before anyone rates.",
-  "The size: sm, default or lg.",
   "The star’s icon. Defaults to a Tabler star that fills by --rating-fill.",
   "The tone: default, neutral or destructive.",
   "Whether a form won't submit until there's a score.",

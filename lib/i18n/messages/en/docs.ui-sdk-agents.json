@@ -31,6 +31,7 @@
   "Let an AI agent read and operate HextaUI's UI SDK components: snapshot and act, permissions, confirmation, observing changes, undo, a server-side model and WebMCP.",
   "Mark what needs a person",
   "None. Agents read it.",
+  "None. Agents read its value, min and max.",
   "Observe changes",
   "Offers the tools through WebMCP and returns a function that removes them.",
   "Password, card and one-time-code fields are treated as secret without a mark, so the Password Input’s value always reads as `[redacted]`. The agent reaches what a person can reach: components hidden with CSS, `hidden` or `aria-hidden=\"true\"` are left out, and ones behind a modal dialog are listed as disabled.",
@@ -59,7 +60,7 @@
   "`agentTools` from `@ui-sdk/core/agent` describes `snapshot`, `act` and `query` with names, descriptions and JSON Schemas. Import it from core so it works in a route handler too. With the AI SDK, declare them on the server without `execute`, so each call streams to the browser.",
   "`allow` gets each resolved step, with its `ref`, `component`, `label`, `action`, `args` and `confirm`, before it changes anything. Return `true` to run it or `false` to refuse, which fails the step.",
   "`createHistory` records component values so you can step back and forward with `seek`. `undoSource` takes back everything one source changed, like the agent, and keeps what the person changed after it. `stageChanges` puts suggested values on the real controls and gives you a way to restore the old ones. These helpers are experimental.",
-  "`items` lists a component’s choices when it has ten or fewer. Past that, `more` says how many, and `query()` lists them.",
+  "`items` lists a component’s choices. Choices rendered on the page, as in a Listbox, are all listed. Choices in a closed popup come from the `items` prop and are listed when there are ten or fewer. Past that, `more` says how many, and `query()` lists them.",
   "`query()` finds components and their choices without listing the whole page. With `within`, it returns one list with up to 50 matching choices, and `from` reads the next 50. It opens nothing unless you pass `closed: true`.",
   "`ref` identifies the component while it’s on the page, across re-renders.",
   "`result.steps` reports what each step changed, and `result.values` holds every field’s current value. When a step fails, `result.ok` is `false`, `result.error` names the step and why, and the steps after it don’t run. Earlier steps stay applied, since there’s no rollback.",
@@ -69,9 +70,12 @@
   "setCrop, setZoom, rotate, flip",
   "setValue",
   "setValue, clear",
+  "setValue, clear, selectAll",
   "setValue, clear, setOpen, setMonth, next, previous",
   "setValue, clear, setVisible, toggleVisible",
   "setValue, increment, decrement",
   "setValue, insert, removeToken, clear",
-  "setValue, setChecked, setExpanded, expand, collapse, expandAll, collapseAll"
+  "setValue, setChecked, setExpanded, expand, collapse, expandAll, collapseAll",
+  "setValue, setExpanded, expand, collapse, expandAll, collapseAll",
+  "setValue, within reach of the current step"
 ]

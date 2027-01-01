@@ -34,7 +34,6 @@
   "The id of a form to belong to, when the rating isn't inside that form.": "L’id d’un formulaire auquel appartenir, quand la notation n’est pas dans ce formulaire.",
   "The score a pointer previews over the stars, or `null` while none does.": "La note qu’un pointeur prévisualise sur les étoiles, ou `null` tant qu’aucun ne le fait.",
   "The score, or `null` before anyone rates.": "La note, ou `null` avant que quelqu’un ne note.",
-  "The size: sm, default or lg.": "La taille : sm, default ou lg.",
   "The star’s icon. Defaults to a Tabler star that fills by --rating-fill.": "L’icône de l’étoile. Par défaut, une étoile Tabler remplie selon --rating-fill.",
   "The tone: default, neutral or destructive.": "Le ton : default, neutral ou destructive.",
   "Whether a form won't submit until there's a score.": "Si un formulaire ne s’envoie pas tant qu’il n’y a pas de note.",
