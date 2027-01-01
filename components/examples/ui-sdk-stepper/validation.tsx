@@ -36,12 +36,6 @@ function UiSdkStepperValidation() {
       aria-label="Sign up"
       className="w-full max-w-md"
       onValueChange={(value, details) => {
-        if (
-          details.reason !== "next-press" &&
-          details.reason !== "item-press"
-        ) {
-          return
-        }
         if (value !== "account" && !/^\S+@\S+\.\S+$/.test(email)) {
           setError({
             field: "email",

@@ -372,7 +372,7 @@ export default function Page() {
                 "Focus the first or last row, or in a cell the row’s first or last cell.",
             },
             {
-              keys: ["Control", "Home"],
+              keys: ["Control", "Home", "End"],
               description:
                 "Focus the first or last row, keeping the column. ⌘ on a Mac.",
             },
@@ -544,6 +544,7 @@ export default function Page() {
               {
                 name: "maxTicks",
                 type: "number",
+                default: "6",
                 description:
                   "The most ticks it shows. Ticks fall on round times, so it may show fewer.",
               },
@@ -555,6 +556,14 @@ export default function Page() {
               { name: "render", type: renderType },
             ]}
           />
+          <DocsAttributesTable
+            attributes={[
+              {
+                name: 'data-slot="waterfall-axis"',
+                description: "Target the axis.",
+              },
+            ]}
+          />
         </DocsSection>
         <DocsSection title="WaterfallTick and WaterfallMark" level={3}>
           <DocsPropsTable
@@ -564,11 +573,21 @@ export default function Page() {
                 type: "number",
                 description: "The moment it marks, in milliseconds. Required.",
               },
+              {
+                name: "children",
+                type: "ReactNode",
+                description:
+                  "What it shows. A tick shows its formatted time by default.",
+              },
               { name: "render", type: renderType },
             ]}
           />
           <DocsAttributesTable
             attributes={[
+              {
+                name: 'data-slot="waterfall-tick" / "waterfall-mark"',
+                description: "Target a tick or a mark.",
+              },
               {
                 name: "--waterfall-tick / --waterfall-mark",
                 description:
@@ -576,7 +595,8 @@ export default function Page() {
               },
               {
                 name: "data-outside",
-                description: "While its time is outside the range. It hides.",
+                description:
+                  "On WaterfallMark, while its time is outside the range. It hides. A tick outside the range hides too.",
               },
             ]}
           />
@@ -650,7 +670,7 @@ export default function Page() {
                 description:
                   "Target the toggle. It turns a quarter when expanded.",
               },
-              ...rowAttributes.slice(0, 3),
+              ...rowAttributes,
             ]}
           />
         </DocsSection>

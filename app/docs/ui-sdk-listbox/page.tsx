@@ -68,7 +68,7 @@ listbox.clear()`
 
 const changeDetailsCode = `<Listbox
   onValueChange={(value, details) => {
-    if (details.reason === "item-press" && value === "deep" && !isPro) {
+    if (value === "deep" && !isPro) {
       details.cancel()
     }
   }}
@@ -153,7 +153,7 @@ export default function Page() {
             <>
               <DocsCode>activation="automatic"</DocsCode> makes a multiple list
               act like a file list: a press or an arrow replaces the selection,
-              and Ctrl or ⌘ adds to it. A single list always works this way.
+              and Ctrl or ⌘ adds to it. A single list works this way by default.
             </>
           }
         >
@@ -374,7 +374,7 @@ export default function Page() {
             {
               keys: ["ArrowDown", "ArrowUp"],
               description:
-                "Move between options, or Left and Right when horizontal. A single list selects as it moves.",
+                "Move between options, or Left and Right when horizontal. By default, a single list selects as it moves.",
             },
             {
               keys: ["Home", "End"],
@@ -753,6 +753,15 @@ export default function Page() {
               {
                 name: "selected: boolean",
                 description: "Whether its option is selected.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="ListboxItemIcon"
+            attributes={[
+              {
+                name: "mirror: boolean",
+                description: "Whether it flips in right-to-left layouts.",
               },
             ]}
           />

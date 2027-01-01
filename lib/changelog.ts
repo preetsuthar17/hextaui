@@ -25,7 +25,7 @@ const changelog: ChangelogEntry[] = [
     added: [
       "Meter for credits, context windows and storage, Stepper for checkouts and setup wizards, Listbox for choices that stay in view, and Waterfall for traces, agent runs and network requests.",
       "A getting started guide and an agent bridge guide for UI SDK, with the actions an agent can call on each component.",
-      "Every UI SDK docs page covers controllers, change details, agent actions and server rendering.",
+      "The UI SDK docs pages cover controllers, change details, agent actions and server rendering, where a component has them.",
       "Segmented Control: `followHover` moves the indicator under the pointer.",
     ],
     changed: [

@@ -6,6 +6,10 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 import {
   Waterfall,
+  WaterfallAxis,
+  WaterfallColumnHeader,
+  WaterfallHeaderRow,
+  WaterfallTick,
   createWaterfallController,
   type WaterfallData,
 } from "./ui-sdk-waterfall"
@@ -124,6 +128,27 @@ describe("UI SDK Waterfall", () => {
     })
     expect(onExpandedChange.mock.calls.at(-1)?.[0]).toEqual(["run"])
     expect(onExpandedChange.mock.calls.at(-1)?.[1].source).toBe("agent")
+  })
+
+  it("hides a tick whose time is outside the range, which upstream leaves unmarked", () => {
+    const { container } = render(
+      <Waterfall aria-label="Trace" items={trace}>
+        <WaterfallHeaderRow>
+          <WaterfallColumnHeader>Span</WaterfallColumnHeader>
+          <WaterfallColumnHeader aria-label="Timeline">
+            <WaterfallAxis>
+              <WaterfallTick time={500}>0.5 s</WaterfallTick>
+              <WaterfallTick time={5000}>5 s</WaterfallTick>
+            </WaterfallAxis>
+          </WaterfallColumnHeader>
+        </WaterfallHeaderRow>
+      </Waterfall>
+    )
+    const [inside, outside] = container.querySelectorAll<HTMLElement>(
+      '[data-slot="waterfall-tick"]'
+    )
+    expect(inside.classList.contains("hidden")).toBe(false)
+    expect(outside.classList.contains("hidden")).toBe(true)
   })
 
   it("renders rows and bar positions on the server", () => {

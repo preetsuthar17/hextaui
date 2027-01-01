@@ -87,7 +87,7 @@ stepper.next()`
 
 const changeDetailsCode = `<Stepper
   onValueChange={(value, details) => {
-    if (details.reason === "next-press" && !addressValid) {
+    if (value !== "address" && !addressValid) {
       details.cancel()
     }
   }}
@@ -373,8 +373,10 @@ export default function Page() {
         <DocsParagraph>
           The list, every step with its status and the current panel render on
           the server, so the page shows the right step before it hydrates. Back
-          and Next render before they know the steps, so they don’t show as
-          disabled until the page is interactive.
+          and Next placed after the list are disabled correctly on the server
+          too. Only the root’s <DocsCode>hasNext</DocsCode> and{" "}
+          <DocsCode>hasPrevious</DocsCode> state are false there, because the
+          root renders before its steps.
         </DocsParagraph>
       </DocsSection>
 
@@ -719,6 +721,25 @@ export default function Page() {
           <DocsAttributesTable
             label="StepperItem and the parts inside it"
             attributes={itemState}
+          />
+          <DocsAttributesTable
+            label="StepperList and StepperPanel"
+            attributes={[
+              {
+                name: "orientation: StepperOrientation",
+                description: "Which way the steps run.",
+              },
+            ]}
+          />
+          <DocsAttributesTable
+            label="StepperPrevious and StepperNext"
+            attributes={[
+              {
+                name: "disabled: boolean",
+                description:
+                  "Whether there’s no enabled step before it (Previous) or after it (Next).",
+              },
+            ]}
           />
         </DocsSection>
       </DocsSection>

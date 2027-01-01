@@ -323,8 +323,11 @@ export default function Page() {
           <DocsCode>{'"3"'}</DocsCode>.
         </li>
         <li>
-          <DocsCode>items</DocsCode> lists a component’s choices when it has ten
-          or fewer. Past that, <DocsCode>more</DocsCode> says how many, and{" "}
+          <DocsCode>items</DocsCode> lists a component’s choices. Choices
+          rendered on the page, as in a Listbox, are all listed. Choices in a
+          closed popup come from the <DocsCode>items</DocsCode> prop and are
+          listed when there are ten or fewer. Past that,{" "}
+          <DocsCode>more</DocsCode> says how many, and{" "}
           <DocsCode>query()</DocsCode> lists them.
         </li>
         <li>

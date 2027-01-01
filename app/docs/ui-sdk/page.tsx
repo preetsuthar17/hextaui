@@ -158,8 +158,9 @@ export default function Page() {
         UI SDK adds a little CSS of its own, in a cascade layer named{" "}
         <DocsCode>ui-sdk</DocsCode>, once a component mounts. Declare that layer
         at the top of your global stylesheet, above the Tailwind import, so your
-        classes win over it. Without it, UI SDK’s rules land outside any layer
-        and beat your Tailwind utilities.
+        classes win over it. Without it, the <DocsCode>ui-sdk</DocsCode> layer
+        is created when the first component mounts, after Tailwind’s layers, so
+        its rules beat your Tailwind utilities.
       </DocsParagraph>
       <DocsCodeBlock
         className="mt-4"

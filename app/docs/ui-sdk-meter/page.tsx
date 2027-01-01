@@ -112,8 +112,8 @@ export default function Page() {
           description={
             <>
               The meter follows your state. Here the variant turns to warning at
-              80% and destructive at 95%, and{" "}
-              <DocsCode>getValueLabel</DocsCode> reads the exact token count.
+              80% and destructive at 95%, and <DocsCode>getValueLabel</DocsCode>{" "}
+              reads the exact token count.
             </>
           }
         >
@@ -235,8 +235,10 @@ export default function Page() {
       <DocsSection title="Accessibility">
         <DocsParagraph>
           The root has the <DocsCode>meter</DocsCode> role with its range and
-          formatted value. A value past the ends reads as the nearest end, while
-          the state keeps it as you passed it. Name it with{" "}
+          formatted value. <DocsCode>aria-valuenow</DocsCode> clamps a value
+          past the ends to the nearest end. The state keeps it as you passed it,
+          and so does the text from a custom <DocsCode>format</DocsCode> or{" "}
+          <DocsCode>getValueLabel</DocsCode>. Name it with{" "}
           <DocsCode>MeterLabel</DocsCode> or <DocsCode>aria-label</DocsCode>,
           and use <DocsCode>getValueLabel</DocsCode> when the number needs
           context, like “750 of 1000 requests”.

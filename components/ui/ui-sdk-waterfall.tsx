@@ -117,8 +117,9 @@ function WaterfallTick({
     <WaterfallPrimitive.WaterfallTick
       className={(state) =>
         cn(
-          "absolute start-(--waterfall-tick) bottom-1.5 font-normal whitespace-nowrap tabular-nums data-outside:hidden",
+          "absolute start-(--waterfall-tick) bottom-1.5 font-normal whitespace-nowrap tabular-nums",
           tickEdge(state.position),
+          state.outside && "hidden",
           typeof className === "function" ? className(state) : className
         )
       }

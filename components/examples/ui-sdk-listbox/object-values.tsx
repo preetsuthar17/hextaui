@@ -35,7 +35,7 @@ function UiSdkListboxObjectValues() {
             <span className="text-muted-foreground tabular-nums">
               {`$${item.price}`}
             </span>
-            <ListboxItemIndicator className="ms-0" />
+            <ListboxItemIndicator />
           </ListboxItem>
         ))}
       </Listbox>
