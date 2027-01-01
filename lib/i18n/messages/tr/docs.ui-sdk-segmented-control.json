@@ -1,10 +1,11 @@
 {
   "A read-only control keeps its value and still submits. Arrow keys move focus without checking anything.": "Salt okunur bir kontrol değerini korur ve yine gönderilir. Ok tuşları hiçbir şeyi seçmeden odağı taşır.",
   "A segmented control on Vercel's UI SDK with a sliding indicator, three sizes, icon-only items, full width, vertical layout and radio-group keyboard.": "Vercel UI SDK üzerinde kayan gösterge, üç boyut, yalnızca simgeli öğeler, tam genişlik, dikey düzen ve radyo grubu klavyesi olan bir segmentli kontrol.",
-  "A segmented control switches between a few views or settings. It works like a radio group, with one value and one tab stop, and the indicator behind the checked item slides to the next choice. Name it with `aria-label` or `aria-labelledby`. UI SDK marks it experimental in 0.1.0-beta.2.": "Segmentli kontrol birkaç görünüm veya ayar arasında geçiş yapar. Tek değeri ve tek sekme durağı olan bir radyo grubu gibi çalışır; seçili öğenin arkasındaki gösterge yeni seçime kayar. Onu `aria-label` veya `aria-labelledby` ile adlandırın. UI SDK onu 0.1.0-beta.2 sürümünde deneysel olarak işaretler.",
+  "A segmented control switches between a few views or settings. It works like a radio group, with one value and one tab stop, and the indicator behind the checked item slides to the next choice. Name it with `aria-label` or `aria-labelledby`. UI SDK marks it experimental in 0.1.0-beta.26.": "Segmentli kontrol birkaç görünüm veya ayar arasında geçiş yapar. Tek değeri ve tek sekme durağı olan bir radyo grubu gibi çalışır; seçili öğenin arkasındaki gösterge yeni seçime kayar. Onu `aria-label` veya `aria-labelledby` ile adlandırın. UI SDK onu 0.1.0-beta.26 sürümünde deneysel olarak işaretler.",
   "An item holding only an icon turns square. Name it with `aria-label`.": "Yalnızca simge içeren bir öğe kare olur. Onu `aria-label` ile adlandırın.",
   "Checks the focused item.": "Odaktaki öğeyi seçer.",
   "Each item holds a hidden native radio, so `name` submits the checked value, `required` waits for a choice, and a reset returns to the default.": "Her öğe gizli bir yerel radyo içerir; bu yüzden `name` seçili değeri gönderir, `required` bir seçim bekler ve sıfırlama varsayılana döner.",
+  "Follow hover": "Üzerine geleni izle",
   "From createSegmentedControlController().": "createSegmentedControlController() ile oluşturulur.",
   "Full width": "Tam genişlik",
   "Give the control `w-full` and the items share its width.": "Kontrole `w-full` verin, öğeler genişliği paylaşır.",
@@ -17,6 +18,7 @@
   "Segmented Control on Vercel UI SDK for React & shadcn/ui": "React ve shadcn/ui için Vercel UI SDK Segmented Control",
   "SegmentedControl": "SegmentedControl",
   "SegmentedControlItem": "SegmentedControlItem",
+  "Slides the indicator to the item under the pointer, then back to the checked item.": "Göstergeyi işaretçinin altındaki öğeye kaydırır, sonra seçili öğeye geri getirir.",
   "Submits its form.": "Formunu gönderir.",
   "Target an item in CSS.": "CSS'te bir öğeyi hedeflemek için.",
   "Target the segmented control in CSS.": "CSS'te segmentli kontrolü hedeflemek için.",
@@ -25,6 +27,7 @@
   "The indicator only slides once the page is interactive, so it never animates in on load, and it doesn’t slide at all when reduced motion is on. In forced colors, the checked item keeps a visible border.": "Gösterge yalnızca sayfa etkileşimli olunca kayar; yüklenirken asla canlanmaz ve azaltılmış hareket açıkken hiç kaymaz. Zorlanmış renklerde seçili öğe görünür bir kenarlık korur.",
   "The items run from the right, and the indicator follows them.": "Öğeler sağdan başlar ve gösterge onları izler.",
   "The size: sm, default or lg.": "Boyut: sm, default veya lg.",
+  "With `followHover`, the indicator slides to the item under the pointer and goes back to the checked item when the pointer leaves. It passes over disabled items.": "`followHover` ile gösterge işaretçinin altındaki öğeye kayar ve işaretçi ayrılınca seçili öğeye döner. Devre dışı öğelerin üzerinden geçer.",
   "`disabled` on the control turns it all off and submits nothing. On one item, the arrow keys skip it.": "Kontroldeki `disabled` her şeyi kapatır ve hiçbir şey göndermez. Bir öğede ise ok tuşları onu atlar.",
   "`orientation=\"vertical\"` stacks the items. Arrow keys on both axes still move between them.": "`orientation=\"vertical\"` öğeleri üst üste dizer. Her iki eksendeki ok tuşları yine öğeler arasında gezinir.",
   "`size` is `sm`, `default` or `lg`. Items grow on touch screens.": "`size`, `sm`, `default` veya `lg` olur. Öğeler dokunmatik ekranlarda büyür."

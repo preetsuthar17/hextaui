@@ -1,10 +1,11 @@
 [
   "A read-only control keeps its value and still submits. Arrow keys move focus without checking anything.",
   "A segmented control on Vercel's UI SDK with a sliding indicator, three sizes, icon-only items, full width, vertical layout and radio-group keyboard.",
-  "A segmented control switches between a few views or settings. It works like a radio group, with one value and one tab stop, and the indicator behind the checked item slides to the next choice. Name it with `aria-label` or `aria-labelledby`. UI SDK marks it experimental in 0.1.0-beta.2.",
+  "A segmented control switches between a few views or settings. It works like a radio group, with one value and one tab stop, and the indicator behind the checked item slides to the next choice. Name it with `aria-label` or `aria-labelledby`. UI SDK marks it experimental in 0.1.0-beta.26.",
   "An item holding only an icon turns square. Name it with `aria-label`.",
   "Checks the focused item.",
   "Each item holds a hidden native radio, so `name` submits the checked value, `required` waits for a choice, and a reset returns to the default.",
+  "Follow hover",
   "From createSegmentedControlController().",
   "Full width",
   "Give the control `w-full` and the items share its width.",
@@ -17,6 +18,7 @@
   "Segmented Control on Vercel UI SDK for React & shadcn/ui",
   "SegmentedControl",
   "SegmentedControlItem",
+  "Slides the indicator to the item under the pointer, then back to the checked item.",
   "Submits its form.",
   "Target an item in CSS.",
   "Target the segmented control in CSS.",
@@ -25,6 +27,7 @@
   "The indicator only slides once the page is interactive, so it never animates in on load, and it doesn’t slide at all when reduced motion is on. In forced colors, the checked item keeps a visible border.",
   "The items run from the right, and the indicator follows them.",
   "The size: sm, default or lg.",
+  "With `followHover`, the indicator slides to the item under the pointer and goes back to the checked item when the pointer leaves. It passes over disabled items.",
   "`disabled` on the control turns it all off and submits nothing. On one item, the arrow keys skip it.",
   "`orientation=\"vertical\"` stacks the items. Arrow keys on both axes still move between them.",
   "`size` is `sm`, `default` or `lg`. Items grow on touch screens."

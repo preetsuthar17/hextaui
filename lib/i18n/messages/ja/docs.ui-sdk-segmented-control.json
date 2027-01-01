@@ -1,10 +1,11 @@
 {
   "A read-only control keeps its value and still submits. Arrow keys move focus without checking anything.": "読み取り専用のコントロールは値を保ったまま送信されます。矢印キーは何も選択せずにフォーカスだけを動かします。",
   "A segmented control on Vercel's UI SDK with a sliding indicator, three sizes, icon-only items, full width, vertical layout and radio-group keyboard.": "Vercel の UI SDK で作るセグメントコントロール。スライドするインジケーター、3 つのサイズ、アイコンだけの項目、全幅、縦並び、ラジオグループのキー操作を備えます。",
-  "A segmented control switches between a few views or settings. It works like a radio group, with one value and one tab stop, and the indicator behind the checked item slides to the next choice. Name it with `aria-label` or `aria-labelledby`. UI SDK marks it experimental in 0.1.0-beta.2.": "セグメントコントロールは、いくつかの表示や設定を切り替えます。値が 1 つでタブ停止も 1 つのラジオグループとして動き、選択中の項目の後ろにあるインジケーターが次の選択へスライドします。`aria-label` か `aria-labelledby` で名前を付けてください。UI SDK は 0.1.0-beta.2 でこれを実験的としています。",
+  "A segmented control switches between a few views or settings. It works like a radio group, with one value and one tab stop, and the indicator behind the checked item slides to the next choice. Name it with `aria-label` or `aria-labelledby`. UI SDK marks it experimental in 0.1.0-beta.26.": "セグメントコントロールは、いくつかの表示や設定を切り替えます。値が 1 つでタブ停止も 1 つのラジオグループとして動き、選択中の項目の後ろにあるインジケーターが次の選択へスライドします。`aria-label` か `aria-labelledby` で名前を付けてください。UI SDK は 0.1.0-beta.26 でこれを実験的としています。",
   "An item holding only an icon turns square. Name it with `aria-label`.": "アイコンだけの項目は正方形になります。`aria-label` で名前を付けてください。",
   "Checks the focused item.": "フォーカス中の項目を選択します。",
   "Each item holds a hidden native radio, so `name` submits the checked value, `required` waits for a choice, and a reset returns to the default.": "各項目は隠れたネイティブのラジオを持つので、`name` で選択中の値を送信し、`required` で選択を待ち、リセットで既定値に戻ります。",
+  "Follow hover": "ホバーに追従",
   "From createSegmentedControlController().": "createSegmentedControlController() で作ります。",
   "Full width": "全幅",
   "Give the control `w-full` and the items share its width.": "コントロールに `w-full` を付けると、項目が幅を等分します。",
@@ -17,6 +18,7 @@
   "Segmented Control on Vercel UI SDK for React & shadcn/ui": "React・shadcn/ui 向け Vercel UI SDK の Segmented Control",
   "SegmentedControl": "SegmentedControl",
   "SegmentedControlItem": "SegmentedControlItem",
+  "Slides the indicator to the item under the pointer, then back to the checked item.": "インジケーターをポインターの下の項目へ動かし、その後チェックされた項目へ戻します。",
   "Submits its form.": "フォームを送信します。",
   "Target an item in CSS.": "CSS で項目を指定するためのものです。",
   "Target the segmented control in CSS.": "CSS でセグメントコントロールを指定するためのものです。",
@@ -25,6 +27,7 @@
   "The indicator only slides once the page is interactive, so it never animates in on load, and it doesn’t slide at all when reduced motion is on. In forced colors, the checked item keeps a visible border.": "インジケーターはページが操作できるようになってからスライドするので、読み込み時にアニメーションせず、動きを減らす設定ではスライドしません。強制カラーでは選択中の項目に見える枠線が残ります。",
   "The items run from the right, and the indicator follows them.": "項目は右から並び、インジケーターもそれに従います。",
   "The size: sm, default or lg.": "サイズ：sm、default、lg。",
+  "With `followHover`, the indicator slides to the item under the pointer and goes back to the checked item when the pointer leaves. It passes over disabled items.": "`followHover` を付けると、インジケーターはポインターの下の項目へすべり、ポインターが離れるとチェックされた項目へ戻ります。無効な項目は通り過ぎます。",
   "`disabled` on the control turns it all off and submits nothing. On one item, the arrow keys skip it.": "コントロールに `disabled` を付けると全体が無効になり何も送信しません。1 つの項目に付けると矢印キーで飛ばされます。",
   "`orientation=\"vertical\"` stacks the items. Arrow keys on both axes still move between them.": "`orientation=\"vertical\"` で項目を縦に並べます。縦横どちらの矢印キーでも項目間を移動できます。",
   "`size` is `sm`, `default` or `lg`. Items grow on touch screens.": "`size` は `sm`、`default`、`lg` のいずれかです。タッチ画面では項目が大きくなります。"

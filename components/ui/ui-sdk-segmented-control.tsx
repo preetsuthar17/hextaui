@@ -19,31 +19,19 @@ type SegmentedControlProps<T extends string = string> = React.ComponentProps<
   typeof SegmentedControlPrimitive.SegmentedControl<T>
 > & {
   size?: SegmentedControlSize
+  followHover?: boolean
 }
 
 function SegmentedControl<T extends string = string>({
   className,
   size = "default",
+  followHover,
   children,
   ...props
 }: SegmentedControlProps<T>) {
-  const [ready, setReady] = React.useState(false)
-
-  React.useEffect(() => {
-    let second = 0
-    const first = requestAnimationFrame(() => {
-      second = requestAnimationFrame(() => setReady(true))
-    })
-    return () => {
-      cancelAnimationFrame(first)
-      cancelAnimationFrame(second)
-    }
-  }, [])
-
   return (
     <SegmentedControlPrimitive.SegmentedControl<T>
       data-size={size}
-      data-ready={ready ? "" : undefined}
       className={mergeClassName(
         "group/segmented-control relative isolate inline-flex w-fit max-w-full min-w-0 items-stretch gap-0.5 rounded-lg bg-control p-[3px] text-muted-foreground [--muted-foreground:var(--control-muted)] data-[orientation=vertical]:flex-col forced-colors:border",
         className
@@ -52,7 +40,7 @@ function SegmentedControl<T extends string = string>({
     >
       {(state) => (
         <>
-          <SegmentedControlIndicator />
+          <SegmentedControlIndicator followHover={followHover} />
           {typeof children === "function" ? children(state) : children}
         </>
       )}
@@ -69,7 +57,7 @@ function SegmentedControlIndicator({
   return (
     <SegmentedControlPrimitive.SegmentedControlIndicator
       className={mergeClassName(
-        "pointer-events-none absolute top-0 left-0 -z-1 h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) translate-x-(--segmented-control-indicator-left) translate-y-(--segmented-control-indicator-top) rounded-md bg-background inset-ring-(length:--hairline) inset-ring-control-edge group-data-ready/segmented-control:ease-out-quint motion-safe:group-data-ready/segmented-control:transition-[translate,width,height] motion-safe:group-data-ready/segmented-control:duration-300 motion-reduce:transition-none dark:bg-control-active forced-colors:border forced-colors:border-[Highlight]",
+        "pointer-events-none absolute top-0 left-0 -z-1 h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) translate-x-(--segmented-control-indicator-left) translate-y-(--segmented-control-indicator-top) rounded-md bg-background inset-ring-(length:--hairline) inset-ring-control-edge ease-out-quint not-data-visible:invisible motion-safe:duration-300 motion-safe:not-data-[activation-direction=none]:transition-[translate,width,height] motion-safe:group-hover/segmented-control:transition-[translate,width,height] motion-reduce:transition-none dark:bg-control-active forced-colors:border forced-colors:border-[Highlight]",
         className
       )}
       {...props}

@@ -2196,8 +2196,8 @@
       ],
       "dependencies": [
         "@tabler/icons-react",
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -2219,8 +2219,8 @@
         "forms"
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -2243,8 +2243,8 @@
       ],
       "dependencies": [
         "@tabler/icons-react",
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -2268,8 +2268,8 @@
       ],
       "dependencies": [
         "@tabler/icons-react",
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -2294,8 +2294,8 @@
       ],
       "dependencies": [
         "@tabler/icons-react",
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -2320,8 +2320,8 @@
       ],
       "dependencies": [
         "@tabler/icons-react",
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -2345,8 +2345,8 @@
       ],
       "dependencies": [
         "@tabler/icons-react",
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -2369,8 +2369,8 @@
       ],
       "dependencies": [
         "@tabler/icons-react",
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -2393,8 +2393,8 @@
         "forms"
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -2416,8 +2416,8 @@
         "forms"
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -2439,8 +2439,8 @@
         "data-display"
       ],
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -2464,8 +2464,8 @@
       ],
       "dependencies": [
         "@tabler/icons-react",
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -2488,8 +2488,8 @@
       ],
       "dependencies": [
         "@tabler/icons-react",
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -14262,8 +14262,8 @@
       "description": "The Avatar example from the Image cropper docs.",
       "dependencies": [
         "@tabler/icons-react",
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "https://hextaui.com/r/avatar.json",
@@ -14299,8 +14299,8 @@
       "title": "Image cropper demo",
       "description": "The main Image cropper demo from the docs.",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.2",
-        "@ui-sdk/react@0.1.0-beta.2"
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "https://hextaui.com/r/button.json",
@@ -14939,6 +14939,21 @@
       "files": [
         {
           "path": "components/examples/ui-sdk-segmented-control/disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-segmented-control-follow-hover",
+      "type": "registry:example",
+      "title": "Segmented control: Follow hover",
+      "description": "The Follow hover example from the Segmented control docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-segmented-control.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-segmented-control/follow-hover.tsx",
           "type": "registry:example"
         }
       ]

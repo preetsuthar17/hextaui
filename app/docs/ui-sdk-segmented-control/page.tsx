@@ -15,6 +15,7 @@ import {
 import { UiSdkSegmentedControlControlled } from "@/components/examples/ui-sdk-segmented-control/controlled"
 import { UiSdkSegmentedControlDemo } from "@/components/examples/ui-sdk-segmented-control/demo"
 import { UiSdkSegmentedControlDisabled } from "@/components/examples/ui-sdk-segmented-control/disabled"
+import { UiSdkSegmentedControlFollowHover } from "@/components/examples/ui-sdk-segmented-control/follow-hover"
 import { UiSdkSegmentedControlForm } from "@/components/examples/ui-sdk-segmented-control/form"
 import { UiSdkSegmentedControlFullWidth } from "@/components/examples/ui-sdk-segmented-control/full-width"
 import { UiSdkSegmentedControlIcons } from "@/components/examples/ui-sdk-segmented-control/icons"
@@ -55,8 +56,8 @@ export default function Page() {
 
       <DocsInstall
         dependencies={[
-          "@ui-sdk/react@0.1.0-beta.2",
-          "@ui-sdk/core@0.1.0-beta.2",
+          "@ui-sdk/react@0.1.0-beta.26",
+          "@ui-sdk/core@0.1.0-beta.26",
           "cn",
         ]}
         files={["components/ui/ui-sdk-segmented-control.tsx"]}
@@ -78,7 +79,7 @@ export default function Page() {
           behind the checked item slides to the next choice. Name it with{" "}
           <DocsCode>aria-label</DocsCode> or{" "}
           <DocsCode>aria-labelledby</DocsCode>. UI SDK marks it experimental in
-          0.1.0-beta.2.
+          0.1.0-beta.26.
         </DocsParagraph>
       </DocsSection>
 
@@ -114,6 +115,19 @@ export default function Page() {
           }
         >
           <UiSdkSegmentedControlIcons />
+        </DocsExample>
+        <DocsExample
+          file="ui-sdk-segmented-control/follow-hover"
+          title="Follow hover"
+          description={
+            <>
+              With <DocsCode>followHover</DocsCode>, the indicator slides to the
+              item under the pointer and goes back to the checked item when the
+              pointer leaves. It passes over disabled items.
+            </>
+          }
+        >
+          <UiSdkSegmentedControlFollowHover />
         </DocsExample>
         <DocsExample
           file="ui-sdk-segmented-control/full-width"
@@ -253,6 +267,13 @@ export default function Page() {
                 name: "size",
                 type: '"sm" | "default" | "lg"',
                 default: '"default"',
+              },
+              {
+                name: "followHover",
+                type: "boolean",
+                default: "false",
+                description:
+                  "Slides the indicator to the item under the pointer, then back to the checked item.",
               },
               {
                 name: "orientation",

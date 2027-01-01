@@ -1,10 +1,11 @@
 {
   "A read-only control keeps its value and still submits. Arrow keys move focus without checking anything.": "Ein schreibgeschütztes Control behält seinen Wert und wird trotzdem gesendet. Pfeiltasten bewegen den Fokus, ohne etwas zu wählen.",
   "A segmented control on Vercel's UI SDK with a sliding indicator, three sizes, icon-only items, full width, vertical layout and radio-group keyboard.": "Ein Segmented Control auf Vercels UI SDK mit gleitender Markierung, drei Größen, reinen Symbol-Elementen, voller Breite, vertikalem Layout und Radiogruppen-Tastatur.",
-  "A segmented control switches between a few views or settings. It works like a radio group, with one value and one tab stop, and the indicator behind the checked item slides to the next choice. Name it with `aria-label` or `aria-labelledby`. UI SDK marks it experimental in 0.1.0-beta.2.": "Ein Segmented Control wechselt zwischen wenigen Ansichten oder Einstellungen. Es funktioniert wie eine Radiogruppe mit einem Wert und einem Tab-Stopp, und die Markierung hinter dem gewählten Element gleitet zur neuen Wahl. Benenne es mit `aria-label` oder `aria-labelledby`. UI SDK markiert es in 0.1.0-beta.2 als experimentell.",
+  "A segmented control switches between a few views or settings. It works like a radio group, with one value and one tab stop, and the indicator behind the checked item slides to the next choice. Name it with `aria-label` or `aria-labelledby`. UI SDK marks it experimental in 0.1.0-beta.26.": "Ein Segmented Control wechselt zwischen wenigen Ansichten oder Einstellungen. Es funktioniert wie eine Radiogruppe mit einem Wert und einem Tab-Stopp, und die Markierung hinter dem gewählten Element gleitet zur neuen Wahl. Benenne es mit `aria-label` oder `aria-labelledby`. UI SDK markiert es in 0.1.0-beta.26 als experimentell.",
   "An item holding only an icon turns square. Name it with `aria-label`.": "Ein Element mit nur einem Symbol wird quadratisch. Benenne es mit `aria-label`.",
   "Checks the focused item.": "Wählt das fokussierte Element.",
   "Each item holds a hidden native radio, so `name` submits the checked value, `required` waits for a choice, and a reset returns to the default.": "Jedes Element enthält ein verstecktes natives Radio, daher sendet `name` den gewählten Wert, `required` wartet auf eine Wahl, und ein Zurücksetzen stellt den Standard her.",
+  "Follow hover": "Hover folgen",
   "From createSegmentedControlController().": "Aus createSegmentedControlController().",
   "Full width": "Volle Breite",
   "Give the control `w-full` and the items share its width.": "Gib dem Control `w-full`, und die Elemente teilen sich seine Breite.",
@@ -17,6 +18,7 @@
   "Segmented Control on Vercel UI SDK for React & shadcn/ui": "Segmented Control auf Vercel UI SDK für React & shadcn/ui",
   "SegmentedControl": "SegmentedControl",
   "SegmentedControlItem": "SegmentedControlItem",
+  "Slides the indicator to the item under the pointer, then back to the checked item.": "Schiebt die Markierung zum Element unter dem Zeiger und danach zurück zum gewählten Element.",
   "Submits its form.": "Sendet sein Formular ab.",
   "Target an item in CSS.": "Zum Ansprechen eines Elements in CSS.",
   "Target the segmented control in CSS.": "Zum Ansprechen des Segmented Controls in CSS.",
@@ -25,6 +27,7 @@
   "The indicator only slides once the page is interactive, so it never animates in on load, and it doesn’t slide at all when reduced motion is on. In forced colors, the checked item keeps a visible border.": "Die Markierung gleitet erst, wenn die Seite interaktiv ist, animiert also nie beim Laden, und bei reduzierter Bewegung gar nicht. In erzwungenen Farben behält das gewählte Element einen sichtbaren Rahmen.",
   "The items run from the right, and the indicator follows them.": "Die Elemente laufen von rechts, und die Markierung folgt ihnen.",
   "The size: sm, default or lg.": "Die Größe: sm, default oder lg.",
+  "With `followHover`, the indicator slides to the item under the pointer and goes back to the checked item when the pointer leaves. It passes over disabled items.": "Mit `followHover` gleitet die Markierung zum Element unter dem Zeiger und kehrt zum gewählten Element zurück, wenn der Zeiger das Control verlässt. Deaktivierte Elemente überspringt sie.",
   "`disabled` on the control turns it all off and submits nothing. On one item, the arrow keys skip it.": "`disabled` am Control schaltet alles ab und sendet nichts. An einem Element überspringen es die Pfeiltasten.",
   "`orientation=\"vertical\"` stacks the items. Arrow keys on both axes still move between them.": "`orientation=\"vertical\"` stapelt die Elemente. Pfeiltasten beider Achsen wechseln weiter zwischen ihnen.",
   "`size` is `sm`, `default` or `lg`. Items grow on touch screens.": "`size` ist `sm`, `default` oder `lg`. Auf Touchscreens werden die Elemente größer."
