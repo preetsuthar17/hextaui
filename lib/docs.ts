@@ -1060,21 +1060,19 @@ const docsCategoryNames: Record<DocsCategory, string> = {
   media: "Media",
 }
 
-const docsSidebar = docsNav
-  .flatMap((section): DocsNavSection[] => {
-    if (section.title === "Components") {
-      return docsCategories.map((category) => ({
-        title: docsCategoryNames[category],
-        items: section.items.filter(
-          (_, index) => docsComponents[index].category === category
-        ),
-      }))
-    }
-    return section.title === "Getting started"
-      ? [section]
-      : [{ ...section, collapsed: true }]
-  })
-  .sort((a, b) => Number(a.collapsed ?? false) - Number(b.collapsed ?? false))
+const docsSidebar = docsNav.flatMap((section): DocsNavSection[] => {
+  if (section.title === "Components") {
+    return docsCategories.map((category) => ({
+      title: docsCategoryNames[category],
+      items: section.items.filter(
+        (_, index) => docsComponents[index].category === category
+      ),
+    }))
+  }
+  return section.title === "Getting started"
+    ? [section]
+    : [{ ...section, collapsed: true }]
+})
 
 function getDocsPager(
   href: string,

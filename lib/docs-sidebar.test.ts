@@ -8,3 +8,10 @@ test("the sidebar lists every docs page exactly once", () => {
 
   expect(hrefs(docsSidebar)).toEqual(hrefs(docsNav))
 })
+
+test("the UI SDK section comes right after Getting started", () => {
+  expect(docsSidebar.slice(0, 2).map((section) => section.title)).toEqual([
+    "Getting started",
+    "UI SDK",
+  ])
+})
