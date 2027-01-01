@@ -20,7 +20,6 @@
   "<0>UI SDK</0>: 55 components and two hooks in the docs bundled with 0.1.0-beta.1.": "<0>UI SDK</0>: 0.1.0-beta.1 に同梱されたドキュメントに 55 のコンポーネントと二つのフック。",
   "A disclosure before the comparison. HextaUI's components are built on Base UI today, and I am adding a separate UI SDK flavor next to it. I have reasons to like both, so I tried to keep this fair, and every claim below comes from the libraries' docs, their npm metadata, or a scratch app where I built the same component three times.": "比較の前にお断りを。HextaUI のコンポーネントは現在 Base UI で作られていて、私はその隣に別の UI SDK 版を加えようとしています。どちらも気に入る理由があるので公平を心がけました。以下の主張はすべて、各ライブラリのドキュメント、npm のメタデータ、または同じコンポーネントを三回作った検証用アプリに基づいています。",
   "A part that exists to move or place the popup": "ポップアップを移動・配置するためだけにあるパーツ",
-  "Agent bridge": "エージェントブリッジ",
   "All three are unstyled and handle focus, keyboard and ARIA for you. The versions compared are the latest on npm on 13 November 2026: `radix-ui` 1.8.1 (published 12 October 2026), `@base-ui/react` 1.9.0 (9 October 2026) and `@ui-sdk/react` 0.1.0-beta.1 (12 November 2026).": "三つともスタイルを持たず、フォーカス、キーボード、ARIA を代わりに扱ってくれます。比較したのは 2026 年 11 月 13 日時点の npm の最新版です: `radix-ui` 1.8.1（2026 年 10 月 12 日公開）、`@base-ui/react` 1.9.0（2026 年 10 月 9 日）、`@ui-sdk/react` 0.1.0-beta.1（2026 年 11 月 12 日）。",
   "All three put state on data attributes, but the names differ, and only one names every part.": "三つとも状態をデータ属性に載せますが、名前は異なり、すべてのパーツに名前を付けるのは一つだけです。",
   "Anchor width": "アンカーの幅",

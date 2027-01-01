@@ -13590,6 +13590,27 @@
       ]
     },
     {
+      "name": "ui-sdk-agents-demo",
+      "type": "registry:example",
+      "title": "Agent bridge demo",
+      "description": "The main Agent bridge demo from the docs.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://hextaui.com/r/button.json",
+        "https://hextaui.com/r/ui-sdk-rating.json",
+        "https://hextaui.com/r/ui-sdk-segmented-control.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-agents/demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "ui-sdk-color-picker-alpha",
       "type": "registry:example",
       "title": "Color picker: Alpha",

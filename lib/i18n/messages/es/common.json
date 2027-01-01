@@ -64,6 +64,7 @@
   "Adds the component, the HextaUI theme tokens and any HextaUI components it depends on.": "Añade el componente, los tokens del tema de HextaUI y los componentes de HextaUI de los que depende.",
   "Adds the hook and anything it depends on to your project.": "Añade el hook y todo lo que necesita a tu proyecto.",
   "Agent Todos": "Agent Todos",
+  "Agent bridge": "Puente para agentes",
   "Alert": "Alert",
   "Alert dialog": "Alert dialog",
   "Also accepts every div prop except children.": "También acepta todas las props de div excepto children.",

@@ -64,6 +64,7 @@
   "Adds the component, the HextaUI theme tokens and any HextaUI components it depends on.": "コンポーネント、HextaUIのテーマトークン、依存するHextaUIコンポーネントを追加します。",
   "Adds the hook and anything it depends on to your project.": "フックと、その依存関係をプロジェクトに追加します。",
   "Agent Todos": "Agent Todos",
+  "Agent bridge": "エージェントブリッジ",
   "Alert": "Alert",
   "Alert dialog": "Alert dialog",
   "Also accepts every div prop except children.": "childrenを除くすべてのdivプロップも受け付けます。",

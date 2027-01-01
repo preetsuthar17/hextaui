@@ -20,7 +20,6 @@
   "<0>UI SDK</0>: 55 components and two hooks in the docs bundled with 0.1.0-beta.1.",
   "A disclosure before the comparison. HextaUI's components are built on Base UI today, and I am adding a separate UI SDK flavor next to it. I have reasons to like both, so I tried to keep this fair, and every claim below comes from the libraries' docs, their npm metadata, or a scratch app where I built the same component three times.",
   "A part that exists to move or place the popup",
-  "Agent bridge",
   "All three are unstyled and handle focus, keyboard and ARIA for you. The versions compared are the latest on npm on 13 November 2026: `radix-ui` 1.8.1 (published 12 October 2026), `@base-ui/react` 1.9.0 (9 October 2026) and `@ui-sdk/react` 0.1.0-beta.1 (12 November 2026).",
   "All three put state on data attributes, but the names differ, and only one names every part.",
   "Anchor width",

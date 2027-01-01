@@ -708,6 +708,18 @@ const docsGuides: DocsGuide[] = [
       "Connect Claude Code, Cursor, VS Code and other AI assistants to HextaUI, so they search the docs, read each API and install components for you.",
   },
   {
+    slug: "ui-sdk",
+    title: "UI SDK",
+    description:
+      "Set up HextaUI's styled UI SDK components: install, the cascade layer, pinning, state and change details, forms, server rendering, testing and known issues.",
+  },
+  {
+    slug: "ui-sdk-agents",
+    title: "Agent bridge",
+    description:
+      "Let an AI agent read and operate HextaUI's UI SDK components: snapshot and act, permissions, confirmation, observing changes, undo, a server-side model and WebMCP.",
+  },
+  {
     slug: "api",
     title: "API",
     description:
@@ -893,6 +905,17 @@ const docsKeywords: Record<string, string[]> = {
   "scroll-fade": ["mask", "gradient", "fade", "edge"],
   shimmer: ["loading text", "shine", "skeleton"],
   installation: ["install", "setup", "cli", "theme", "getting started"],
+  "ui-sdk": ["vercel", "headless", "beta", "setup", "cascade layer"],
+  "ui-sdk-agents": [
+    "agent",
+    "ai",
+    "webmcp",
+    "mcp",
+    "snapshot",
+    "act",
+    "permissions",
+    "confirm",
+  ],
   mcp: [
     "model context protocol",
     "ai",
@@ -993,10 +1016,14 @@ const docsNav: DocsNavSection[] = [
   {
     title: "UI SDK",
     badge: "Beta",
-    items: docsUiSdk.map((component) => ({
-      title: component.name,
-      href: `/docs/${component.slug}`,
-    })),
+    items: [
+      { title: "Getting started", href: "/docs/ui-sdk" },
+      { title: "Agent bridge", href: "/docs/ui-sdk-agents" },
+      ...docsUiSdk.map((component) => ({
+        title: component.name,
+        href: `/docs/${component.slug}`,
+      })),
+    ],
   },
   {
     title: "Components",

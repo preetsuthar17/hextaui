@@ -244,6 +244,13 @@ for (const match of docs.matchAll(
     ...(match[4] ? { category: match[4] } : {}),
   })
 }
+for (const match of docs.matchAll(
+  /slug:\s*"([^"]+)",\s*title:\s*"([^"]+)",\s*description:\s*"([^"]+)"/g
+)) {
+  if (!meta.has(match[1])) {
+    meta.set(match[1], { title: match[2], description: match[3] })
+  }
+}
 
 function analyze(file) {
   const source = fs.readFileSync(path.join(root, file), "utf8")

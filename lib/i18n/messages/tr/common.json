@@ -64,6 +64,7 @@
   "Adds the component, the HextaUI theme tokens and any HextaUI components it depends on.": "Bileşeni, HextaUI tema token'larını ve bileşenin bağımlı olduğu tüm HextaUI bileşenlerini ekler.",
   "Adds the hook and anything it depends on to your project.": "Hook'u ve bağımlı olduğu her şeyi projenize ekler.",
   "Agent Todos": "Agent Todos",
+  "Agent bridge": "Ajan köprüsü",
   "Alert": "Alert",
   "Alert dialog": "Alert dialog",
   "Also accepts every div prop except children.": "Ayrıca children dışındaki her div prop'unu kabul eder.",
