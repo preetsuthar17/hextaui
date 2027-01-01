@@ -13,6 +13,7 @@ const proBlockTitles: Record<string, string> = {
   checkout: "One-page Checkout block for React & shadcn/ui",
   "code-block": "AI Code Block with streaming highlighting for React",
   "commerce-dashboard": "E-commerce Admin Dashboard template for React",
+  credits: "AI Credits & Usage Metering block for React & shadcn/ui",
   "diff-review": "AI Code Diff Review block for React & shadcn/ui",
   "discount-builder": "Discount Code Builder for React & shadcn/ui",
   "hexta-ai": "HextaAI: complete AI chat app template for React",

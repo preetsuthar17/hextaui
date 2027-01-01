@@ -4,6 +4,7 @@ const newForDays = 7
 const day = 24 * 60 * 60 * 1000
 
 const blocksAdded: Record<string, string> = {
+  credits: "2027-01-02",
   "image-studio": "2026-10-29",
   integrations: "2026-10-29",
   memory: "2026-10-29",

@@ -16,6 +16,23 @@ const changelogGroups = [
 
 const changelog: ChangelogEntry[] = [
   {
+    date: "2027-01-02",
+    title: "Credits: charge for AI usage without overspending",
+    body: [
+      "A new Pro block for AI products that sell credits. It holds the cost before each model call, settles the real cost when the reply ends and shows people where their credits went.",
+    ],
+    highlights: [
+      "New Pro block: Credits, with the balance, the usage page, top-ups and the Postgres ledger behind them.",
+      "Two requests at once can't spend the same credits.",
+    ],
+    added: [
+      "Credits: a usage page that shows the balance through the cycle and which models and features used it, a note when credits run low or out, and a dialog to buy more.",
+      "Credits on the server: a Postgres ledger, plan cycles, spend caps, prices for 12 models, and examples for the AI SDK, Stripe and Dodo Payments.",
+      "Credits for admins: who used the most, a cap per account, and every charge with a CSV export.",
+    ],
+    changed: ["Dialog: a dialog without a footer no longer scrolls by 4px."],
+  },
+  {
     date: "2027-01-01",
     title: "UI SDK beta.26 and four new UI SDK components",
     body: [

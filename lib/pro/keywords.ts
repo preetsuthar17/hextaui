@@ -52,6 +52,16 @@ const blockKeywords: Record<string, string[]> = {
     "merchant",
     "ecommerce",
   ],
+  credits: [
+    "usage",
+    "metering",
+    "tokens",
+    "balance",
+    "top up",
+    "ledger",
+    "spend cap",
+    "limit",
+  ],
   "diff-review": [
     "code review",
     "changes",
