@@ -1,6 +1,6 @@
 {
   "<0>Artifact</0>": "<0>Artifact</0>",
-  "<0>Blocks</0>: 55 drop-in blocks to ship your AI app’s chat UI faster, with Prompt Input free.": "<0>Blöcke</0>: 55 fertige Blöcke, mit denen das Chat-UI deiner KI-App schneller live geht, Prompt Input ist kostenlos.",
+  "<0>Blocks</0>: 56 drop-in blocks to ship your AI app’s chat UI faster, with Prompt Input free.": "<0>Blöcke</0>: 56 fertige Blöcke, mit denen das Chat-UI deiner KI-App schneller live geht, Prompt Input ist kostenlos.",
   "<0>Chat Thread</0>, with the free <1>Message</1> and <2>Message scroller</2>": "<0>Chat Thread</0>, dazu die kostenlosen Komponenten <1>Message</1> und <2>Message scroller</2>",
   "<0>Chat Thread</0>: failed replies offer Try again, stopped replies say so, and edits and retries become versions you can switch between. Your question pins to the top while the answer streams, and older history loads without the view jumping.": "<0>Chat Thread</0>: Fehlgeschlagene Antworten bieten „Try again“, abgebrochene Antworten zeigen das an, und Bearbeitungen und neue Versuche werden zu Versionen, zwischen denen du wechseln kannst. Deine Frage bleibt oben angeheftet, während die Antwort streamt, und ältere Verläufe laden nach, ohne dass die Ansicht springt.",
   "<0>Code Block</0>": "<0>Code Block</0>",
@@ -140,6 +140,7 @@
   "Controller": "Controller",
   "Copy and paste the following code into your project.": "Kopiere den folgenden Code und füge ihn in dein Projekt ein.",
   "Create a token on your <0>account page</0> and put it in `.env.local` as `HEXTAUI_PRO_TOKEN`.": "Erstelle auf deiner <0>Kontoseite</0> einen Token und trage ihn in `.env.local` als `HEXTAUI_PRO_TOKEN` ein.",
+  "Credits": "Credits",
   "Custom icon": "Eigenes Icon",
   "Data display": "Datenanzeige",
   "Data display components": "Komponenten zur Datenanzeige",

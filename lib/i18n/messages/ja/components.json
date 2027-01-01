@@ -49,6 +49,7 @@
   "Saved prompts with variables that drop straight into the composer. Handles fill-in forms, slash commands, version history and shared, view-only prompts.": "変数付きで保存し、そのままコンポーザーに入れられるプロンプト。入力フォーム、スラッシュコマンド、バージョン履歴、表示専用の共有プロンプトに対応します。",
   "Send one prompt to two to four models at once and compare answers, speed and cost side by side, with diffs, blind voting and follow-ups.": "1つのプロンプトを2〜4個のモデルに同時に送り、回答、速度、コストを並べて比較できます。Diff、ブラインド投票、続きの質問にも対応します。",
   "Spinners wait before they appear and then stay long enough to read, so fast work never flickers, and every change is announced to screen readers.": "スピナーは少し待ってから現れ、読めるだけの時間は表示されるので、速い処理でちらつきません。変化はすべてスクリーンリーダーに読み上げられます。",
+  "Stops a reply when someone runs out of credits and shows what is left before that. Holds the cost before each model call, so parallel requests can’t overspend.": "クレジットがなくなると返信を止め、その前に残りを表示します。各モデル呼び出しの前にコストを確保するので、並列リクエストでも使いすぎません。",
   "Text that streams from a model at a steady pace. Bursty chunks are smoothed out, with a fade on new words and a caret while it writes.": "モデルからのテキストを一定の速さで流します。ばらついたチャンクをならし、新しい語をフェードで表示し、書いている間はキャレットを示します。",
   "The API keys page of an AI product. Handles a secret given out only once, revokes you can trust and rotation with a grace period.": "AI 製品の API キーページ。一度しか渡されないシークレット、信頼できる取り消し、猶予期間付きのローテーションに対応します。",
   "The Appearance section of an AI product’s settings. A live preview shows the theme, accent, font and text sizes, and nothing changes until people save.": "AI 製品の設定にある外観セクション。ライブプレビューでテーマ、アクセント、フォント、文字サイズを確認でき、保存するまで何も変わりません。",

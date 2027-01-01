@@ -1,6 +1,6 @@
 [
   "<0>Artifact</0>",
-  "<0>Blocks</0>: 55 drop-in blocks to ship your AI app’s chat UI faster, with Prompt Input free.",
+  "<0>Blocks</0>: 56 drop-in blocks to ship your AI app’s chat UI faster, with Prompt Input free.",
   "<0>Chat Thread</0>, with the free <1>Message</1> and <2>Message scroller</2>",
   "<0>Chat Thread</0>: failed replies offer Try again, stopped replies say so, and edits and retries become versions you can switch between. Your question pins to the top while the answer streams, and older history loads without the view jumping.",
   "<0>Code Block</0>",
@@ -140,6 +140,7 @@
   "Controller",
   "Copy and paste the following code into your project.",
   "Create a token on your <0>account page</0> and put it in `.env.local` as `HEXTAUI_PRO_TOKEN`.",
+  "Credits",
   "Custom icon",
   "Data display",
   "Data display components",
