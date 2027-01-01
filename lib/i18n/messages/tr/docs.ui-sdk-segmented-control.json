@@ -34,7 +34,6 @@
   "The control is a radio group and each item a radio, so screen readers announce the choice and its position. The indicator is presentational and skipped by screen readers.": "Kontrol bir radyo grubu, her öğe de bir radyo düğmesidir; bu yüzden ekran okuyucular seçimi ve konumunu duyurur. Gösterge yalnızca görseldir ve ekran okuyucular onu atlar.",
   "The indicator only slides once the page is interactive, so it never animates in on load, and it doesn’t slide at all when reduced motion is on. In forced colors, the checked item keeps a visible border.": "Gösterge yalnızca sayfa etkileşimli olunca kayar; yüklenirken asla canlanmaz ve azaltılmış hareket açıkken hiç kaymaz. Zorlanmış renklerde seçili öğe görünür bir kenarlık korur.",
   "The items run from the right, and the indicator follows them.": "Öğeler sağdan başlar ve gösterge onları izler.",
-  "The size: sm, default or lg.": "Boyut: sm, default veya lg.",
   "Whether a form won't submit until an item is checked.": "Bir öğe seçilene kadar bir formun gönderilmeyip gönderilmeyeceği.",
   "Whether it's read-only: arrow keys still move focus, but nothing changes the checked item.": "Salt okunur olup olmadığı: ok tuşları odağı yine taşır, ama hiçbir şey seçili öğeyi değiştirmez.",
   "Whether the control is read-only, so pressing this item changes nothing.": "Kontrolün salt okunur olup olmadığı; öyleyse bu öğeye basmak hiçbir şeyi değiştirmez.",

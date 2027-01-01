@@ -34,7 +34,6 @@
   "The id of a form to belong to, when the rating isn't inside that form.": "Puanlama o formun içinde değilse ait olacağı formun id’si.",
   "The score a pointer previews over the stars, or `null` while none does.": "Bir işaretçinin yıldızların üzerinde önizlediği puan ya da hiçbiri önizlemiyorken `null`.",
   "The score, or `null` before anyone rates.": "Puan ya da kimse puan vermeden önce `null`.",
-  "The size: sm, default or lg.": "Boyut: sm, default veya lg.",
   "The star’s icon. Defaults to a Tabler star that fills by --rating-fill.": "Yıldızın simgesi. Varsayılan olarak --rating-fill ile dolan bir Tabler yıldızıdır.",
   "The tone: default, neutral or destructive.": "Ton: default, neutral veya destructive.",
   "Whether a form won't submit until there's a score.": "Puan olana kadar bir formun gönderilmeyip gönderilmeyeceği.",
