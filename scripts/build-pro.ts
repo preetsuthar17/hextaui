@@ -268,6 +268,13 @@ async function main() {
     if (!files.includes(entryFile)) {
       throw new Error(`pro: ${name} needs an entry file ${entryFile}`)
     }
+    files.forEach((file, index) => {
+      for (const [, local] of withoutTemplates(sources[index]).matchAll(localImport)) {
+        if (!files.includes(`${local}.tsx`) && !files.includes(`${local}.ts`)) {
+          throw new Error(`pro: ${name}/${file} imports ./${local}, which isn’t shipped`)
+        }
+      }
+    })
     const free = isFreeBlock(name)
     const borrowed = free
       ? borrowedFiles(name, sources)
