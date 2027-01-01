@@ -16,6 +16,26 @@ const changelogGroups = [
 
 const changelog: ChangelogEntry[] = [
   {
+    date: "2027-01-01",
+    title: "UI SDK beta.26 and four new UI SDK components",
+    body: [
+      "The UI SDK components now run on `@ui-sdk/react` 0.1.0-beta.26, with four new components and full API docs. They are still labelled beta, like UI SDK itself.",
+      "If you copied a UI SDK component before, install beta.26 and copy the component again, because several parts changed with the new release.",
+    ],
+    added: [
+      "Meter for credits, context windows and storage, Stepper for checkouts and setup wizards, Listbox for choices that stay in view, and Waterfall for traces, agent runs and network requests.",
+      "A getting started guide and an agent bridge guide for UI SDK, with the actions an agent can call on each component.",
+      "Every UI SDK docs page covers controllers, change details, agent actions and server rendering.",
+      "Segmented Control: `followHover` moves the indicator under the pointer.",
+    ],
+    changed: [
+      "UI SDK components need `@ui-sdk/react` and `@ui-sdk/core` 0.1.0-beta.26.",
+      "Image Cropper handles sit beside the selection, and the Segmented Control indicator stays hidden until it is placed.",
+      "The UI SDK section comes right after Getting started in the docs sidebar.",
+      "The three UI SDK blog posts note what changed in beta.26.",
+    ],
+  },
+  {
     date: "2026-12-28",
     title: "Borderless, smaller controls and a new site",
     body: [

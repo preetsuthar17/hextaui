@@ -2,6 +2,8 @@ Vercel Labs published UI SDK to npm on 12 November 2026. It is a set of unstyled
 
 This post styles four of them with Tailwind CSS v4 and shadcn-style theme tokens: a Select, a Popover, a Rating and a Color Picker. Each one shows a different styling hook. Every snippet below runs in a scratch app built with Vite 8, React 19.3, Tailwind CSS 4.3 and `@ui-sdk/react` and `@ui-sdk/core` at **0.1.0-beta.1**. UI SDK is in beta, and its docs say APIs may still change, so check the version you install.
 
+**Update, 1 January 2027:** every hook in this post still works in `0.1.0-beta.26`, the current release: the layer, the slot and state attributes, and the CSS variables. HextaUI's styled UI SDK components are built on the same hooks, and the [UI SDK guide](https://hextaui.com/docs/ui-sdk) covers their setup.
+
 ## How styling works in UI SDK
 
 UI SDK has three layers. `@ui-sdk/core` holds behaviors such as roving focus, typeahead and popups. A primitive, written with `definePrimitive`, combines behaviors with state and named slots. A framework adapter such as `@ui-sdk/react` renders each slot as a part you import, like `SelectTrigger` or `RatingItem`.
@@ -342,4 +344,4 @@ A short list, so you don't repeat it:
 - **Reading `--available-height` from a child.** The docs note it doesn't inherit. Copy it on the popup, for example `[--list-height:var(--available-height)]`, and read `max-h-(--list-height)` below.
 - **Gradients from variables.** Use `bg-(image:--name)`, not `bg-(--name)`.
 
-UI SDK is a beta, one day old at the time of writing. Everything here worked as documented in 0.1.0-beta.1, and the attribute lists in the bundled docs at `node_modules/@ui-sdk/react/docs/` match what the components rendered. HextaUI is working on a styled UI SDK flavor of its components, separate from the Base UI one, and this post is what I learned building the first pieces.
+UI SDK is a beta, one day old at the time of writing. Everything here worked as documented in 0.1.0-beta.1, and the attribute lists in the bundled docs at `node_modules/@ui-sdk/react/docs/` match what the components rendered. This post is what I learned building the first pieces of HextaUI's styled UI SDK flavor, which sits next to the Base UI one and now has 17 components.

@@ -4,6 +4,8 @@ UI SDK, which Vercel Labs published on 12 November 2026, takes another route. It
 
 This post builds a small settings page in React, connects an agent to it, and goes through the parts of the API that matter: `createAgent`, `snapshot()`, `act()`, the `allow` callback, `source: "agent"` in change callbacks, a custom component built with `definePrimitive`, and `registerTools`. Every output below is copied from a run in a scratch app with React 19.3, Vite 8 and `@ui-sdk/react` and `@ui-sdk/core` at **0.1.0-beta.1**. UI SDK is in beta, so names and behavior may change.
 
+**Update, 1 January 2027:** UI SDK is now at `0.1.0-beta.26`. Three things below have changed: Vercel reran the benchmark with new numbers, `query()` can now return an `{ error }` object instead of a list, and the misleading refusal message from the beta finding is fixed. The bridge also works from Angular now. HextaUI's [agent bridge guide](https://hextaui.com/docs/ui-sdk-agents) lists the actions each of its styled UI SDK components accepts.
+
 ## How the bridge works
 
 !diagram[agent-bridge-flow]
@@ -23,6 +25,8 @@ The important design choice is that `act()` doesn't simulate clicks. It calls th
 Vercel's docs include one benchmark. Agents renamed a project, updated members and notification settings, then saved. One agent used browser tools on a page built with another component library. The other used the agent bridge on the same screen built with UI SDK.
 
 !diagram[agent-benchmark]
+
+Those are the figures from the beta.1 docs. The beta.26 docs replace them with a larger run: the same screen built with Base UI and Ark UI in React, Reka UI in Vue and Bits UI in Svelte. On the React screen, browser tools on Base UI took 17 tool calls and $0.138, and the agent bridge took 2 tool calls and $0.021. Vercel also drove the UI SDK screen with browser tools, and it cost about as much as the others, so the saving comes from the bridge, not from the components. The benchmark now lives in their repository under `benchmarks/agent`, so you can run it yourself.
 
 These are Vercel's numbers, not mine. They are medians of three runs per approach, both agents used Sonnet through Claude Code with the same task and system prompt, and every run completed the task. "Text read" counts characters returned by the tools. I didn't reproduce the benchmark. For scale, a full snapshot of the demo below is 729 characters of JSON. The page's HTML in Vite's dev server is about 28,000 characters. Playwright's ARIA snapshot of the same page was shorter still, about 370 characters, but it lists roles and names only. It doesn't say which actions each control accepts, which choices a closed Select holds, or which button needs a person. That extra structure is what saves an agent its follow-up calls, not raw size.
 
@@ -357,6 +361,8 @@ The person said no to "Saves the settings for every member of Atlas".
 
 The person said yes. The code said no. The step was refused, which is correct, but a model reading that message could tell the user they declined something they approved. It also asked the person before checking a policy that was always going to refuse. If you combine confirm marks with a WebMCP `allow` that refuses presses, refuse earlier: check `step.action` in the bridge's `allow` too, so the person is never asked. I'm reporting this against 0.1.0-beta.1 and expect it to change.
 
+In 0.1.0-beta.26 the message is fixed. The bridge now remembers which `allow` refused, and a refusal from the WebMCP policy reads "The app refused press on c6." The order hasn't changed: the bridge's `allow` still runs first, so the person is still asked before a policy that was always going to refuse. The advice above still applies.
+
 ## When this is worth it
 
 The bridge earns its place when an agent is part of the product: an assistant panel that fills forms, a support tool that changes settings for the user, or a browser agent you want to work well on your site. It is also useful in tests, since `act()` gives you a typed way to drive components without selectors.
@@ -371,4 +377,4 @@ If you build on it, a few habits keep agents useful and safe:
 - validate values in change callbacks, because `setValue` calls the API directly and skips your keyboard and pointer handlers;
 - read `values` from every `act()` result instead of trusting `ok`.
 
-HextaUI is working on a styled UI SDK flavor of its components, so these are the patterns I'm building around. For how UI SDK compares with Radix and Base UI beyond agents, see [UI SDK vs Base UI vs Radix](https://hextaui.com/blog/ui-sdk-vs-base-ui-vs-radix). For styling the components with Tailwind, see [Styling Vercel's UI SDK with Tailwind](https://hextaui.com/blog/style-vercel-ui-sdk-tailwind).
+HextaUI's styled UI SDK flavor is built around these patterns, and its [agent bridge guide](https://hextaui.com/docs/ui-sdk-agents) shows them on 17 components. For how UI SDK compares with Radix and Base UI beyond agents, see [UI SDK vs Base UI vs Radix](https://hextaui.com/blog/ui-sdk-vs-base-ui-vs-radix). For styling the components with Tailwind, see [Styling Vercel's UI SDK with Tailwind](https://hextaui.com/blog/style-vercel-ui-sdk-tailwind).

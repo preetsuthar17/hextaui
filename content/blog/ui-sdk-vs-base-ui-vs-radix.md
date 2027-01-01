@@ -1,5 +1,7 @@
 Until this week, picking the primitive layer under a shadcn/ui-style component library meant picking between two options: Radix and Base UI. On 12 November 2026 Vercel Labs published a third, UI SDK, as `0.1.0-beta.1`. It is headless like the other two, but it is built around a different idea, and it ships something neither of them has: a bridge that lets AI agents read and operate the components.
 
+**Update, 1 January 2027:** UI SDK is now at `0.1.0-beta.26` and still in beta. Since this post went out it has added an Angular adapter and a Stepper component, and Vercel reran its agent benchmark. The sections on coverage, the agent bridge and frameworks have the new facts. HextaUI's UI SDK flavor has shipped too, with 17 styled components; the last section links to it.
+
 A disclosure before the comparison. HextaUI's components are built on Base UI today, and I am adding a separate UI SDK flavor next to it. I have reasons to like both, so I tried to keep this fair, and every claim below comes from the libraries' docs, their npm metadata, or a scratch app where I built the same component three times.
 
 If you want the Radix to Base UI migration in detail, with every API change in shadcn/ui code, read [shadcn/ui switched to Base UI](https://hextaui.com/blog/shadcn-base-ui-vs-radix) first. This post doesn't repeat it. It adds UI SDK to the picture and asks which one to start from.
@@ -140,7 +142,7 @@ Counting components across libraries is rough, because they split and name thing
 
 - **Radix**: 30 primitive packages in `radix-ui` 1.8.1, from Accordion to Tooltip, plus utilities like Slot, Portal and Visually Hidden.
 - **Base UI**: 37 components in its docs index, including Combobox, Autocomplete, Number Field, OTP Field, Drawer, Toast and Preview Card, which Radix doesn't have.
-- **UI SDK**: 55 components and two hooks in the docs bundled with 0.1.0-beta.1.
+- **UI SDK**: 55 components and two hooks in the docs bundled with 0.1.0-beta.1. Beta.26 adds Stepper, for 56.
 
 Most Base UI components have a UI SDK counterpart, sometimes under another name: Number Field is Number Input, Preview Card is Hover Card, OTP Field is OTP Input. UI SDK also ships components that neither of the others has, including Calendar, Date Picker, Date Input, Time Input, Color Picker, Rating, Tree, Command, Carousel, Resizable, Image Cropper, File Input, Token Input, Trigger Menu, Timeline and Waterfall.
 
@@ -152,7 +154,7 @@ This is the part only UI SDK has. `createAgent()` from `@ui-sdk/react/agent` con
 
 Radix and Base UI have nothing like it built in. An agent drives them the way it drives any web page: through screenshots, the DOM or the accessibility tree, with browser tools that click and type.
 
-Vercel's docs include a benchmark of that difference on a project-settings task. By their numbers, with Sonnet through Claude Code and medians of three runs, the agent bridge cut tool calls from 16 to 5 and cost from $0.073 to $0.032. Those are Vercel's figures for one task, not mine, but the direction makes sense: reading a list of components with their state is cheaper than reading a page. I built a working demo of the bridge, with permissions and a custom component, in [Make your React app operable by AI agents](https://hextaui.com/blog/ui-sdk-webmcp-ai-agents-react).
+Vercel's docs include a benchmark of that difference on a project-settings task. In the beta.26 docs, with Sonnet through Claude Code and medians of three runs, the React screen built on Base UI took 17 tool calls and $0.138 with browser tools, and the same screen built on UI SDK took 2 tool calls and $0.021 with the agent bridge. Vue and Svelte show the same gap. Vercel also drove the UI SDK screen with browser tools, and it cost about as much as the others, so the saving comes from the bridge, not from the components. Those are Vercel's figures, not mine, though the benchmark is in their repository for anyone to run. The direction makes sense: reading a list of components with their state is cheaper than reading a page. I built a working demo of the bridge, with permissions and a custom component, in [Make your React app operable by AI agents](https://hextaui.com/blog/ui-sdk-webmcp-ai-agents-react).
 
 If agents using your UI is not on your roadmap, this section shouldn't decide anything. If it is, nothing else in this comparison comes close.
 
@@ -166,7 +168,7 @@ Licenses differ too. Radix and Base UI are MIT. UI SDK is Apache-2.0, which is a
 
 ## Frameworks
 
-Radix and Base UI are React libraries. UI SDK publishes `@ui-sdk/react`, `@ui-sdk/vue`, `@ui-sdk/svelte`, `@ui-sdk/solid` and `@ui-sdk/web` at the same version, all over one core. If your company runs a React app and a Vue app, or wants a Web Components build for a CMS, UI SDK is the only one of the three that covers all of them with one set of behaviors and attribute names.
+Radix and Base UI are React libraries. UI SDK publishes `@ui-sdk/react`, `@ui-sdk/vue`, `@ui-sdk/svelte`, `@ui-sdk/solid`, `@ui-sdk/web` and, since the later betas, `@ui-sdk/angular` at the same version, all over one core. If your company runs a React app and a Vue or Angular app, or wants a Web Components build for a CMS, UI SDK is the only one of the three that covers all of them with one set of behaviors and attribute names.
 
 UI SDK's React package requires React 19 and React DOM 19 or newer, with `@types/react` 19.2.10 or newer. If you are still on React 18, that decides it for now.
 
@@ -187,4 +189,4 @@ UI SDK's React package requires React 19 and React DOM 19 or newer, with `@types
 
 ## What HextaUI is doing
 
-HextaUI's components stay on Base UI. That flavor is what's on the site today, and it isn't going anywhere. I'm also building a separate UI SDK flavor with the same look and theme tokens, for projects that want the agent bridge or the extra components. It isn't released yet. When it is, you'll choose a flavor, not migrate.
+HextaUI's components stay on Base UI, and that flavor isn't going anywhere. Next to it there is now a separate UI SDK flavor with the same look and theme tokens, for projects that want the agent bridge or the extra components. It has 17 components, from Color Picker and Date Picker to Tree, Stepper and Waterfall, and it keeps a beta label for as long as UI SDK does. Start with the [UI SDK guide](https://hextaui.com/docs/ui-sdk), then the [agent bridge guide](https://hextaui.com/docs/ui-sdk-agents). You choose a flavor; you don't migrate.
