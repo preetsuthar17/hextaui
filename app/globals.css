@@ -2266,7 +2266,8 @@
   height: 0.84em;
   border-radius: 999px;
   background-color: var(--control-off);
-  vertical-align: -0.09em;
+  vertical-align: middle;
+  top: -0.06em;
   &::after {
     content: "";
     position: absolute;
