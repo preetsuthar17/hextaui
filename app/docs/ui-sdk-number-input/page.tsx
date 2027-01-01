@@ -71,8 +71,8 @@ export default function Page() {
 
       <DocsInstall
         dependencies={[
-          "@ui-sdk/react@0.1.0-beta.2",
-          "@ui-sdk/core@0.1.0-beta.2",
+          "@ui-sdk/react@0.1.0-beta.26",
+          "@ui-sdk/core@0.1.0-beta.26",
           "@tabler/icons-react",
           "class-variance-authority",
           "cn",
@@ -123,8 +123,8 @@ export default function Page() {
             <>
               <DocsCode>step</DocsCode> is the usual increment. Shift, Page Up
               and Page Down move by <DocsCode>largeStep</DocsCode>, and Alt or
-              Option with an arrow key by <DocsCode>smallStep</DocsCode>. Hold
-              a button to repeat.
+              Option with an arrow key by <DocsCode>smallStep</DocsCode>. Hold a
+              button to repeat.
             </>
           }
         >
@@ -151,9 +151,9 @@ export default function Page() {
           description={
             <>
               <DocsCode>locale</DocsCode> picks separators, symbols and digit
-              grouping, for showing and for typing. Without it, the field follows
-              the page’s language once it’s interactive, and the server renders
-              English.
+              grouping, for showing and for typing. Without it, the field
+              follows the page’s language once it’s interactive, and the server
+              renders English.
             </>
           }
         >
@@ -523,7 +523,8 @@ export default function Page() {
               {
                 name: "children",
                 type: "ReactNode",
-                description: "Defaults to a sideways arrow, centered on the pointer.",
+                description:
+                  "Defaults to a sideways arrow, centered on the pointer.",
               },
             ]}
           />

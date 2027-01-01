@@ -83,8 +83,8 @@ export default function Page() {
 
       <DocsInstall
         dependencies={[
-          "@ui-sdk/react@0.1.0-beta.2",
-          "@ui-sdk/core@0.1.0-beta.2",
+          "@ui-sdk/react@0.1.0-beta.26",
+          "@ui-sdk/core@0.1.0-beta.26",
           "class-variance-authority",
           "cn",
         ]}
@@ -108,7 +108,7 @@ export default function Page() {
           Pass <DocsCode>dateTime</DocsCode> to{" "}
           <DocsCode>TimelineTime</DocsCode> so the date is machine readable
           while the text stays friendly. UI SDK marks it experimental in
-          0.1.0-beta.2.
+          0.1.0-beta.26.
         </DocsParagraph>
       </DocsSection>
 

@@ -62,8 +62,8 @@ export default function Page() {
 
       <DocsInstall
         dependencies={[
-          "@ui-sdk/react@0.1.0-beta.2",
-          "@ui-sdk/core@0.1.0-beta.2",
+          "@ui-sdk/react@0.1.0-beta.26",
+          "@ui-sdk/core@0.1.0-beta.26",
           "@tabler/icons-react",
           "cn",
         ]}
@@ -83,8 +83,8 @@ export default function Page() {
         <DocsParagraph>
           The control stays a native password field, so password managers,
           autofill and form submission work as they do everywhere else. Put form
-          options like <DocsCode>name</DocsCode>,{" "}
-          <DocsCode>required</DocsCode> and <DocsCode>autoComplete</DocsCode> on{" "}
+          options like <DocsCode>name</DocsCode>, <DocsCode>required</DocsCode>{" "}
+          and <DocsCode>autoComplete</DocsCode> on{" "}
           <DocsCode>PasswordInput</DocsCode>, and input attributes like{" "}
           <DocsCode>id</DocsCode> and <DocsCode>placeholder</DocsCode> on{" "}
           <DocsCode>PasswordInputControl</DocsCode>.
@@ -93,8 +93,8 @@ export default function Page() {
           <DocsCode>autoComplete</DocsCode> defaults to{" "}
           <DocsCode>current-password</DocsCode> for signing in. Use{" "}
           <DocsCode>new-password</DocsCode> to sign up or change a password, so
-          the browser offers a strong one, and{" "}
-          <DocsCode>off</DocsCode> for secrets that aren’t account passwords.
+          the browser offers a strong one, and <DocsCode>off</DocsCode> for
+          secrets that aren’t account passwords.
         </DocsParagraph>
       </DocsSection>
 
@@ -372,7 +372,8 @@ export default function Page() {
               {
                 name: "children",
                 type: "ReactNode | (state) => ReactNode",
-                description: "Defaults to an eye that crossfades to a closed eye.",
+                description:
+                  "Defaults to an eye that crossfades to a closed eye.",
               },
               { name: "render", type: renderType },
             ]}
