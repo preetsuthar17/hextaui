@@ -652,6 +652,13 @@ const docsUiSdk: DocsComponent[] = [
       "A meter on Vercel's UI SDK for credits, context windows and storage, with any range, units or currency, custom screen reader text and warning colors.",
     category: "feedback",
   },
+  {
+    name: "Stepper",
+    slug: "ui-sdk-stepper",
+    description:
+      "A stepper on Vercel's UI SDK for checkouts and setup wizards, linear or free, with step checks, completed and disabled steps, a controller and agent access.",
+    category: "navigation",
+  },
 ]
 
 const uiSdkVersion = "0.1.0-beta.26"
@@ -840,6 +847,15 @@ const docsKeywords: Record<string, string[]> = {
     "agent steps",
     "ui sdk",
   ],
+  "ui-sdk-stepper": [
+    "steps",
+    "wizard",
+    "checkout",
+    "onboarding",
+    "multi-step form",
+    "progress steps",
+    "ui sdk",
+  ],
   "ui-sdk-meter": [
     "quota",
     "usage",
@@ -991,6 +1007,7 @@ const docsTitles: Record<string, string> = {
     "Segmented Control on Vercel UI SDK for React & shadcn/ui",
   "ui-sdk-timeline": "Timeline on Vercel UI SDK for React & shadcn/ui",
   "ui-sdk-meter": "Usage Meter on Vercel UI SDK for React & shadcn/ui",
+  "ui-sdk-stepper": "Stepper Wizard on Vercel UI SDK for React & shadcn/ui",
   "use-autosize": "useAutosize: auto-resizing textarea hook for React",
   "use-button-feedback":
     "useButtonFeedback: async button states hook for React",

@@ -2432,6 +2432,32 @@
       ]
     },
     {
+      "name": "ui-sdk-stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "A stepper on Vercel's UI SDK for checkouts and setup wizards, linear or free, with step checks, completed and disabled steps, a controller and agent access.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://hextaui.com/r/theme.json",
+        "https://hextaui.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ui-sdk-stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "ui-sdk-time-input",
       "type": "registry:ui",
       "title": "Time input",
@@ -15232,6 +15258,132 @@
       "files": [
         {
           "path": "components/examples/ui-sdk-segmented-control/vertical.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-stepper-compact",
+      "type": "registry:example",
+      "title": "Stepper: Narrow widths",
+      "description": "The Narrow widths example from the Stepper docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-stepper.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-stepper/compact.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-stepper-controlled",
+      "type": "registry:example",
+      "title": "Stepper: Controlled",
+      "description": "The Controlled example from the Stepper docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-stepper.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-stepper/controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-stepper-demo",
+      "type": "registry:example",
+      "title": "Stepper demo",
+      "description": "The main Stepper demo from the docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-stepper.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-stepper/demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-stepper-icons",
+      "type": "registry:example",
+      "title": "Stepper: Icons",
+      "description": "The Icons example from the Stepper docs.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-stepper.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-stepper/icons.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-stepper-non-linear",
+      "type": "registry:example",
+      "title": "Stepper: Non-linear",
+      "description": "The Non-linear example from the Stepper docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-stepper.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-stepper/non-linear.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-stepper-rtl",
+      "type": "registry:example",
+      "title": "Stepper: Right to left",
+      "description": "The Right to left example from the Stepper docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/ui-sdk-stepper.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-stepper/rtl.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-stepper-validation",
+      "type": "registry:example",
+      "title": "Stepper: Validate a step",
+      "description": "The Validate a step example from the Stepper docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/input.json",
+        "https://hextaui.com/r/label.json",
+        "https://hextaui.com/r/ui-sdk-stepper.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-stepper/validation.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk-stepper-vertical",
+      "type": "registry:example",
+      "title": "Stepper: Vertical, completed and disabled",
+      "description": "The Vertical, completed and disabled example from the Stepper docs.",
+      "registryDependencies": [
+        "https://hextaui.com/r/button.json",
+        "https://hextaui.com/r/ui-sdk-stepper.json"
+      ],
+      "files": [
+        {
+          "path": "components/examples/ui-sdk-stepper/vertical.tsx",
           "type": "registry:example"
         }
       ]
