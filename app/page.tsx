@@ -8,6 +8,7 @@ import { HomeStage } from "@/components/site/home-preview"
 import { LiveHeadline } from "@/components/site/live-headline"
 import { arrivalScript } from "@/lib/arrival-script"
 import { docsComponents } from "@/lib/docs"
+import { getGithubStars } from "@/lib/github"
 import { defaultLocale } from "@/lib/i18n/config"
 import { getRequestLocale } from "@/lib/i18n/request"
 import { t } from "@/lib/i18n/rich"
@@ -28,7 +29,8 @@ const stageBlockNames = [
   "subagents",
 ]
 
-export default function Page() {
+export default async function Page() {
+  const stars = await getGithubStars()
   const stageBlocks = stageBlockNames
     .map((name) => getProBlock(name))
     .filter((block) => block !== undefined)
@@ -65,7 +67,7 @@ export default function Page() {
               )}
             </p>
           </div>
-          <HeroActions label={t("Get Pro")} browse={t("Browse components")} />
+          <HeroActions stars={stars} />
         </div>
         <div className="hero-stage mt-24 w-full rounded-3xl bg-muted p-2 sm:mt-52 sm:rounded-4xl sm:p-6 lg:px-16 lg:pt-6 lg:pb-16 forced-colors:border">
           <h2 id="home-preview" className="sr-only">

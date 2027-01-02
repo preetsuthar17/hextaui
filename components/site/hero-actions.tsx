@@ -6,8 +6,12 @@ import { cn } from "cn"
 import Link from "@/components/site/link"
 
 import { buttonVariants } from "@/components/ui/button"
+import { GithubLogo } from "@/components/site/github-logo"
 import { TrackedLink } from "@/components/site/tracked-link"
+import { useGithubStars } from "@/components/site/use-github-stars"
+import { formatStars } from "@/lib/github"
 import { useChrome } from "@/lib/i18n/chrome"
+import { siteRepository } from "@/lib/site"
 import { usePlanOffer } from "@/lib/pro/use-sale"
 
 function PlanAmount({ id }: { id: "solo" | "team" }) {
@@ -38,27 +42,34 @@ function ProLink({
   )
 }
 
-function HeroActions({ label, browse }: { label: string; browse: string }) {
+function HeroActions({ stars: initialStars }: { stars: number | null }) {
+  const c = useChrome()
+  const stars = useGithubStars(initialStars)
+
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
-      <Link
-        href="/components"
+      <a
+        href={siteRepository}
+        target="_blank"
+        rel="noreferrer"
         className={cn(buttonVariants({ size: "lg" }), heroButton)}
       >
-        {browse}
-      </Link>
-      <TrackedLink
-        href="/pricing"
-        event="Pro link clicked"
-        eventProps={{ from: "home-hero", to: "/pricing" }}
+        <GithubLogo />
+        {c("Star on GitHub")}
+        {stars === null ? null : (
+          <span className="tabular-nums opacity-64">{formatStars(stars)}</span>
+        )}
+      </a>
+      <Link
+        href="/blocks"
         className={cn(
           buttonVariants({ size: "lg", variant: "secondary" }),
           heroButton
         )}
       >
-        {label}
+        {c("Browse blocks")}
         <IconArrowRight aria-hidden="true" className="rtl:-scale-x-100" />
-      </TrackedLink>
+      </Link>
     </div>
   )
 }

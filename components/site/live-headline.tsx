@@ -36,13 +36,6 @@ const models = [
 const words = ["ship", "model", "chat", "weekend"] as const
 type Word = (typeof words)[number]
 
-const remaining = [
-  "Try the four live words",
-  "Three to go",
-  "Two to go",
-  "One to go",
-]
-
 const weekendNames = ["This one", "Next one", "In 2 weeks", "In 3 weeks"]
 
 const greeting = "Hello!"
@@ -63,8 +56,6 @@ function LiveHeadline({ title }: { title: string }) {
   const [open, setOpen] = React.useState(false)
   const [picked, setPicked] = React.useState<Date | null>(null)
   const [used, setUsed] = React.useState<Word[]>([])
-  const [seconds, setSeconds] = React.useState<number | null>(null)
-  const startRef = React.useRef(0)
   const allowed = useMotionAllowed()
   const weekend = React.useSyncExternalStore(
     noop,
@@ -75,15 +66,10 @@ function LiveHeadline({ title }: { title: string }) {
   const current = models[model]
 
   function mark(word: Word, origin: Element | null) {
-    if (used.length === 0) startRef.current = performance.now()
     if (used.includes(word)) return
     const next = [...used, word]
     setUsed(next)
-    if (next.length < words.length) return
-    setSeconds(
-      Math.max(1, Math.round((performance.now() - startRef.current) / 1000))
-    )
-    if (allowed && origin) burstConfetti(origin)
+    if (next.length === words.length && allowed && origin) burstConfetti(origin)
   }
 
   React.useEffect(() => {
@@ -99,140 +85,122 @@ function LiveHeadline({ title }: { title: string }) {
   const triggerRef = React.useRef<HTMLButtonElement>(null)
 
   return (
-    <>
-      <h1
-        id="home-title"
-        aria-label={title}
-        className="marketing-display hero-title live-title text-balance"
+    <h1
+      id="home-title"
+      aria-label={title}
+      className="marketing-display hero-title live-title text-balance"
+    >
+      Ship{" "}
+      <button
+        type="button"
+        role="switch"
+        aria-checked={shipped}
+        aria-label="Ship it"
+        className="live-ship"
+        onClick={(event) => {
+          setShipped(!shipped)
+          if (!shipped) mark("ship", event.currentTarget)
+        }}
+      />{" "}
+      your{" "}
+      <button
+        type="button"
+        aria-label={`Model: ${current.name}. Change it`}
+        data-model={current.id}
+        className="live-word live-model"
+        onClick={(event) => {
+          setModel((model + 1) % models.length)
+          mark("model", event.currentTarget)
+        }}
       >
-        Ship{" "}
-        <button
-          type="button"
-          role="switch"
-          aria-checked={shipped}
-          aria-label="Ship it"
-          className="live-ship"
-          onClick={(event) => {
-            setShipped(!shipped)
-            if (!shipped) mark("ship", event.currentTarget)
-          }}
-        />{" "}
-        your{" "}
-        <button
-          type="button"
-          aria-label={`Model: ${current.name}. Change it`}
-          data-model={current.id}
-          className="live-word live-model"
-          onClick={(event) => {
-            setModel((model + 1) % models.length)
-            mark("model", event.currentTarget)
-          }}
-        >
-          <span className="live-stack">
-            {models.map(({ id, name, icon: Icon }) => (
-              <span key={id} data-shown={id === current.id ? "" : undefined}>
-                {Icon ? <Icon /> : name}
-              </span>
-            ))}
-          </span>
-          <IconChevronDown aria-hidden="true" className="live-chevron" />
-        </button>{" "}
-        app’s{" "}
-        <button
-          type="button"
-          aria-label="Send a message"
-          className="live-word live-chat"
-          onClick={(event) => {
-            setChat(0)
-            mark("chat", event.currentTarget)
-          }}
-        >
-          <span className="live-stack">
-            <span data-shown={chat === null ? "" : undefined}>chat UI</span>
-            <span
-              aria-hidden="true"
-              data-shown={chat === 0 ? "" : undefined}
-              className="live-dots"
-            >
-              <i />
-              <i />
-              <i />
+        <span className="live-stack">
+          {models.map(({ id, name, icon: Icon }) => (
+            <span key={id} data-shown={id === current.id ? "" : undefined}>
+              {Icon ? <Icon /> : name}
             </span>
-            {chat !== null && chat > 0 ? (
-              <span aria-hidden="true" data-shown="">
-                {greeting.slice(0, chat)}
-                <span className="invisible">{greeting.slice(chat)}</span>
-              </span>
-            ) : null}
-          </span>
-        </button>{" "}
-        this{" "}
-        <Popover open={open} onOpenChange={setOpen}>
-          <span
-            data-picked={picked ? "" : undefined}
-            className="live-word live-weekend"
-          >
-            <PopoverTrigger ref={triggerRef} aria-label="Pick the weekend">
-              <span aria-hidden="true" className="live-day">
-                <span>{saturday?.getDate()}</span>
-              </span>
-              weekend
-            </PopoverTrigger>
-          </span>
-          <PopoverContent
-            aria-label="Pick the weekend"
-            className="w-(--anchor-width) p-2"
-          >
-            <div className="live-weekends">
-              <div>
-                {weekend === null
-                  ? null
-                  : getUpcomingWeekends(
-                      new Date(weekend),
-                      weekendNames.length
-                    ).map(({ saturday: day, sunday }, index) => (
-                      <button
-                        key={day.getTime()}
-                        type="button"
-                        aria-label={`${weekendNames[index]}, ${monthDay.format(day)} to ${monthDay.format(sunday)}`}
-                        aria-pressed={day.getTime() === saturday?.getTime()}
-                        onClick={() => {
-                          setPicked(day)
-                          setOpen(false)
-                          mark("weekend", triggerRef.current)
-                        }}
-                      >
-                        <span className="live-month">
-                          {monthName.format(day)}
-                        </span>
-                        <span className="live-dates">
-                          {day.getDate()}–{sunday.getDate()}
-                        </span>
-                        <span className="live-when">{weekendNames[index]}</span>
-                      </button>
-                    ))}
-              </div>
-            </div>
-          </PopoverContent>
-        </Popover>
-      </h1>
-      <div className="live-progress">
-        <span aria-hidden="true" className="flex gap-1.5">
-          {words.map((word) => (
-            <i
-              key={word}
-              data-word={word}
-              data-used={used.includes(word) ? "" : undefined}
-            />
           ))}
         </span>
-        <span role="status">
-          {seconds === null
-            ? remaining[used.length]
-            : `Shipped in ${seconds} ${seconds === 1 ? "second" : "seconds"}. The real one takes a weekend.`}
+        <IconChevronDown aria-hidden="true" className="live-chevron" />
+      </button>{" "}
+      app’s{" "}
+      <button
+        type="button"
+        aria-label="Send a message"
+        className="live-word live-chat"
+        onClick={(event) => {
+          setChat(0)
+          mark("chat", event.currentTarget)
+        }}
+      >
+        <span className="live-stack">
+          <span data-shown={chat === null ? "" : undefined}>chat UI</span>
+          <span
+            aria-hidden="true"
+            data-shown={chat === 0 ? "" : undefined}
+            className="live-dots"
+          >
+            <i />
+            <i />
+            <i />
+          </span>
+          {chat !== null && chat > 0 ? (
+            <span aria-hidden="true" data-shown="">
+              {greeting.slice(0, chat)}
+              <span className="invisible">{greeting.slice(chat)}</span>
+            </span>
+          ) : null}
         </span>
-      </div>
-    </>
+      </button>{" "}
+      this{" "}
+      <Popover open={open} onOpenChange={setOpen}>
+        <span
+          data-picked={picked ? "" : undefined}
+          className="live-word live-weekend"
+        >
+          <PopoverTrigger ref={triggerRef} aria-label="Pick the weekend">
+            <span aria-hidden="true" className="live-day">
+              <span>{saturday?.getDate()}</span>
+            </span>
+            weekend
+          </PopoverTrigger>
+        </span>
+        <PopoverContent
+          aria-label="Pick the weekend"
+          className="w-(--anchor-width) p-2"
+        >
+          <div className="live-weekends">
+            <div>
+              {weekend === null
+                ? null
+                : getUpcomingWeekends(
+                    new Date(weekend),
+                    weekendNames.length
+                  ).map(({ saturday: day, sunday }, index) => (
+                    <button
+                      key={day.getTime()}
+                      type="button"
+                      aria-label={`${weekendNames[index]}, ${monthDay.format(day)} to ${monthDay.format(sunday)}`}
+                      aria-pressed={day.getTime() === saturday?.getTime()}
+                      onClick={() => {
+                        setPicked(day)
+                        setOpen(false)
+                        mark("weekend", triggerRef.current)
+                      }}
+                    >
+                      <span className="live-month">
+                        {monthName.format(day)}
+                      </span>
+                      <span className="live-dates">
+                        {day.getDate()}–{sunday.getDate()}
+                      </span>
+                      <span className="live-when">{weekendNames[index]}</span>
+                    </button>
+                  ))}
+            </div>
+          </div>
+        </PopoverContent>
+      </Popover>
+    </h1>
   )
 }
 
