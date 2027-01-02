@@ -83,7 +83,6 @@ function BlockPriceNote({ count }: { count: number }) {
 
 function BlockCheckoutButton({ name, from }: { name: string; from: string }) {
   const c = useChrome()
-  const { upi } = usePlanOffer("solo")
   const { guard, dialog } = useInAppBrowserGate()
 
   return (
@@ -95,7 +94,7 @@ function BlockCheckoutButton({ name, from }: { name: string; from: string }) {
         errorLabel={c("Try again")}
         onClick={() => {
           track("Pro link clicked", { from, to: "checkout", block: name })
-          return guard("checkout", () => startCheckout("solo", upi))
+          return guard("checkout", () => startCheckout("solo"))
         }}
       >
         {c("Get Pro")}

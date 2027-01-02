@@ -64,10 +64,6 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-function setNow(now: string) {
-  vi.useFakeTimers({ toFake: ["Date"], now: new Date(now) })
-}
-
 describe("POST /api/checkout", () => {
   it("rejects other origins", async () => {
     const response = await onRequestPost({
@@ -196,46 +192,25 @@ describe("POST /api/checkout", () => {
     })
   })
 
-  it.each([
-    ["solo", "pdt_solo_india"],
-    ["team", "pdt_team_india"],
-  ])("sells %s at the India price by UPI only", async (plan, id) => {
-    setNow("2027-01-28T18:29:59Z")
-    mocks.getSession.mockResolvedValue(null)
-    await onRequestPost({ request: post({ plan, upi: true }), env: makeEnv() })
-    const params = mocks.create.mock.calls[0][0]
-    expect(params).toMatchObject({
-      product_cart: [{ product_id: id, quantity: 1 }],
-      allowed_payment_method_types: ["upi_intent"],
-      billing_address: { country: "IN" },
-      billing_currency: "INR",
-      minimal_address: true,
-      feature_flags: { allow_discount_code: false },
-    })
-    expect(params.discount_codes).toBeUndefined()
-  })
-
-  it("refuses UPI checkout once the India price has ended", async () => {
-    setNow("2027-01-28T18:30:00Z")
-    mocks.getSession.mockResolvedValue(null)
-    const response = await onRequestPost({
-      request: post({ plan: "solo", upi: true }),
-      env: makeEnv(),
-    })
-    expect(response.status).toBe(404)
-    expect(mocks.create).not.toHaveBeenCalled()
-  })
-
-  it("refuses UPI checkout when the India product is missing", async () => {
-    setNow("2027-01-10T00:00:00Z")
-    mocks.getSession.mockResolvedValue(null)
-    const response = await onRequestPost({
-      request: post({ plan: "solo", upi: true }),
-      env: { ...makeEnv(), DODO_SOLO_INDIA_PRODUCT_ID: "" },
-    })
-    expect(response.status).toBe(404)
-    expect(mocks.create).not.toHaveBeenCalled()
-  })
+  it.each(["solo", "team"])(
+    "sells %s at the normal price when an old page still asks for UPI",
+    async (plan) => {
+      mocks.getSession.mockResolvedValue(null)
+      await onRequestPost({
+        request: post({ plan, upi: true }),
+        env: makeEnv(),
+      })
+      const params = mocks.create.mock.calls[0][0]
+      expect(params.product_cart).toEqual([
+        {
+          product_id: plan === "solo" ? "pdt_solo_early" : "pdt_team",
+          quantity: 1,
+        },
+      ])
+      expect(params.allowed_payment_method_types).toBeUndefined()
+      expect(params.billing_currency).toBeUndefined()
+    }
+  )
 
   it("leaves payment methods open on the normal checkout", async () => {
     mocks.getSession.mockResolvedValue(null)
