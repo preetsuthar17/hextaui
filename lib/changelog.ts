@@ -31,6 +31,9 @@ const changelog: ChangelogEntry[] = [
       "Credits for admins: who used the most, a cap per account, and every charge with a CSV export.",
     ],
     changed: ["Dialog: a dialog without a footer no longer scrolls by 4px."],
+    removed: [
+      "The UPI price for India. Everyone now sees the same price and can pay by card, UPI or any other method Dodo offers.",
+    ],
   },
   {
     date: "2027-01-01",

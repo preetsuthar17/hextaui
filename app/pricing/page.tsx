@@ -17,7 +17,6 @@ import {
 } from "@/components/ui/table"
 import { CustomerLogos } from "@/components/site/customer-logos"
 import { HomeStage } from "@/components/site/home-preview"
-import { IndiaPriceNote, UpiActions } from "@/components/site/pricing-checkout"
 import {
   PlanCheck,
   PricingPlans,
@@ -31,7 +30,6 @@ import {
   getFeaturedBlocks,
   getPricingBlocks,
   getProProductJsonLd,
-  indiaPrice,
   pricingCurrency,
   pricingQuestions,
 } from "@/lib/pricing-info"
@@ -170,11 +168,8 @@ export default function Page() {
           </h2>
           <PricingPlans plans={plans} />
           <div className="mt-8 flex flex-col items-center gap-4">
-            <UpiActions />
             <p className="max-w-150 text-center text-sm text-pretty text-muted-foreground">
-              Card prices are in {pricingCurrency}, before any sales tax.{" "}
-              <IndiaPriceNote>{indiaPrice}</IndiaPriceNote>
-              See the{" "}
+              Prices are in {pricingCurrency}, before any sales tax. See the{" "}
               <Link href="/legal/license" className={linkClassName}>
                 Pro License
               </Link>{" "}

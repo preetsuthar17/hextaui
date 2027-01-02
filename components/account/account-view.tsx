@@ -62,7 +62,6 @@ import {
   type ProPlanId,
   type SalePlanId,
 } from "@/lib/pro/pricing"
-import { PayByCard } from "@/components/site/pricing-checkout"
 import { usePlanOffer, usePlanPrice, useSaleActive } from "@/lib/pro/use-sale"
 import { trackPurchaseCompleted } from "@/lib/purchase-tracking"
 import { siteContactEmail } from "@/lib/site"
@@ -261,27 +260,22 @@ function PlanCard({ plan }: { plan: ProPlan }) {
         <span className="text-2xl font-semibold tracking-tight">
           {offer.price}
         </span>
-        {!offer.upi && price < plan.price ? (
+        {price < plan.price ? (
           <s className="text-sm text-muted-foreground">
             <span className="sr-only">Was </span>${plan.price}
           </s>
         ) : null}
-        <span className="text-sm text-muted-foreground">
-          {offer.upi ? "once by UPI, GST included" : "once"}
-        </span>
+        <span className="text-sm text-muted-foreground">once</span>
       </p>
       <Button
         variant={plan.id === "solo" ? "default" : "outline"}
         feedback
         successLabel="Redirecting…"
         errorLabel="Try again"
-        onClick={() =>
-          guard("checkout", () => startCheckout(plan.id, offer.upi))
-        }
+        onClick={() => guard("checkout", () => startCheckout(plan.id))}
       >
         Get {plan.name}
       </Button>
-      <PayByCard plan={plan.id} />
       {dialog}
     </div>
   )

@@ -194,12 +194,12 @@ function signIn(provider: SignInProvider) {
   })
 }
 
-async function startCheckout(plan: SalePlanId = "solo", upi = false) {
-  track("Checkout started", { plan, ...(upi && { method: "upi" }) })
+async function startCheckout(plan: SalePlanId = "solo") {
+  track("Checkout started", { plan })
   const response = await fetch("/api/checkout", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ plan, upi }),
+    body: JSON.stringify({ plan }),
   })
   if (response.status === 401) {
     window.location.assign("/account")

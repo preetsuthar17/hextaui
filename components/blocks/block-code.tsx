@@ -74,7 +74,7 @@ function LockedCode({
   reason: "signed-out" | "free"
 }) {
   const c = useChrome()
-  const { price, upi } = usePlanOffer("solo")
+  const { price } = usePlanOffer("solo")
   const { guard, dialog } = useInAppBrowserGate()
 
   return (
@@ -134,7 +134,7 @@ function LockedCode({
                   to: "checkout",
                   block: name,
                 })
-                return guard("checkout", () => startCheckout("solo", upi))
+                return guard("checkout", () => startCheckout("solo"))
               }}
             >
               {c("Get the full block")}

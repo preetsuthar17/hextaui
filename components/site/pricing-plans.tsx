@@ -4,17 +4,16 @@ import Link from "@/components/site/link"
 import { IconCheck } from "@tabler/icons-react"
 import { cn } from "cn"
 
-import { CheckoutButton, PayByCard } from "@/components/site/pricing-checkout"
+import { CheckoutButton } from "@/components/site/pricing-checkout"
 import { buttonVariants } from "@/components/ui/button"
 import {
-  formatIndiaPrice,
   formatPrice,
   proPlans,
   refundDays,
   sale,
   type SalePlanId,
 } from "@/lib/pro/pricing"
-import { useIndiaVisitorOffer, useSaleActive } from "@/lib/pro/use-sale"
+import { useSaleActive } from "@/lib/pro/use-sale"
 
 type PricingPlan = {
   id: "free" | SalePlanId
@@ -27,17 +26,13 @@ type PricingPlan = {
 
 function PlanPrice({ id }: { id: PricingPlan["id"] }) {
   const onSale = useSaleActive()
-  const india = useIndiaVisitorOffer()
   const list = id === "free" ? 0 : proPlans[id].price
   const now = id !== "free" && onSale ? sale.prices[id] : list
-  const upi = india && id !== "free"
-  const reduced = !upi && now < list
+  const reduced = now < list
 
   return (
     <p className="flex items-center gap-2.5 tabular-nums">
-      <span className="marketing-heading">
-        {upi ? formatIndiaPrice(id) : formatPrice(now)}
-      </span>
+      <span className="marketing-heading">{formatPrice(now)}</span>
       <span className="flex flex-col text-xs text-muted-foreground">
         {reduced ? (
           <s>
@@ -50,11 +45,9 @@ function PlanPrice({ id }: { id: PricingPlan["id"] }) {
         <span>
           {id === "free"
             ? "forever"
-            : upi
-              ? "GST included"
-              : reduced
-                ? `${sale.name} price`
-                : "no subscription"}
+            : reduced
+              ? `${sale.name} price`
+              : "no subscription"}
         </span>
       </span>
     </p>
@@ -120,9 +113,7 @@ function PricingPlans({ plans }: { plans: PricingPlan[] }) {
             ) : (
               <>
                 <CheckoutButton plan={plan.id} className="w-full" />
-                <PayByCard plan={plan.id} className="w-full">
-                  <PlanNote>{refundDays}-day refund</PlanNote>
-                </PayByCard>
+                <PlanNote>{refundDays}-day refund</PlanNote>
               </>
             )}
           </div>
