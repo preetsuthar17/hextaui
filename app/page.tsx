@@ -67,7 +67,7 @@ export default async function Page() {
               )}
             </p>
           </div>
-          <HeroActions label={t("Get Pro")} stars={stars} />
+          <HeroActions stars={stars} />
         </div>
         <div className="hero-stage mt-24 w-full rounded-3xl bg-muted p-2 sm:mt-52 sm:rounded-4xl sm:p-6 lg:px-16 lg:pt-6 lg:pb-16 forced-colors:border">
           <h2 id="home-preview" className="sr-only">

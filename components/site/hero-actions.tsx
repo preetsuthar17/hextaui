@@ -42,13 +42,7 @@ function ProLink({
   )
 }
 
-function HeroActions({
-  label,
-  stars: initialStars,
-}: {
-  label: string
-  stars: number | null
-}) {
+function HeroActions({ stars: initialStars }: { stars: number | null }) {
   const c = useChrome()
   const stars = useGithubStars(initialStars)
 
@@ -63,23 +57,19 @@ function HeroActions({
         <GithubLogo />
         {c("Star on GitHub")}
         {stars === null ? null : (
-          <span className="tabular-nums opacity-64">
-            {formatStars(stars)}
-          </span>
+          <span className="tabular-nums opacity-64">{formatStars(stars)}</span>
         )}
       </a>
-      <TrackedLink
-        href="/pricing"
-        event="Pro link clicked"
-        eventProps={{ from: "home-hero", to: "/pricing" }}
+      <Link
+        href="/blocks"
         className={cn(
           buttonVariants({ size: "lg", variant: "secondary" }),
           heroButton
         )}
       >
-        {label}
+        {c("Browse blocks")}
         <IconArrowRight aria-hidden="true" className="rtl:-scale-x-100" />
-      </TrackedLink>
+      </Link>
     </div>
   )
 }
